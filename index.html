@@ -499,6 +499,7 @@ function createPathwayAuth(sdk, config, tab, shared) {
     readGuide:()=>unwrap(db.rpc('pathway_guide')),
     writeGuide:(previous,payload)=>unwrap(db.rpc('pathway_store_guide',{previous,payload})),
     canSave:()=>unwrap(db.rpc('pathway_can_save')),
+    adultReview:(open_request=false)=>unwrap(db.rpc('pathway_adult_review',{open_request})),
     applications:id=>unwrap(db.from('applications').select('id,institution,course,status,status_date')
       .eq('user_id',id).order('status_date',{ascending:false})),
     writeApplication:(id,values)=>unwrap((id ? db.from('applications').update(values).eq('id',id)
@@ -579,7 +580,7 @@ function createDashboard(box, client, showHolder) {
           <p>${safe(row.institution)}</p><div class="row"><small>As of ${date(row.status_date)}</small>
           <button type="button" class="link" data-edit="${i}">Update status</button></div></li>`).join('')
         panel.innerHTML=`<div class="storage"><b>Application saving</b> <span class="tag ${cloud?'ok':''}">${cloud?'Enabled':'Locked · this tab only'}</span></div>
-          ${cloud?'':'<small>Online saving is locked. Entries disappear on reload, sign-out or closing this tab.</small>'}
+          ${cloud?'':'<small>Cloud saving requires adult verification. Close this panel to see your review options. Unsaved entries disappear on reload or sign-out.</small>'}
           <div class="row tracker-title"><h3>Applications (${records.length})</h3><button class="secondary" data-edit="-1">Add application</button></div>
           <small>You update these statuses yourself. Pathway does not submit applications or check college portals.</small>
           ${list?'<ul>'+list+'</ul>':'<p class="empty-track">No applications tracked. Add one to record its status. Shortlisted study paths stay separate.</p>'}`
@@ -656,6 +657,11 @@ function createDashboard(box, client, showHolder) {
 window.connectGuide = (() => {
  const bar=document.querySelector('#sync'), status=bar.querySelector('span')
  const [saveButton,loadButton,retry]=bar.querySelectorAll('button')
+ const request=document.createElement('button')
+ request.className='primary'
+ request.textContent='Request age review'
+ request.hidden=true
+ bar.append(request)
  const stagesDB=['10th','12th','btech','mtech','graduate','explore']
  const marks=[null,'under35','35-44','45-49','50-64','65-69','70plus']
  const exams=['pending','jee_main','gate','none']
@@ -669,6 +675,9 @@ window.connectGuide = (() => {
      choices:[...picks],paths:[...saved].map(i=>'v1-'+i)}
  }
  function show(text,ready=false,again=false){
+   request.hidden=true
+   retry.textContent='Retry'
+   status.style.overflowWrap='anywhere'
    status.textContent=text
    saveButton.hidden=!ready
    loadButton.hidden=!ready||!remote?.profile
@@ -697,15 +706,37 @@ window.connectGuide = (() => {
    }
    owner=user?.id;remote=null
    bar.hidden=!owner
-   saveButton.onclick=loadButton.onclick=retry.onclick=null
+   request.onclick=saveButton.onclick=loadButton.onclick=retry.onclick=null
+   status.textContent=''
    if(!owner)return
    retry.onclick=()=>connect(user,api,true)
    const current=()=>token===generation
    const hasDraft=()=>stage>=0||saved.size||picks.size||Object.keys(prefs).length
-   async function read(){
-     show('Checking cloud access…')
+   request.onclick=()=>{
+     if(!current()||request.hidden)return
+     if(!confirm('Request an adult age review for this account? Pathway will record your account ID, request time and review status. Your answers and bookmarks stay in this tab. Do not send ID documents.'))return
+     read(true)
+   }
+   async function read(submit=false){
+     show(submit?'Submitting your request…':'Checking cloud access…')
      try {
-       if(!await api.canSave()){if(current())show('This account has tab-only access.',false,true);return}
+       const review=await api.adultReview(submit)
+       if(!current())return
+       if(review.status!=='verified'){
+         if(review.status==='available'){
+           show('Cloud saving is for verified adults. If you’re 18 or older, request a review. Until then, reloading clears your choices.')
+           request.hidden=false
+         }else if(review.status==='pending'){
+           show('Age review pending. Contact pathway0530@gmail.com with reference '+review.reference+' to arrange verification. Do not email ID documents. Save your shortlist as a PDF before reloading.',false,true)
+           retry.textContent='Check status'
+         }else if(review.status==='confirm_email'){
+           show('Confirm your account email before requesting an age review.',false,true)
+         }else if(review.status==='declined'){
+           show('Adult verification was not approved. Contact pathway0530@gmail.com for help. Do not email ID documents.',false,true)
+           retry.textContent='Check status'
+         }else throw Error('unknown review')
+         return
+       }
        const data=await api.readGuide()
        if(!current())return
        remote=data
@@ -781,7 +812,7 @@ const openAccount = (() => {
   const team=config.teamEmailOnly?'<div class="summary">Only project team members can receive email confirmations and reset links during testing. Other adults can use Google.</div>':''
   function screen(key) {
     switch(key) {
-      case 'start':return ['Welcome to Pathway','Choose your age group to get started. Sign-in is available for adults during testing.',
+      case 'start':return ['Welcome to Pathway','Choose your age group to get started. Adults can sign in and request verification for cloud saving.',
         '<strong>Which age group are you in?</strong><div class="age-options">'+btn('minor','Under 18')+btn('methods','18+ · Sign in','primary')+'</div><small>We don’t store your age group. Guest choices stay in this tab until you reload.</small>']
       case 'minor':return ['Ask a parent first','You can still explore and compare paths in this tab.','<div class="summary"><b>Online saving is locked</b>Parent or guardian verification is not available yet. No account has been created.</div>'+btn('parent','Information for a parent'),'start']
       case 'parent':return ['For parents and guardians','Pathway would save study preferences, answers and bookmarks so students can return later.','<div class="summary">This screen does not record permission. Please don’t send contact details or identity documents. Reload to clear guest choices.</div>','minor']
