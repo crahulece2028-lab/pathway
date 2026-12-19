@@ -263,7 +263,1636 @@ body:has(#operations[open]){overflow:hidden}
 @media(max-width:520px){#operations{padding:16px}#operations h2{font-size:25px}#site-footer{gap:12px}#operations fieldset{grid-template-columns:1fr}#operations .course-row{align-items:start}#operations .course-row div{min-width:0}}
 @media print{#site-footer,#sync,header,#catalogue-state{display:none!important}}
 
-</style></head><body><header><div class="wrap"><button class="brand" onclick="guide()"><svg width="42" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#fffdf6">
+</style><style>.cc{overflow-wrap:anywhere}
+.cc .row,.cc .line{flex-wrap:wrap;gap:12px;margin:18px 0}
+.cc .cards,.cfilters,.cc .pair{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+.cc .profiles,.cc .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cc article{padding:22px;display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;background:var(--surface,#fff);border:1.5px solid var(--ink);border-radius:20px;box-shadow:3px 4px var(--ink)}
+.cc article>button{margin-top:auto;align-self:start}
+.cc article h3{font-size:21px;line-height:1.23}
+.cc article p,.cc .pair p{margin:4px 0 12px}
+.cc .cards:not(.profiles) article:nth-child(3n+1){background:var(--surface,#ebedff)}
+.cc .cards:not(.profiles) article:nth-child(3n+2){background:var(--surface,#e5f5ed)}
+.cc .cards:not(.profiles) article:nth-child(3n){background:var(--surface,#fff0cd)}
+.cc .cf{border-top:1px solid var(--edge,#d3d1c5);padding:12px 0;min-width:0}
+.cc .cf strong{display:block;margin-bottom:6px}
+.cc .meta,.cc small{font-size:14px;letter-spacing:0;text-transform:none}
+.cc a{font-weight:600;text-decoration:underline}
+.cc .cfilters{grid-template-columns:2fr repeat(3,minmax(0,1fr));margin-top:26px}
+.cc label{min-width:0;font-size:15px;font-weight:600}
+.cc .cfilters :is(input,select){width:100%;min-width:0;margin-top:5px;padding:11px;border-radius:12px;border:1px solid var(--ink)}
+.cc input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--blue)}
+.cc .pair>div{min-width:0;padding:16px;background:var(--soft,#f1efe7);border-radius:15px}
+.cc .pair{margin:0}
+.cc .pair .meta{font-weight:bold;margin-bottom:5px}
+.cmarks{margin:28px 0}
+#comparison{scroll-margin-top:140px;margin-top:18px}
+@media(max-width:1100px){header .wrap{flex-wrap:wrap}header nav{gap:2px}header nav button{padding:8px}}
+@media(max-width:900px){.cc .cards,.cc .cfilters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:710px){
+ header nav{width:100%;gap:1px;display:flex;justify-content:space-between}
+ header nav button{padding:9px 4px!important;font-size:12px;white-space:nowrap}
+ header nav button svg{display:none}
+ header nav button .count{min-width:15px;padding:1px 3px}
+ .cc .cards,.cc .pair{grid-template-columns:minmax(0,1fr);gap:12px}
+ .cc .cfilters{gap:10px}
+ .cc .cfilters label:first-child,.cc .cfilters label:last-child{grid-column:1/-1}
+ .cc h1{font-size:36px}
+ .cc article{padding:16px}
+ #comparison{scroll-margin-top:175px}
+}
+header nav button.active:hover,.cc .primary:hover{color:white}
+</style><script>window.pathwayData={
+ "admissions": {
+  "iiith:CSE:jee:26": {
+   "branch_code": "CSE",
+   "category": "",
+   "checked": "2026-12-19",
+   "closing_rank": "",
+   "eligibility": "Apply directly with JEE Main 2026 percentiles, application number and scorecard. At least 60% combined in Class 12 maths, physics and chemistry by July 2026. Applications closed.",
+   "eligibility_source": "https://ugadmissions.iiit.ac.in/jee/",
+   "institute_code": "",
+   "pool": "Common and Diversity",
+   "programme": "iiith:CSE",
+   "quota": "",
+   "round": "",
+   "route": "JEE Main",
+   "source": "https://ugadmissions.iiit.ac.in/jee/",
+   "source_id": "iiith:CSE:jee:26",
+   "year": "2026-27"
+  },
+  "iiith:ECE:jee:26": {
+   "branch_code": "ECE",
+   "category": "",
+   "checked": "2026-12-19",
+   "closing_rank": "",
+   "eligibility": "Apply directly with JEE Main 2026 percentiles, application number and scorecard. At least 60% combined in Class 12 maths, physics and chemistry by July 2026. Applications closed.",
+   "eligibility_source": "https://ugadmissions.iiit.ac.in/jee/",
+   "institute_code": "",
+   "pool": "Common and Diversity",
+   "programme": "iiith:ECE",
+   "quota": "",
+   "round": "",
+   "route": "JEE Main",
+   "source": "https://ugadmissions.iiit.ac.in/jee/",
+   "source_id": "iiith:ECE:jee:26",
+   "year": "2026-27"
+  },
+  "tg:CBIT:CSE:25:2:OC:Boys": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "1743",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "CBIT",
+   "pool": "Boys",
+   "programme": "tg:CBIT:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=6",
+   "source_id": "tg:CBIT:CSE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:CBIT:CSE:25:2:OC:Girls": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "2181",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "CBIT",
+   "pool": "Girls",
+   "programme": "tg:CBIT:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=6",
+   "source_id": "tg:CBIT:CSE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:CBIT:ECE:25:2:OC:Boys": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "4205",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "CBIT",
+   "pool": "Boys",
+   "programme": "tg:CBIT:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=6",
+   "source_id": "tg:CBIT:ECE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:CBIT:ECE:25:2:OC:Girls": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "5013",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "CBIT",
+   "pool": "Girls",
+   "programme": "tg:CBIT:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=6",
+   "source_id": "tg:CBIT:ECE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:CVRH:CSE:25:2:OC:Boys": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "6107",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "CVRH",
+   "pool": "Boys",
+   "programme": "tg:CVRH:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=8",
+   "source_id": "tg:CVRH:CSE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:CVRH:CSE:25:2:OC:Girls": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "6870",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "CVRH",
+   "pool": "Girls",
+   "programme": "tg:CVRH:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=8",
+   "source_id": "tg:CVRH:CSE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:CVRH:ECE:25:2:OC:Boys": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "8680",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "CVRH",
+   "pool": "Boys",
+   "programme": "tg:CVRH:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=8",
+   "source_id": "tg:CVRH:ECE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:CVRH:ECE:25:2:OC:Girls": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "8971",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "CVRH",
+   "pool": "Girls",
+   "programme": "tg:CVRH:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=8",
+   "source_id": "tg:CVRH:ECE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:GRRR:CSE:25:2:OC:Boys": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "3569",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "GRRR",
+   "pool": "Boys",
+   "programme": "tg:GRRR:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=10",
+   "source_id": "tg:GRRR:CSE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:GRRR:CSE:25:2:OC:Girls": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "4335",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "GRRR",
+   "pool": "Girls",
+   "programme": "tg:GRRR:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=10",
+   "source_id": "tg:GRRR:CSE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:GRRR:ECE:25:2:OC:Boys": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "5400",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "GRRR",
+   "pool": "Boys",
+   "programme": "tg:GRRR:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=10",
+   "source_id": "tg:GRRR:ECE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:GRRR:ECE:25:2:OC:Girls": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "5900",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "GRRR",
+   "pool": "Girls",
+   "programme": "tg:GRRR:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=10",
+   "source_id": "tg:GRRR:ECE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:IARE:CSE:25:2:OC:Boys": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "10667",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "IARE",
+   "pool": "Boys",
+   "programme": "tg:IARE:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=11",
+   "source_id": "tg:IARE:CSE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:IARE:CSE:25:2:OC:Girls": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "11356",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "IARE",
+   "pool": "Girls",
+   "programme": "tg:IARE:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=11",
+   "source_id": "tg:IARE:CSE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:IARE:ECE:25:2:OC:Boys": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "14510",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "IARE",
+   "pool": "Boys",
+   "programme": "tg:IARE:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=11",
+   "source_id": "tg:IARE:ECE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:IARE:ECE:25:2:OC:Girls": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "14510",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "IARE",
+   "pool": "Girls",
+   "programme": "tg:IARE:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=11",
+   "source_id": "tg:IARE:ECE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:MGIT:CSE:25:2:OC:Boys": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "5862",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "MGIT",
+   "pool": "Boys",
+   "programme": "tg:MGIT:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=19",
+   "source_id": "tg:MGIT:CSE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:MGIT:CSE:25:2:OC:Girls": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "6663",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "MGIT",
+   "pool": "Girls",
+   "programme": "tg:MGIT:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=19",
+   "source_id": "tg:MGIT:CSE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:MGIT:ECE:25:2:OC:Boys": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "9439",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "MGIT",
+   "pool": "Boys",
+   "programme": "tg:MGIT:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=19",
+   "source_id": "tg:MGIT:ECE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:MGIT:ECE:25:2:OC:Girls": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "9890",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "MGIT",
+   "pool": "Girls",
+   "programme": "tg:MGIT:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=19",
+   "source_id": "tg:MGIT:ECE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:SNIS:CSE:25:2:OC:Boys": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "9640",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "SNIS",
+   "pool": "Boys",
+   "programme": "tg:SNIS:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=27",
+   "source_id": "tg:SNIS:CSE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:SNIS:CSE:25:2:OC:Girls": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "9695",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "SNIS",
+   "pool": "Girls",
+   "programme": "tg:SNIS:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=27",
+   "source_id": "tg:SNIS:CSE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:SNIS:ECE:25:2:OC:Boys": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "14612",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "SNIS",
+   "pool": "Boys",
+   "programme": "tg:SNIS:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=27",
+   "source_id": "tg:SNIS:ECE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:SNIS:ECE:25:2:OC:Girls": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "14612",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "SNIS",
+   "pool": "Girls",
+   "programme": "tg:SNIS:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=27",
+   "source_id": "tg:SNIS:ECE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:VASV:CSE:25:2:OC:Boys": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "2089",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VASV",
+   "pool": "Boys",
+   "programme": "tg:VASV:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=30",
+   "source_id": "tg:VASV:CSE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:VASV:CSE:25:2:OC:Girls": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "2358",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VASV",
+   "pool": "Girls",
+   "programme": "tg:VASV:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=30",
+   "source_id": "tg:VASV:CSE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:VASV:ECE:25:2:OC:Boys": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "5339",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VASV",
+   "pool": "Boys",
+   "programme": "tg:VASV:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=30",
+   "source_id": "tg:VASV:ECE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:VASV:ECE:25:2:OC:Girls": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "5908",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VASV",
+   "pool": "Girls",
+   "programme": "tg:VASV:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=30",
+   "source_id": "tg:VASV:ECE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:VJEC:CSE:25:2:OC:Boys": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "1445",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VJEC",
+   "pool": "Boys",
+   "programme": "tg:VJEC:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=32",
+   "source_id": "tg:VJEC:CSE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:VJEC:CSE:25:2:OC:Girls": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "1707",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VJEC",
+   "pool": "Girls",
+   "programme": "tg:VJEC:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=32",
+   "source_id": "tg:VJEC:CSE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:VJEC:ECE:25:2:OC:Boys": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "4044",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VJEC",
+   "pool": "Boys",
+   "programme": "tg:VJEC:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=32",
+   "source_id": "tg:VJEC:ECE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:VJEC:ECE:25:2:OC:Girls": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "4395",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VJEC",
+   "pool": "Girls",
+   "programme": "tg:VJEC:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=32",
+   "source_id": "tg:VJEC:ECE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:VMEG:CSE:25:2:OC:Boys": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "7958",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VMEG",
+   "pool": "Boys",
+   "programme": "tg:VMEG:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=34",
+   "source_id": "tg:VMEG:CSE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:VMEG:CSE:25:2:OC:Girls": {
+   "branch_code": "CSE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "9282",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VMEG",
+   "pool": "Girls",
+   "programme": "tg:VMEG:CSE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=34",
+   "source_id": "tg:VMEG:CSE:25:2:OC:Girls",
+   "year": "2025-26"
+  },
+  "tg:VMEG:ECE:25:2:OC:Boys": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "11467",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VMEG",
+   "pool": "Boys",
+   "programme": "tg:VMEG:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=34",
+   "source_id": "tg:VMEG:ECE:25:2:OC:Boys",
+   "year": "2025-26"
+  },
+  "tg:VMEG:ECE:25:2:OC:Girls": {
+   "branch_code": "ECE",
+   "category": "OC",
+   "checked": "2026-12-19",
+   "closing_rank": "12108",
+   "eligibility": "For 2025 counselling, qualify in TG EAPCET and score at least 45% for OC or 40% for other categories in Intermediate group subjects or equivalent. See the notice for full conditions.",
+   "eligibility_source": "https://smec.ac.in/assets/AICTE/Aicte_mandatory_disclosure.pdf#page=49",
+   "institute_code": "VMEG",
+   "pool": "Girls",
+   "programme": "tg:VMEG:ECE",
+   "quota": "",
+   "round": "Second phase",
+   "route": "TG EAPCET",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=34",
+   "source_id": "tg:VMEG:ECE:25:2:OC:Girls",
+   "year": "2025-26"
+  }
+ },
+ "colleges": {
+  "iiith": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "IIITH|IIIT Hyderabad|IIIT-H",
+   "area": "Hyderabad",
+   "campus": "Gachibowli",
+   "checked": "2026-12-19",
+   "city": "Hyderabad",
+   "district": "Ranga Reddy",
+   "kind": "Private deemed university (2023-24 disclosure)",
+   "name": "International Institute of Information Technology Hyderabad",
+   "source": "https://www.iiit.ac.in/notice-inviting-tender-for-construction-of-ug-sump-5-00-lakhs-litres-capacity-at-palash-nivas/",
+   "source_id": "iiith",
+   "state": "Telangana",
+   "type_source": "https://cdn.iiit.ac.in/cdn/iiit.ac.in/wp-content/uploads/2024/04/EOA-Report-2023-24.pdf#page=1",
+   "website": "https://iiit.ac.in/",
+   "year": "2026-27"
+  },
+  "tg:CBIT": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "CBIT",
+   "area": "Hyderabad",
+   "campus": "Gandipet",
+   "checked": "2026-12-19",
+   "city": "Gandipet",
+   "district": "Ranga Reddy",
+   "kind": "Private",
+   "name": "Chaitanya Bharathi Institute of Technology",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=6",
+   "source_id": "tg:CBIT",
+   "state": "Telangana",
+   "type_source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=6",
+   "website": "https://cbit.ac.in/",
+   "year": "2025-26"
+  },
+  "tg:CVRH": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "CVRH|CVR",
+   "area": "Hyderabad",
+   "campus": "Ibrahimpatnam",
+   "checked": "2026-12-19",
+   "city": "Ibrahimpatnam",
+   "district": "Ranga Reddy",
+   "kind": "Private",
+   "name": "CVR College of Engineering",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=8",
+   "source_id": "tg:CVRH",
+   "state": "Telangana",
+   "type_source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=8",
+   "website": "https://cvr.ac.in/",
+   "year": "2025-26"
+  },
+  "tg:GRRR": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "GRRR|GRIET",
+   "area": "Hyderabad",
+   "campus": "Bachupally",
+   "checked": "2026-12-19",
+   "city": "Bachupally",
+   "district": "Medchal\u2013Malkajgiri",
+   "kind": "Private",
+   "name": "Gokaraju Rangaraju Institute of Engineering and Technology",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=10",
+   "source_id": "tg:GRRR",
+   "state": "Telangana",
+   "type_source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=10",
+   "website": "https://griet.ac.in/",
+   "year": "2025-26"
+  },
+  "tg:IARE": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "IARE",
+   "area": "Hyderabad",
+   "campus": "Dundigal",
+   "checked": "2026-12-19",
+   "city": "Dundigal",
+   "district": "Medchal\u2013Malkajgiri",
+   "kind": "Private",
+   "name": "Institute of Aeronautical Engineering",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=11",
+   "source_id": "tg:IARE",
+   "state": "Telangana",
+   "type_source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=11",
+   "website": "https://iare.ac.in/",
+   "year": "2025-26"
+  },
+  "tg:MGIT": {
+   "aishe": "C-19793",
+   "aishe_source": "https://mgit.ac.in/NEP/",
+   "aliases": "MGIT",
+   "area": "Hyderabad",
+   "campus": "Gandipet",
+   "checked": "2026-12-19",
+   "city": "Gandipet",
+   "district": "Ranga Reddy",
+   "kind": "Private",
+   "name": "Mahatma Gandhi Institute of Technology",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=19",
+   "source_id": "tg:MGIT",
+   "state": "Telangana",
+   "type_source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=19",
+   "website": "https://mgit.ac.in/",
+   "year": "2025-26"
+  },
+  "tg:SNIS": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "SNIS|SNIST|Srinidhi",
+   "area": "Hyderabad",
+   "campus": "Ghatkesar",
+   "checked": "2026-12-19",
+   "city": "Ghatkesar",
+   "district": "Medchal\u2013Malkajgiri",
+   "kind": "Private",
+   "name": "Sreenidhi Institute of Science and Technology",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=27",
+   "source_id": "tg:SNIS",
+   "state": "Telangana",
+   "type_source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=27",
+   "website": "https://sreenidhi.edu.in/",
+   "year": "2025-26"
+  },
+  "tg:VASV": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "VASV|Vasavi|VCE",
+   "area": "Hyderabad",
+   "campus": "Hyderabad",
+   "checked": "2026-12-19",
+   "city": "Hyderabad",
+   "district": "Hyderabad",
+   "kind": "Private",
+   "name": "Vasavi College of Engineering",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=30",
+   "source_id": "tg:VASV",
+   "state": "Telangana",
+   "type_source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=30",
+   "website": "https://vce.ac.in/",
+   "year": "2025-26"
+  },
+  "tg:VJEC": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "VJEC|VNR VJIET|VNRVJIET",
+   "area": "Hyderabad",
+   "campus": "Bachupally",
+   "checked": "2026-12-19",
+   "city": "Bachupally",
+   "district": "Medchal\u2013Malkajgiri",
+   "kind": "Private",
+   "name": "Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering and Technology",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=32",
+   "source_id": "tg:VJEC",
+   "state": "Telangana",
+   "type_source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=32",
+   "website": "https://vnrvjiet.ac.in/",
+   "year": "2025-26"
+  },
+  "tg:VMEG": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "VMEG|Vardhaman",
+   "area": "Hyderabad",
+   "campus": "Shamshabad",
+   "checked": "2026-12-19",
+   "city": "Shamshabad",
+   "district": "Ranga Reddy",
+   "kind": "Private",
+   "name": "Vardhaman College of Engineering",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=34",
+   "source_id": "tg:VMEG",
+   "state": "Telangana",
+   "type_source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=34",
+   "website": "https://vardhaman.org/",
+   "year": "2025-26"
+  }
+ },
+ "fees": {
+  "iiith:CSE:26:hostel": {
+   "amount": "6000",
+   "basis": "month",
+   "checked": "2026-12-19",
+   "extras": "Approximate, paid semester-wise",
+   "item": "hostel",
+   "programme": "iiith:CSE",
+   "scope": "2026 single-degree batch",
+   "source": "https://ugadmissions.iiit.ac.in/fee-single-degree/",
+   "source_id": "iiith:CSE:26:hostel",
+   "year": "2026-27"
+  },
+  "iiith:CSE:26:mess": {
+   "amount": "5000",
+   "basis": "month",
+   "checked": "2026-12-19",
+   "extras": "Approximate, paid semester-wise",
+   "item": "mess",
+   "programme": "iiith:CSE",
+   "scope": "2026 single-degree batch",
+   "source": "https://ugadmissions.iiit.ac.in/fee-single-degree/",
+   "source_id": "iiith:CSE:26:mess",
+   "year": "2026-27"
+  },
+  "iiith:CSE:26:tuition": {
+   "amount": "500000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Hostel and mess extra. Tuition can change annually.",
+   "item": "tuition",
+   "programme": "iiith:CSE",
+   "scope": "2026 single-degree batch",
+   "source": "https://ugadmissions.iiit.ac.in/fee-single-degree/",
+   "source_id": "iiith:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "iiith:ECE:26:hostel": {
+   "amount": "6000",
+   "basis": "month",
+   "checked": "2026-12-19",
+   "extras": "Approximate, paid semester-wise",
+   "item": "hostel",
+   "programme": "iiith:ECE",
+   "scope": "2026 single-degree batch",
+   "source": "https://ugadmissions.iiit.ac.in/fee-single-degree/",
+   "source_id": "iiith:ECE:26:hostel",
+   "year": "2026-27"
+  },
+  "iiith:ECE:26:mess": {
+   "amount": "5000",
+   "basis": "month",
+   "checked": "2026-12-19",
+   "extras": "Approximate, paid semester-wise",
+   "item": "mess",
+   "programme": "iiith:ECE",
+   "scope": "2026 single-degree batch",
+   "source": "https://ugadmissions.iiit.ac.in/fee-single-degree/",
+   "source_id": "iiith:ECE:26:mess",
+   "year": "2026-27"
+  },
+  "iiith:ECE:26:tuition": {
+   "amount": "500000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Hostel and mess extra. Tuition can change annually.",
+   "item": "tuition",
+   "programme": "iiith:ECE",
+   "scope": "2026 single-degree batch",
+   "source": "https://ugadmissions.iiit.ac.in/fee-single-degree/",
+   "source_id": "iiith:ECE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:CBIT:CSE:26:tuition": {
+   "amount": "183000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:CBIT:CSE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=4",
+   "source_id": "tg:CBIT:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:CBIT:ECE:26:tuition": {
+   "amount": "183000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:CBIT:ECE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=4",
+   "source_id": "tg:CBIT:ECE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:CVRH:CSE:26:tuition": {
+   "amount": "163000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:CVRH:CSE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=4",
+   "source_id": "tg:CVRH:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:CVRH:ECE:26:tuition": {
+   "amount": "163000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:CVRH:ECE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=4",
+   "source_id": "tg:CVRH:ECE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:GRRR:CSE:26:tuition": {
+   "amount": "160500",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:GRRR:CSE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=4",
+   "source_id": "tg:GRRR:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:GRRR:ECE:26:tuition": {
+   "amount": "160500",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:GRRR:ECE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=4",
+   "source_id": "tg:GRRR:ECE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:IARE:CSE:26:tuition": {
+   "amount": "97500",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:IARE:CSE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=4",
+   "source_id": "tg:IARE:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:IARE:ECE:26:tuition": {
+   "amount": "97500",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:IARE:ECE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=4",
+   "source_id": "tg:IARE:ECE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:MGIT:CSE:25:notice": {
+   "amount": "200000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Different date and fee description. Do not add the two amounts. Final bill not verified.",
+   "item": "tuition",
+   "programme": "tg:MGIT:CSE",
+   "scope": "Earlier provisional student fee for 2025 entrants, subject to court orders",
+   "source": "https://mgit.ac.in/wp-content/uploads/2025/07/TGEAPCET-2025-%E2%80%93-Admission-%E2%80%93-Reporting-%E2%80%93-Checklist-%E2%80%93-Convener-Quota.pdf#page=2",
+   "source_id": "tg:MGIT:CSE:25:notice",
+   "year": "2025-26"
+  },
+  "tg:MGIT:CSE:26:tuition": {
+   "amount": "167000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "State order. See the different provisional MGIT notice below. Confirm the payable amount with MGIT. Special and admission fees extra.",
+   "item": "tuition",
+   "programme": "tg:MGIT:CSE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=6",
+   "source_id": "tg:MGIT:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:MGIT:ECE:25:notice": {
+   "amount": "200000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Different date and fee description. Do not add the two amounts. Final bill not verified.",
+   "item": "tuition",
+   "programme": "tg:MGIT:ECE",
+   "scope": "Earlier provisional student fee for 2025 entrants, subject to court orders",
+   "source": "https://mgit.ac.in/wp-content/uploads/2025/07/TGEAPCET-2025-%E2%80%93-Admission-%E2%80%93-Reporting-%E2%80%93-Checklist-%E2%80%93-Convener-Quota.pdf#page=2",
+   "source_id": "tg:MGIT:ECE:25:notice",
+   "year": "2025-26"
+  },
+  "tg:MGIT:ECE:26:tuition": {
+   "amount": "167000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "State order. See the different provisional MGIT notice below. Confirm the payable amount with MGIT. Special and admission fees extra.",
+   "item": "tuition",
+   "programme": "tg:MGIT:ECE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=6",
+   "source_id": "tg:MGIT:ECE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:SNIS:CSE:26:tuition": {
+   "amount": "133000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:SNIS:CSE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=7",
+   "source_id": "tg:SNIS:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:SNIS:ECE:26:tuition": {
+   "amount": "133000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:SNIS:ECE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=7",
+   "source_id": "tg:SNIS:ECE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:VASV:CSE:26:tuition": {
+   "amount": "175000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:VASV:CSE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=8",
+   "source_id": "tg:VASV:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:VASV:ECE:26:tuition": {
+   "amount": "175000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:VASV:ECE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=8",
+   "source_id": "tg:VASV:ECE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:VJEC:CSE:26:tuition": {
+   "amount": "159600",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:VJEC:CSE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=8",
+   "source_id": "tg:VJEC:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:VJEC:ECE:26:tuition": {
+   "amount": "159600",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:VJEC:ECE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=8",
+   "source_id": "tg:VJEC:ECE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:VMEG:CSE:26:tuition": {
+   "amount": "140000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:VMEG:CSE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=8",
+   "source_id": "tg:VMEG:CSE:26:tuition",
+   "year": "2026-27"
+  },
+  "tg:VMEG:ECE:26:tuition": {
+   "amount": "140000",
+   "basis": "year",
+   "checked": "2026-12-19",
+   "extras": "Admission and special fees excluded. Hostel costs separate.",
+   "item": "tuition",
+   "programme": "tg:VMEG:ECE",
+   "scope": "Telangana G.O. 06 \u00b7 4 March 2026 \u00b7 2025\u201326 to 2027\u201328 block",
+   "source": "https://vce.ac.in/downloads/2026/go-ms-6-be-btech-07-03-2026.pdf#page=8",
+   "source_id": "tg:VMEG:ECE:26:tuition",
+   "year": "2026-27"
+  }
+ },
+ "programmes": {
+  "iiith:CSE": {
+   "body": "IIIT Hyderabad",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "iiith",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "100",
+   "intake_scope": "JEE Main route only",
+   "intake_source": "https://ugadmissions.iiit.ac.in/jee/",
+   "programme_source": "https://ugadmissions.iiit.ac.in/jee/",
+   "source": "https://ugadmissions.iiit.ac.in/jee/",
+   "source_id": "iiith:CSE",
+   "year": "2026-27"
+  },
+  "iiith:ECE": {
+   "body": "IIIT Hyderabad",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "iiith",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "70",
+   "intake_scope": "JEE Main route only",
+   "intake_source": "https://ugadmissions.iiit.ac.in/jee/",
+   "programme_source": "https://ugadmissions.iiit.ac.in/jee/",
+   "source": "https://ugadmissions.iiit.ac.in/jee/",
+   "source_id": "iiith:ECE",
+   "year": "2026-27"
+  },
+  "tg:CBIT:CSE": {
+   "body": "Osmania University",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "tg:CBIT",
+   "degree": "B.E.",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.cbit.ac.in/wp-content/uploads/2026/03/AICTE_Mandatory-Disclosure-Final_CBIT2026.pdf",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=6",
+   "source_id": "tg:CBIT:CSE",
+   "year": "2025-26"
+  },
+  "tg:CBIT:ECE": {
+   "body": "Osmania University",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "tg:CBIT",
+   "degree": "B.E.",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.cbit.ac.in/wp-content/uploads/2026/03/AICTE_Mandatory-Disclosure-Final_CBIT2026.pdf",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=6",
+   "source_id": "tg:CBIT:ECE",
+   "year": "2025-26"
+  },
+  "tg:CVRH:CSE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "tg:CVRH",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.cvr.ac.in/home4/BTech%20academic%20regulations.pdf#page=1",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=8",
+   "source_id": "tg:CVRH:CSE",
+   "year": "2025-26"
+  },
+  "tg:CVRH:ECE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "tg:CVRH",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.cvr.ac.in/home4/BTech%20academic%20regulations.pdf#page=1",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=8",
+   "source_id": "tg:CVRH:ECE",
+   "year": "2025-26"
+  },
+  "tg:GRRR:CSE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "tg:GRRR",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.griet.ac.in/2025/GR25/GR25%20EEE.pdf#page=2",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=10",
+   "source_id": "tg:GRRR:CSE",
+   "year": "2025-26"
+  },
+  "tg:GRRR:ECE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "tg:GRRR",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.griet.ac.in/2025/GR25/GR25%20EEE.pdf#page=2",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=10",
+   "source_id": "tg:GRRR:ECE",
+   "year": "2025-26"
+  },
+  "tg:IARE:CSE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "tg:IARE",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.iare.ac.in/?q=pages%2Fcourses-offered",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=11",
+   "source_id": "tg:IARE:CSE",
+   "year": "2025-26"
+  },
+  "tg:IARE:ECE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "tg:IARE",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.iare.ac.in/?q=pages%2Fcourses-offered",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=11",
+   "source_id": "tg:IARE:ECE",
+   "year": "2025-26"
+  },
+  "tg:MGIT:CSE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "tg:MGIT",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://mgit.ac.in/ug-pg-course-list/",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=19",
+   "source_id": "tg:MGIT:CSE",
+   "year": "2025-26"
+  },
+  "tg:MGIT:ECE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "tg:MGIT",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://mgit.ac.in/ug-pg-course-list/",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=19",
+   "source_id": "tg:MGIT:ECE",
+   "year": "2025-26"
+  },
+  "tg:SNIS:CSE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "tg:SNIS",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://sreenidhi.edu.in/wp-content/uploads/2024/11/A22-Academic-Regulations.pdf#page=2",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=27",
+   "source_id": "tg:SNIS:CSE",
+   "year": "2025-26"
+  },
+  "tg:SNIS:ECE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "tg:SNIS",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://sreenidhi.edu.in/wp-content/uploads/2024/11/A22-Academic-Regulations.pdf#page=2",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=27",
+   "source_id": "tg:SNIS:ECE",
+   "year": "2025-26"
+  },
+  "tg:VASV:CSE": {
+   "body": "Osmania University",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "tg:VASV",
+   "degree": "B.E.",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://vce.ac.in/academics/courses-offered.php",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=30",
+   "source_id": "tg:VASV:CSE",
+   "year": "2025-26"
+  },
+  "tg:VASV:ECE": {
+   "body": "Osmania University",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "tg:VASV",
+   "degree": "B.E.",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://vce.ac.in/academics/courses-offered.php",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=30",
+   "source_id": "tg:VASV:ECE",
+   "year": "2025-26"
+  },
+  "tg:VJEC:CSE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "tg:VJEC",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.vnrvjiet.ac.in/academics/programmes",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=32",
+   "source_id": "tg:VJEC:CSE",
+   "year": "2025-26"
+  },
+  "tg:VJEC:ECE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "tg:VJEC",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.vnrvjiet.ac.in/academics/programmes",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=32",
+   "source_id": "tg:VJEC:ECE",
+   "year": "2025-26"
+  },
+  "tg:VMEG:CSE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "CSE",
+   "checked": "2026-12-19",
+   "college": "tg:VMEG",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://academics.vardhaman.org/wp-content/uploads/2026/05/R22_BTech_Academic_Regulations.pdf#page=1",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=34",
+   "source_id": "tg:VMEG:CSE",
+   "year": "2025-26"
+  },
+  "tg:VMEG:ECE": {
+   "body": "Jawaharlal Nehru Technological University Hyderabad",
+   "branch": "ECE",
+   "checked": "2026-12-19",
+   "college": "tg:VMEG",
+   "degree": "B.Tech",
+   "duration": "4",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://academics.vardhaman.org/wp-content/uploads/2026/05/R22_BTech_Academic_Regulations.pdf#page=1",
+   "source": "https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=34",
+   "source_id": "tg:VMEG:ECE",
+   "year": "2025-26"
+  }
+ }
+}
+</script><script>const Colleges = (() => {
+ const db=window.pathwayData
+ const values=Object.values
+ const marks=new Set(), picks=new Set()
+ const empty=()=>({q:'',state:'',branch:'',route:'',local:false,offset:0})
+ let filters=empty(), profile='', comparing=false
+ const perPage=6
+ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const text=s=>esc(s)||'Not verified'
+ const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu,'')
+ const link=(url,label='Source')=>url?`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)}</a>`:''
+ const branches=Object.assign(Object.create(null),{CSE:'Computer Science and Engineering',ECE:'Electronics and Communication Engineering'})
+ const group=(rows,key)=>{
+   const map=new Map()
+   for(const row of values(rows)){
+     const k=row[key]
+     if(!map.has(k)) map.set(k,[])
+     map.get(k).push(row)
+   }
+   return id=>map.get(id)||[]
+ }
+ const courses=group(db.programmes,'college'), admissions=group(db.admissions,'programme'), fees=group(db.fees,'programme')
+ const campuses=values(db.colleges).sort((a,b)=>a.name.localeCompare(b.name))
+ const search=new Map(campuses.map(c=>[c.source_id,[c.name,c.aliases,c.campus,c.city,c.district,c.area,c.aishe].map(fold)]))
+ const unique=a=>[...new Set(a.filter(Boolean))].sort()
+ // The reviewed catalogue uses the 2026–27 admissions cycle as its baseline.
+ const status=y=>Number(y.slice(0,4))<2026?'Previous cycle · '+y:'Verified for '+y
+ const field=(name,value)=>`<div class="cf"><strong>${name}</strong><div>${value}</div></div>`
+ const targets=p=>admissions(p.source_id)
+ const routes=p=>unique(targets(p).map(a=>a.route))
+ const match=p=>(!filters.branch||p.branch===filters.branch)&&(!filters.route||routes(p).includes(filters.route))
+ function chooser(title,k,options){
+   return `<label>${title}<select aria-label="${title}" data-filter="${k}"><option value="">All</option>${options.map(x=>`<option ${filters[k]===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
+ }
+ function directory(){
+   main.innerHTML=`<section class="cc"><div class="row"><h1>Colleges</h1><button class="secondary" data-do="saved">College shortlist (${marks.size})</button></div>
+   <p>Start with Hyderabad-area engineering. CSE covers computer science and engineering. ECE covers electronics and communication engineering.</p>
+   <div class="cfilters"><label>Search campuses<input type="search" value="${esc(filters.q)}" data-filter="q" placeholder="Name, alias, city or district"></label>
+   ${chooser('State','state',unique(campuses.map(c=>c.state)))}
+   ${chooser('Branch','branch',unique(values(db.programmes).map(p=>p.branch)))}
+   ${chooser('Admission route','route',unique(values(db.admissions).map(a=>a.route)))}</div>
+   <div class="line"><button data-do="local" aria-pressed="${filters.local}" class="chip ${filters.local?'selected':''}">Hyderabad area</button>
+   <button data-do="reset" class="link">Clear filters</button></div>
+   <div id="campuses"></div></section>`
+   renderCards()
+ }
+ function renderCards(){
+   const needle=fold(filters.q)
+   const found=campuses.filter(c=>(!filters.local||c.area==='Hyderabad')&&(!filters.state||filters.state===c.state)&&
+     (!needle||search.get(c.source_id).some(s=>s.includes(needle)))&&
+     ((!filters.branch&&!filters.route)||courses(c.source_id).some(match)))
+   const n=found.length, start=filters.offset
+   $('#campuses').innerHTML=`<p role="status">${n?`${start+1}–${Math.min(start+perPage,n)} of ${n} campuses`:'No matches in the reviewed set. Try clearing a filter.'}</p>
+   <div class="cards">${found.slice(start,start+perPage).map(c=>{
+     const ps=courses(c.source_id).filter(match)
+     return `<article><div class="meta">${esc(c.campus||c.city)} · ${text(c.district)} district</div>
+       <h3>${esc(c.name)}</h3><small>${esc(c.aliases.split('|').join(' · '))}</small>
+       <p>${esc(unique(ps.map(p=>p.branch)).join(' · ')||'Directory listing')}<br>${esc(unique(ps.flatMap(routes)).join(' · '))}</p>
+       <button data-do="campus" data-id="${c.source_id}" class="secondary" title="${esc(c.name)}">View campus</button></article>`
+   }).join('')}</div>
+   ${n>perPage?`<div class="line"><button class="secondary" data-do="prev" ${start?'':'disabled'}>Previous</button>Page ${start/perPage+1} of ${Math.ceil(n/perPage)}<button class="secondary" data-do="next" ${start+perPage>=n?'disabled':''}>Next</button></div>`:''}`
+ }
+ function facts(p){
+   const c=db.colleges[p.college], rows=targets(p), costs=[...fees(p.source_id)].sort((a,b)=>b.year.localeCompare(a.year))
+   const money=item=>costs.filter(f=>f.item===item).map(f=>`<p><b>₹${Number(f.amount).toLocaleString('en-IN')} / ${esc(f.basis)}</b> · ${esc(f.year)} ${link(f.source,'Fee source')}<br>${esc(f.scope)} · ${text(f.extras)}<br><small>Checked ${esc(f.checked)}</small></p>`).join('')||'Not verified'
+   const distinct=fn=>unique(rows.map(fn)).join('<br>')||'Not verified'
+   return {
+     'Programme':`${esc(p.degree)} · ${esc(p.branch)} · ${esc(branches[p.branch]||p.branch)}<br>${esc(c.name)} · ${text(c.district)}`,
+     'Programme evidence':`${esc(status(p.year))} · ${link(p.source,'Listing')} · checked ${esc(p.checked)}`,
+     'Duration & affiliation':`${p.duration?esc(p.duration)+' years':'Not verified'} ${link(p.programme_source,'Course source')}<br>${text(p.body)} ${link(p.source,'Cycle source')}`,
+     'Admission route':distinct(a=>`${esc(a.route)} · ${esc(status(a.year))} · ${esc([a.institute_code,a.branch_code].filter(Boolean).join(' / '))} ${link(a.source)} · checked ${esc(a.checked)}`),
+     'Eligibility':distinct(a=>`${esc(a.route)} · ${esc(a.year)} · ${text(a.eligibility)} ${link(a.eligibility_source,'Requirements')}`),
+     'Tuition':money('tuition'),'Hostel':money('hostel'),'Mess':money('mess'),
+     'Sanctioned intake':p.intake?`${esc(p.intake)} · ${esc(p.year)} · ${esc(p.intake_scope)} ${link(p.intake_source)}`:'Not verified',
+     'Historical closing ranks':rows.filter(a=>a.closing_rank).map(a=>`<p>${esc(a.route)} · ${esc(a.year)} · ${esc(a.round)}<br>${esc(a.category)} · ${esc(a.pool)} · <b>${esc(a.closing_rank)}</b><br>Quota: ${text(a.quota)} · ${link(a.source,'Rank list')}</p>`).join('')||'Not verified',
+     'Approval & placements':`Not verified · ${link(c.website,'Check with campus')}`
+   }
+ }
+ const caution=`<div class="hint">Historical ranks are not admission guarantees. Compare only the same exam, year, phase and seat pool. OC means open competition. The 2025 Telangana list excludes special reservation cases and says girls can also take boys’ seats. ${link('https://tgeapcet.nic.in/files/TGEAPCET_2025_LASTRANKS_SecondPhase.pdf#page=34','Read conditions')} Missing costs are unknown, never zero.</div>`
+ const bookmarkButton=p=>`<button class="secondary" data-do="mark" data-id="${p.source_id}" aria-pressed="${marks.has(p.source_id)}">${marks.has(p.source_id)?'Remove':'Shortlist'} ${esc(p.branch)}</button>`
+ function campus(){
+   const c=db.colleges[profile], ps=[...courses(profile)].sort((a,b)=>Number(match(b))-Number(match(a)))
+   main.innerHTML=`<section class="cc"><div class="row"><button class="link" data-do="back">Back to colleges</button><button class="secondary" data-do="saved">College shortlist (${marks.size})</button></div>
+   <div class="meta">Directory listing · ${esc(c.year)} · checked ${esc(c.checked)} · ${link(c.source,'Campus source')}</div>
+   <h1>${esc(c.name)}</h1><p>${esc(c.aliases.split('|').join(' · '))} · ${text(c.campus)} · ${text(c.district)} district · ${esc(c.state)}</p>
+   <p>${text(c.kind)} ${link(c.type_source)} · AISHE code: ${text(c.aishe)} ${link(c.aishe_source)} · ${link(c.website,'Official website')}</p>
+   ${c.area==='Hyderabad'?'<p>Branch and route checks are cycle-specific. A newer fee order does not confirm current admissions.</p>':''}
+   ${ps.length?caution:'<p>Programmes and admissions: Not verified</p>'}
+   <div class="cards profiles">${ps.map(p=>`<article><div class="row"><h2>${esc(p.branch)}</h2>${bookmarkButton(p)}</div>${Object.entries(facts(p)).map(([k,v])=>field(k,v)).join('')}</article>`).join('')}</div></section>`
+ }
+ function shortlist(){
+   if(!marks.size)return
+   const selected=[...picks].map(id=>db.programmes[id])
+   const chosen=selected.length===2&&comparing
+   const pairs=chosen?selected.map(facts):[]
+   $('#list').insertAdjacentHTML('beforebegin',`<section class="cc cmarks"><div class="row"><h2>College programmes</h2><button class="secondary" data-do="back">Browse colleges</button></div>
+   <p>These bookmarks stay in this tab only. Choose two to compare.</p>
+   ${[...marks].map(id=>{
+     const p=db.programmes[id]
+     return `<div class="row cf"><label><input type="checkbox" data-do="pick" data-id="${id}" ${picks.has(id)?'checked':picks.size===2?'disabled':''}> ${esc(db.colleges[p.college].name)} · ${esc(p.branch)}</label>${bookmarkButton(p)}</div>`
+   }).join('')}
+   <button class="primary" data-do="compare" ${picks.size===2?'':'disabled'}>${chosen?'Close comparison':'Compare programmes'}</button>
+   ${chosen?`<div id="comparison">${caution}${Object.keys(pairs[0]).map(label=>`<section class="cf"><strong>${label}</strong><div class="pair">${pairs.map((f,i)=>`<div><div class="meta">${esc(db.colleges[selected[i].college].aliases.split('|')[0]||db.colleges[selected[i].college].name)} · ${esc(selected[i].branch)}</div>${f[label]}</div>`).join('')}</div></section>`).join('')}</div>`:''}
+   </section>`)
+ }
+ document.addEventListener('input',e=>{
+   if(!e.target.closest('.cc'))return
+   const k=e.target.dataset.filter
+   if(k){filters[k]=e.target.value;filters.offset=0;renderCards()}
+ })
+ document.addEventListener('click',e=>{
+   const el=e.target.closest('.cc [data-do]')
+   if(!el)return
+   const {do:action,id}=el.dataset
+   switch(action){
+     case 'reset':filters=empty();break
+     case 'local':filters={...empty(),local:!filters.local};break
+     case 'next':filters.offset+=perPage;break
+     case 'prev':filters.offset-=perPage;break
+     case 'campus':profile=id;campus();window.scrollTo(0,0);return
+     case 'back':go(3);return
+     case 'saved':go(2);return
+     case 'mark':
+       if(marks.has(id)){marks.delete(id);picks.delete(id)}else marks.add(id)
+       comparing=false;nav()
+       if(page===3){campus();return}
+       results();return
+     case 'pick':if(el.checked)picks.add(id);else picks.delete(id)
+       comparing=false;results();return
+     case 'compare':comparing=!comparing;results();$('#comparison')?.scrollIntoView();return
+     default:return
+   }
+   directory();window.scrollTo(0,0)
+ })
+ const guideCampuses=new Map([['IIIT Hyderabad','iiith'],['Mahatma Gandhi Institute of Technology (MGIT)','tg:MGIT']])
+ function guideLink(name){
+   const id=guideCampuses.get(name)
+   return id&&db.colleges[id]?`<button class="secondary" onclick="modal.close();Colleges.visit('${id}')">View engineering campus</button>`:''
+ }
+ function visit(id){go(3);profile=id;campus()}
+ return {open:directory,guideLink,visit,shortlist,size:()=>marks.size,clear(){marks.clear();picks.clear();comparing=false;filters=empty();profile=''}}
+})()
+</script></head><body><header><div class="wrap"><button class="brand" onclick="guide()"><svg width="42" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#fffdf6">
  <circle cx="24" cy="24" r="22.6" stroke="#20213b" stroke-width="2.4" fill="#495fe8"/>
  <circle cx="24" cy="24" r="18.5" stroke="#20213b" stroke-width="1.7"/>
  <path d="M24 6v4m0 28v4M6 24h4m28 0h4" stroke="#20213b" stroke-width="2.6" stroke-linecap="round"/>
@@ -429,13 +2058,13 @@ const introArt=`<svg class="fly" aria-hidden="true" viewBox="0 0 220 145" fill="
 
 </script><script>
 const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
-const icons={guide:'M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 0-4-2-9 0ZM12 5v15',explore:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2 6-6 2 2-6Z',save:'M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3'}
+const icons={college:'M2 9L12 3 22 9H2M5 12V19M12 12V19M19 12V19M2 22H22',guide:'M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 0-4-2-9 0ZM12 5v15',explore:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2 6-6 2 2-6Z',save:'M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3'}
 function icon(key,fill=false){return `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="${fill?'currentColor':'none'}"><path d="${icons[key]}"/></svg>`}
 $('#help').innerHTML=icon('help')+' Help'
 let page=0,step=0,stage=-1,picks=new Set(),saved=new Set(),prefs={},filter=5,query='',mode='',compare=false
-function nav(){ $('nav').innerHTML=['My guide','Explore paths','Shortlist'].map((s,i)=>`<button onclick="go(${i})" class="${page===i?'active':''}">${icon(['guide','explore','save'][i])}${s}${i===2?'<span class="count">'+saved.size+'</span>':''}</button>`).join('') }
+function nav(){ $('nav').innerHTML=['My guide','Explore paths','Shortlist','Colleges'].map((s,i)=>`<button onclick="go(${i})" class="${page===i?'active':''}">${icon(['guide','explore','save','college'][i])}${s}${i===2?'<span class="count">'+(saved.size+Colleges.size())+'</span>':''}</button>`).join('') }
 function guide(){go(0,0)}
-function go(p,n=step){page=p;step=n;nav();if(p===0){if(n===0)start();else workspace()}else results();window.scrollTo(0,0)}
+function go(p,n=step){page=p;step=n;nav();if(p===0){if(n===0)start();else workspace()}else if(p===3)Colleges.open();else results();window.scrollTo(0,0)}
 function chips(list,start){return '<div class="chips">'+list.map((s,i)=>`<button aria-pressed="${picks.has(i+start)}" class="chip ${picks.has(i+start)?'selected':''}" onclick="toggle(${i+start},this)">${s}</button>`).join('')+'</div>'}
 function toggle(i,b){if(picks.has(i))picks.delete(i);else picks.add(i);b.classList.toggle('selected');b.setAttribute('aria-pressed',picks.has(i));listing()}
 function select(k,title,arr){return `<label class="field">${title}<select onchange="prefs.${k}=this.selectedIndex;listing()">${arr.map((x,i)=>`<option ${prefs[k]===i?'selected':''}>${x}</option>`).join('')}</select></label>`}
@@ -491,15 +2120,16 @@ function deadlineText(p){
 function card(p){let a=assess(p);return `<article><div class="row"><div><div class="meta">${p.place}</div><h3>${p.title}</h3></div>${bookmark(p)}</div><p>${p.where}</p>${deadlineText(p)}<div>${p.study}</div><small>${p.time} · ${p.cost}</small>${page===1?'':'<div class="note '+(a.caution?'warning':'')+'">'+(a.caution?'<b>Check first</b><br>':'')+why(p)+' '+a.notes.join(' ')+'</div>'}<button class="secondary bottom" onclick="detail(${p.id})">Details & sources</button></article>`}
 function results(){let savedView=page===2;main.innerHTML=`<div class="row"><h1>${['Your study paths','Explore paths','My shortlist'][page]}</h1>${savedView?'<button class="secondary my-applications" onclick="openAccount(&quot;applications&quot;)">My applications</button>':''}${savedView&&saved.size?'<div class="line">'+(saved.size>1?'<button class="secondary" onclick="compare=!compare;results()">'+(compare?'Show cards':'Compare')+'</button>':'')+'<button class="secondary" onclick="print()">Print / PDF</button></div>':''}</div><p>${['Based on your answers · '+stages[stage<0?5:stage][0],'Search by course, college or city. Your guide choices stay unchanged.','Unsaved bookmarks disappear when you reload or close this tab.'][page]}</p>${page===1?`<div class="tools"><input aria-label="Search" placeholder="Search subject, college or place" oninput="query=this.value;listing()"><select aria-label="Stage" onchange="filter=+this.value;listing()">${[5,0,1,2,3,4].map(i=>'<option value="'+i+'" '+(i===filter?'selected':'')+'>'+(i===5?'All stages':stages[i][0])+'</option>').join('')}</select><select aria-label="Type" onchange="mode=this.value;listing()">${['','Flexible','UK','Campus'].map(x=>'<option value="'+x+'" '+(mode===x?'selected':'')+'>'+(x==='UK'?'Study abroad':x||'All locations')+'</option>').join('')}</select></div>`:''}
 <div class="hint">India-focused sample with a UK example. Fees and requirements apply only to the cited cycles. Current openings, recognition and complete costs are not verified. Check Details & sources.</div><div id="list"></div>`
-if(page===1)main.querySelector('input').value=query;listing()}
+if(page===1)main.querySelector('input').value=query;
+if(savedView)Colleges.shortlist();listing()}
 function subject(p){return Number(p.tags.some(t=>t<8&&picks.has(t)))}
 function listing(){let a=paths.filter(Boolean).filter(p=>page===2?saved.has(p.id):page===0?stage===5||p.stage.includes(stage):(filter===5||p.stage.includes(filter))&&(!mode||(mode==='Campus'?!['Flexible','UK'].includes(p.place):p.place===mode))&&[p.title,p.place,p.study,p.where].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
 if(page===0)a.sort((x,y)=>subject(y)-subject(x)||Number(assess(x).caution)-Number(assess(y).caution)||match(y).length-match(x).length)
 if(page===1)main.querySelector('.hint').textContent=a.length+' matches · '+paths.filter(Boolean).length+' study paths. Fees and entry rules are specific to each cited cycle.';if(page===0){let hits=a.filter(p=>match(p).length).length;$('#total').textContent=picks.size?hits+' of '+a.length+' share your choices':a.length+' paths to explore'}
-$('#list').innerHTML=!a.length?`<div class="empty">${draw(5)}<h2>${page===2?'Your shortlist is empty':'No matching examples'}</h2><p>${page===2?'Use the bookmark on any path to save it here.':'Try another subject or clear your filters.'}</p><button class="primary" onclick="query=mode='';filter=5;go(1)">${page===2?'Explore paths':'Clear filters'}</button></div>`:page===2&&compare?`<div class="wide"><table>${[['Path',p=>p.title+' '+bookmark(p)],['Where',p=>p.where+' · '+p.place],['Study or work',p=>p.study],['Entry',p=>p.entry],['Time',p=>p.time],['Cost',p=>p.cost],['Possible direction',p=>p.possible],['Fit',p=>why(p)+' '+assess(p).notes.join(' ')],['Sources',refs]].map(([name,fn])=>'<tr><th>'+name+'</th>'+a.map(p=>'<td>'+fn(p)+'</td>').join('')+'</tr>').join('')}</table></div>`:'<div class="grid">'+a.map(card).join('')+'</div>'}
+$('#list').innerHTML=page===2&&!a.length&&Colleges.size()?'':!a.length?`<div class="empty">${draw(5)}<h2>${page===2?'Your shortlist is empty':'No matching examples'}</h2><p>${page===2?'Use the bookmark on any path to save it here.':'Try another subject or clear your filters.'}</p><button class="primary" onclick="query=mode='';filter=5;go(1)">${page===2?'Explore paths':'Clear filters'}</button></div>`:page===2&&compare?`<div class="wide"><table>${[['Path',p=>p.title+' '+bookmark(p)],['Where',p=>p.where+' · '+p.place],['Study or work',p=>p.study],['Entry',p=>p.entry],['Time',p=>p.time],['Cost',p=>p.cost],['Possible direction',p=>p.possible],['Fit',p=>why(p)+' '+assess(p).notes.join(' ')],['Sources',refs]].map(([name,fn])=>'<tr><th>'+name+'</th>'+a.map(p=>'<td>'+fn(p)+'</td>').join('')+'</tr>').join('')}</table></div>`:'<div class="grid">'+a.map(card).join('')+'</div>'}
 function show(title,html){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Close" class="close" onclick="modal.close()">×</button></div>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
-function detail(id){let p=paths[id];show(p.title,`<p>${p.where} · ${p.place}</p>${deadlineText(p)}<div class="stack"><button class="primary" onclick="save(${id})">${saved.has(id)?'Remove from shortlist':'Save to shortlist'}</button><div>${p.study}</div><div class="note"><b>Why explore this?</b>${why(p)} ${assess(p).notes.join(' ')}</div><div><b>Entry example</b>${p.entry}</div><div><b>Duration and cost</b>${p.time}<br>${p.cost}</div><div><b>Possible direction · our interpretation</b>${p.possible}. Outcomes depend on experience and available opportunities.</div><div><b>Before you decide</b>Check the current notice, subject requirements, local rules, any category concessions and all additional costs with the provider. Admission and availability are not verified.</div><div><b>Sources for the example</b>${refs(p)}<small>Updated ${p.revision?p.revision.slice(0,10):p.id<19?'2026-12-14':'2026-12-16'}. Dates indicate the intake or document version. Exact publication date not verified unless shown.</small></div></div>`)}
-function about(){show('Using Pathway','<div class="stack"><div><b>My guide</b>Choose a stage and share as much as you want. Your answers are self-reported. Change your stage or update your preferences at any time.</div><div><b>Explore paths</b>Search example programmes, including distance learning and study abroad. These examples do not cover every institution or course.</div><div><b>Shortlist</b>Bookmark two or more choices to compare them. Use Print / PDF to keep a copy. Use Sign in beside Help to access your account. Approved accounts can use Save guide to keep answers and bookmarks.</div><div><b>Privacy</b>Reloading clears guest choices. Sign out separately to end an account session. Opening sources takes you to external sites.</div><button class="secondary" onclick="resetGuide()">Clear choices in this tab</button></div>')}
+function detail(id){let p=paths[id];show(p.title,`<p>${p.where} · ${p.place}</p>${Colleges.guideLink(p.where)}${deadlineText(p)}<div class="stack"><button class="primary" onclick="save(${id})">${saved.has(id)?'Remove from shortlist':'Save to shortlist'}</button><div>${p.study}</div><div class="note"><b>Why explore this?</b>${why(p)} ${assess(p).notes.join(' ')}</div><div><b>Entry example</b>${p.entry}</div><div><b>Duration and cost</b>${p.time}<br>${p.cost}</div><div><b>Possible direction · our interpretation</b>${p.possible}. Outcomes depend on experience and available opportunities.</div><div><b>Before you decide</b>Check the current notice, subject requirements, local rules, any category concessions and all additional costs with the provider. Admission and availability are not verified.</div><div><b>Sources for the example</b>${refs(p)}<small>Updated ${p.revision?p.revision.slice(0,10):p.id<19?'2026-12-14':'2026-12-16'}. Dates indicate the intake or document version. Exact publication date not verified unless shown.</small></div></div>`)}
+function about(){show('Using Pathway','<div class="stack"><div><b>My guide</b>Choose a stage and share as much as you want. Your answers are self-reported. Change your stage or update your preferences at any time.</div><div><b>Explore paths</b>Search example programmes, including distance learning and study abroad. These examples do not cover every institution or course.</div><div><b>Colleges</b>Check each programme’s cycle and compare two options. College bookmarks stay in this tab only, even when signed in.</div><div><b>Shortlist</b>Bookmark two or more choices to compare them. Use Print / PDF to keep a copy. Use Sign in beside Help to access your account. Approved accounts can use Save guide to keep answers and bookmarks.</div><div><b>Privacy</b>Reloading clears guest choices. Sign out separately to end an account session. Opening sources takes you to external sites.</div><button class="secondary" onclick="resetGuide()">Clear choices in this tab</button></div>')}
 function resetGuide(){if(confirm('Clear all your answers and bookmarks?'))location.reload()}
 go(0)
 
@@ -788,7 +2418,7 @@ window.connectGuide = (() => {
    if(!force&&owner===user?.id)return
    const token=++generation
    if(owner&&owner!==user?.id){
-     saved.clear();picks.clear();prefs={};stage=-1;query=mode='';compare=false;filter=5
+     Colleges.clear();saved.clear();picks.clear();prefs={};stage=-1;query=mode='';compare=false;filter=5
      if(modal.open)modal.close()
      guide()
    }
@@ -1177,7 +2807,7 @@ const openAccount = (() => {
           try {await service.logout()}catch{failed=true}
           session(false)
           sessionStorage.removeItem('pathway-return')
-          saved.clear();picks.clear();stage=-1;prefs={};query=mode='';filter=5;compare=false
+          Colleges.clear();saved.clear();picks.clear();stage=-1;prefs={};query=mode='';filter=5;compare=false
           location.replace(location.pathname+(failed?'?signedout=local':'?signedout=done'))
           return
         }
