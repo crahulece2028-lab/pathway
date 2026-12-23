@@ -12,7 +12,7 @@ python catalogue.py data/hyderabad --dry-run
 python -m unittest discover -s tests -v
 ```
 
-This recovers directory-data.js and generates the reviewed seed CSVs in data/hyderabad and empty templates in data/templates. The folder name identifies this initial snapshot. Check area and state in the rows if future releases extend coverage. Unpacking preserves existing CSVs. The initial release has 94 records and should show zero changes on replay. Only manually reviewed data should be staged.
+This recovers directory-data.js and generates the reviewed seed CSVs in data/hyderabad and empty templates in data/templates. The folder name identifies this initial snapshot. Check area and state in the rows if future releases extend coverage. Unpacking preserves existing CSVs. The 50-campus release has 444 records (50 campuses, 100 programmes, 188 admission rows and 106 cost rows) and should show zero changes on replay. Only manually reviewed data should be staged.
 
 After promoting a batch locally, build a candidate and test it with the steps in Tests below:
 
