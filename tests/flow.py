@@ -1,5 +1,6 @@
 """Offline regression: no Supabase requests, no account actions."""
-import os, shutil, tempfile
+import os, tempfile
+from urllib.parse import urlsplit, unquote
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -8,7 +9,7 @@ out=Path(os.getenv('CAPTURES',tempfile.mkdtemp()))
 out.mkdir(exist_ok=True)
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
-    for width in (390,1280):
+    for width in (360,390,768,1366):
         page=browser.new_page(viewport={'width':width,'height':844})
         page.set_default_timeout(3000)
         errors=[]
@@ -22,6 +23,16 @@ with sync_playwright() as pw:
             page.screenshot(path=out/f'{name}-{width}.png')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),name
         assert not page.locator('#account').is_visible()
+        assert page.locator('.tile').count()==6
+        if width==1366:assert page.locator('.tile').last.bounding_box()['y']+page.locator('.tile').last.bounding_box()['height']<=768
+        if width<768:
+            assert page.locator('nav').evaluate("n=>getComputedStyle(n).position==='fixed'")
+            assert all(b.bounding_box()['height']>=48 and b.bounding_box()['width']>=48 for b in page.locator('nav button').all())
+            page.evaluate('window.scrollTo(0,document.body.scrollHeight)')
+            assert page.locator('#site-footer').evaluate("f=>f.getBoundingClientRect().bottom<=document.querySelector('nav').getBoundingClientRect().top+1")
+            page.evaluate('window.scrollTo(0,0)')
+        page.keyboard.press('Tab')
+        assert page.evaluate("document.activeElement.matches(':focus-visible')")
         click('Sign in')
         dialog=page.locator('#account')
         assert dialog.is_visible() and '18' not in dialog.inner_text()
@@ -82,9 +93,9 @@ with sync_playwright() as pw:
         assert pairs.count()>=10
         for row in pairs.all():
             a,b=[e.bounding_box() for e in row.locator(':scope > div').all()]
-            if width==390:
+            if width<768:
                 assert b['y']>=a['y']+a['height']-1
-                assert a['width']>300 and abs(a['x']-b['x'])<1
+                assert a['width']>260 and abs(a['x']-b['x'])<1
             else:
                 assert b['x']>a['x']+a['width']-1
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll(".pair>div")].every(x=>x.scrollWidth<=x.clientWidth)')
@@ -94,7 +105,7 @@ with sync_playwright() as pw:
         page.screenshot(path=out/f'compare-{width}.png')
         click('Remove ECE')
         assert page.locator('#comparison').count()==0
-        click('Explore paths')
+        click('Courses')
         assert page.locator('#list article').count()>0
         page.get_by_label('Search',exact=True).fill('MGIT')
         page.locator('#list article').first.get_by_text('Details',exact=False).first.click()
@@ -104,12 +115,82 @@ with sync_playwright() as pw:
         assert page.locator('html').get_attribute('data-theme')=='dark'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.get_by_role('button',name='Dark theme').click()
-        click('My guide')
+        click('Home')
         page.reload()
         assert not page.locator('#account').is_visible()
         click('Colleges')
-        assert page.get_by_text('College shortlist (0)',exact=True).is_visible()
+        assert page.get_by_text('College shortlist (1)',exact=True).is_visible()
         assert not errors,errors
         print(width,'px guest flow passed')
         page.close()
     browser.close()
+
+# Check a second launch against the same local browser profile.
+url='https://pathwayguide.me/pathway/'
+entry=Path(os.getenv('ENTRY',Path(__file__).resolve().parents[1]/'index.html')).resolve()
+def intercept(route):
+    parts=urlsplit(route.request.url)
+    if parts.hostname=='pathwayguide.me' and parts.path=='/pathway/':
+        return route.fulfill(path=entry)
+    if parts.hostname=='pathwayguide.me' and parts.path.split('/')[-1] in ('colleges.js','colleges.css','directory-data.js'):
+        return route.fulfill(path=entry.parent/parts.path.split('/')[-1])
+    route.abort()
+with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
+ def launch():
+    b=pw.chromium.launch_persistent_context(profile,executable_path=os.getenv('CHROMIUM'),viewport={'width':360,'height':800},permissions=['clipboard-read','clipboard-write'])
+    b.route('**/*',intercept)
+    p=b.new_page()
+    p.set_default_timeout(4000)
+    p.goto(url)
+    return b,p
+ b,p=launch()
+ def click(name):p.get_by_role('button',name=name,exact=True).click()
+ def saved():return p.evaluate('JSON.parse(localStorage.getItem("pathway:guest-public-ids:v1"))')
+ assert not p.locator('dialog[open]').count()
+ for i in range(6):
+    p.locator('.tile').nth(i).click()
+    assert p.locator('#list').is_visible()
+    click('Home')
+ click('How we check our information')
+ p.keyboard.press('Escape')
+ click('Explore Hyderabad colleges')
+ assert p.get_by_role('button',name='Hyderabad area').get_attribute('aria-pressed')=='true'
+ p.get_by_label('Search campuses').fill('MGIT')
+ click('View campus')
+ click('Shortlist CSE')
+ assert p.locator('#save-note').inner_text()=='Saved on this device.'
+ click('Courses')
+ p.get_by_label('Search',exact=True).fill('MGIT')
+ p.locator('#list .save').first.click()
+ ids=saved()
+ assert len(ids)==2 and ids[0].startswith('v1-') and ids[1]=='tg:MGIT:CSE',ids
+ b.close()
+ b,p=launch()
+ click('Shortlist 2')
+ assert saved()==ids and p.locator('#list article').count()==1
+ assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ with p.expect_download() as event:click('Download as PDF')
+ pdf=event.value.path().read_bytes()
+ assert pdf.startswith(b'%PDF') and pdf.endswith(b'%%EOF')
+ if os.getenv('CAPTURES'):event.value.save_as(Path(os.environ['CAPTURES'])/'sample.pdf')
+ click('Share shortlist')
+ link=p.get_by_label('Shortlist link').input_value()
+ assert unquote(link)==url+'#list='+','.join(ids)
+ assert unquote(p.get_by_role('link',name='WhatsApp').get_attribute('href'))=='https://wa.me/?text='+link
+ click('Copy link')
+ assert p.evaluate('navigator.clipboard.readText()')==link
+ p.keyboard.press('Escape')
+ p.once('dialog',lambda d:d.accept())
+ click('Clear saved choices')
+ assert saved()==None
+ p.goto(link)
+ p.get_by_role('heading',name='Shared shortlist').wait_for()
+ assert p.locator('.shared-items button').count()==2 and saved()==None
+ p.keyboard.press('Escape')
+ p.goto(url+'#list=%3Cimg%3E,constructor,__proto__,v1-99999')
+ assert p.locator('.shared-items button').count()==0 and saved()==None
+ p.keyboard.press('Escape')
+ p.reload()
+ assert p.get_by_role('button',name='Shortlist 0').is_visible()
+ b.close()
+ print('Restart, all stages, guest IDs, PDF, WhatsApp URL, copy, clear and link isolation passed')
