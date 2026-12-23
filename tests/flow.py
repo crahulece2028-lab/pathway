@@ -24,10 +24,24 @@ with sync_playwright() as pw:
         click('Continue as guest')
         click('Colleges')
         capture('directory')
+        notice=page.locator('#site-footer .site-notice')
+        assert notice.is_visible() and '© 2026 Pathway. All rights reserved.' in notice.inner_text()
+        assert notice.evaluate('el=>el.scrollWidth<=el.clientWidth')
+        notice.screenshot(path=out/f'footer-{width}.png')
         assert page.locator('.cc article').count()==6
-        click('Next')
-        assert page.locator('.cc article').count()==4
+        total=page.evaluate('Object.keys(window.pathwayData.colleges).length')
+        assert total>=50
+        seen=[]
+        while True:
+            seen.extend(page.locator('.cc article button').evaluate_all('xs=>xs.map(x=>x.dataset.id)'))
+            if page.get_by_role('button',name='Next',exact=True).is_disabled():
+                break
+            click('Next')
+        assert len(set(seen))==len(seen)==total
         click('Previous')
+        page.get_by_label('District',exact=True).select_option(label='Hyderabad')
+        assert all('Hyderabad district' in v for v in page.locator('.cc article .meta').all_inner_texts())
+        assert '1–' in page.locator('#campuses [role=status]').inner_text()
         click('Hyderabad area')
         page.get_by_label('State',exact=True).select_option(label='Telangana')
         page.get_by_label('Branch',exact=True).select_option(label='ECE')
@@ -35,7 +49,7 @@ with sync_playwright() as pw:
         assert page.locator('.cc article').count()==1
         click('Clear filters')
         search=page.get_by_label('Search campuses')
-        for q,n in [('medchal malkajgiri',4),('Gandipet',2),('Rangareddy',5),('NoSuchCollege',0),('mgit',1)]:
+        for q,n in [('medchal malkajgiri',6),('Gandipet',2),('Rangareddy',6),('kandlakoya',4),('BVRW',1),('NoSuchCollege',0),('mgit',1)]:
             search.fill(q)
             assert page.locator('.cc article').count()==n,q
         click('View campus')
