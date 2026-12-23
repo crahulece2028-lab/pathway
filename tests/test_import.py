@@ -17,6 +17,20 @@ class TestImport(unittest.TestCase):
         shutil.copytree(DATA,self.src)
         self.dest=self.root/'directory-data.js'
 
+    def count(self,table):
+        with (DATA/(table+'.csv')).open(newline='') as f:
+            return len(list(csv.DictReader(f)))
+
+    def test_single_pool_and_distinct_cmr_campuses(self):
+        db,errors,_,_=build(self.src,b'')
+        self.assertFalse(errors)
+        ranks={a['programme']:a['closing_rank'] for a in db['admissions'].values()
+               if a['pool']=='Girls' and a['category']=='OC' and a['round']=='Second phase' and a['year']=='2025-26'}
+        self.assertEqual(ranks['tg:CMRK:CSE'],'12853')
+        self.assertEqual(ranks['tg:CMRG:CSE'],'24156')
+        self.assertEqual(ranks['tg:BVRW:ECE'],'11757')
+        self.assertFalse(any(a['programme']=='tg:BVRW:ECE' and a['pool']=='Boys' for a in db['admissions'].values()))
+
     def change(self,table,edit):
         path=self.src/(table+'.csv')
         with path.open(newline='') as f:
@@ -54,7 +68,7 @@ class TestImport(unittest.TestCase):
         db,errors,_,_=build(self.src,b'')
         self.assertFalse(errors)
         self.assertEqual(db['fees'],{})
-        self.assertEqual(len(db['programmes']),20)
+        self.assertEqual(len(db['programmes']),self.count('programmes'))
 
     def test_blank_never_erases(self):
         original=self.initial()
@@ -70,7 +84,7 @@ class TestImport(unittest.TestCase):
         self.change('admissions',more)
         db,errors,review,_=build(self.src,original)
         self.assertFalse(errors or review)
-        self.assertEqual(len(db['admissions']),40)
+        self.assertEqual(len(db['admissions']),self.count('admissions')+2)
         self.change('admissions',lambda rows:rows[0].update(year='2023-24'))
         self.assertTrue(build(self.src,original)[1])
         self.change('admissions',lambda rows:rows[0].update(category='',year='2025-26'))
@@ -95,5 +109,5 @@ class TestImport(unittest.TestCase):
         self.change('colleges',lambda rows:rows.append(dict(name='Fixture only',source_id='test:one',state='Another state',source='https://example.org',year='2025-26',checked='2026-12-19')))
         db,errors,review,changes=build(self.src,original)
         self.assertFalse(errors or review)
-        self.assertEqual(len(db['colleges']),11)
+        self.assertEqual(len(db['colleges']),self.count('colleges')+1)
         self.assertEqual(len(changes),1)
