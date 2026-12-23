@@ -302,7 +302,68 @@ body:has(#operations[open]){overflow:hidden}
  .cc article{padding:16px}
  #comparison{scroll-margin-top:175px}
 }
-header nav button.active:hover,.cc .primary:hover{color:white}
+.cc .primary:hover{color:white}
+
+/* Stage picker */
+main:has(.intro){padding:24px 0 32px}
+.intro{padding:0 0 24px}
+.intro h1{font-size:clamp(42px,5vw,66px)}
+.intro p{max-width:780px;width:75%;font-size:18px;line-height:1.4;margin:16px auto 8px;color:var(--ink)}
+.intro .fly{width:13%;top:4px}
+.intro .spark{width:8%;top:10px}
+.assurance{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:15px}
+.assurance .link{text-decoration:underline;text-underline-offset:3px}
+.choices{gap:18px}
+.choices .tile{min-height:177px;padding:20px}
+.choices .tile .object{width:112px;max-width:36%;bottom:8px;right:10px}
+.local-guide{margin-top:23px;text-align:center}
+.local-guide .secondary{display:inline-flex;gap:10px;align-items:center;min-height:48px}
+@media(max-width:810px){
+ .intro p{width:92%;font-size:16px}
+ .intro .fly,.intro .spark{display:none}
+ .intro h1{font-size:clamp(28px,8.8vw,44px)}
+ .choices{gap:14px}
+ .choices .tile{padding:14px;min-height:166px}
+ .choices .tile span{width:100%;font-size:14px;margin:6px 0 4px}
+ .choices .tile strong{font-size:clamp(17px,4.5vw,21px)}
+ .choices .tile .object{position:static;align-self:flex-end;margin-top:auto;width:74px;max-width:60%}
+ .assurance{font-size:14px}
+ main:has(.intro){padding-top:18px}
+ .intro{padding-bottom:16px}
+}
+@media(max-width:340px){.choices{grid-template-columns:1fr}}
+
+/* Preserve the header actions while keeping primary navigation in thumb reach. */
+header nav button.active,header nav button.active:hover,html[data-theme] header nav button.active{
+ background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blue)
+}
+header nav button.active .count{background:var(--paper);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:767px){
+ :root{--bar:calc(68px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--bar) + 14px)}
+ body{padding-bottom:var(--bar)}
+ header .wrap{min-height:64px;padding:7px 0;gap:4px}
+ header nav{position:fixed;inset:auto 0 0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  background:var(--paper);border-top:1px solid var(--edge,#cbc9c3);width:100%;margin:0;
+  padding:5px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+ header nav button{display:flex;flex-direction:column;gap:2px;justify-content:center;min-width:48px;min-height:56px;
+  border-radius:14px;font-size:13px;line-height:1.4;padding:4px 0!important}
+ header nav button svg{display:block}
+ header nav .count{display:inline-block;vertical-align:middle;line-height:15px;font-size:11px}
+ header .account-actions button,header .brand,header #myAccount:not([hidden]){min-height:48px;min-width:48px}
+ header .theme-toggle{width:48px;height:48px}
+ header .account-actions{gap:5px}
+ .cc .pair{grid-template-columns:minmax(0,1fr)}
+ .wide table,.wide tbody,.wide tr,.wide th,.wide td{display:block;width:100%;min-width:0;overflow-wrap:anywhere}
+}
+header nav button>span{display:inline-flex;align-items:center;gap:4px}
+.save-tools,.shared-items{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.save-tools button,.save-tools a,.shared-items button{min-height:48px;text-decoration:none}
+.shared-items button{white-space:normal;text-align:left;overflow-wrap:anywhere}
+.save-tools .link{padding:8px;text-decoration:underline}
+#save-note{position:fixed;bottom:calc(var(--bar,0px) + 16px);left:50%;transform:translateX(-50%);z-index:40;
+ width:max-content;max-width:90vw;padding:12px 20px;border-radius:18px;background:var(--ink);color:var(--paper);pointer-events:none}
+@media(max-width:767px){.save-tools>*{flex:1 1 140px;text-align:center}.save-tools button{white-space:normal}}
 </style><script>window.pathwayData={
  "admissions": {
   "iiith:CSE:jee:26": {
@@ -7279,7 +7340,7 @@ header nav button.active:hover,.cc .primary:hover{color:white}
    const chosen=selected.length===2&&comparing
    const pairs=chosen?selected.map(facts):[]
    $('#list').insertAdjacentHTML('beforebegin',`<section class="cc cmarks"><div class="row"><h2>College programmes</h2><button class="secondary" data-do="back">Browse colleges</button></div>
-   <p>These bookmarks stay in this tab only. Choose two to compare.</p>
+   <p>Choose two programmes to compare. College bookmarks are not saved to your account.</p>
    ${[...marks].map(id=>{
      const p=db.programmes[id]
      return `<div class="row cf"><label><input type="checkbox" data-do="pick" data-id="${id}" ${picks.has(id)?'checked':picks.size===2?'disabled':''}> ${esc(db.colleges[p.college].name)} · ${esc(p.branch)}</label>${bookmarkButton(p)}</div>`
@@ -7307,7 +7368,7 @@ header nav button.active:hover,.cc .primary:hover{color:white}
      case 'saved':go(2);return
      case 'mark':
        if(marks.has(id)){marks.delete(id);picks.delete(id)}else marks.add(id)
-       comparing=false;nav()
+       comparing=false;Shortlist.persist(marks.has(id));nav()
        if(page===3){campus();return}
        results();return
      case 'pick':if(el.checked)picks.add(id);else picks.delete(id)
@@ -7323,7 +7384,9 @@ header nav button.active:hover,.cc .primary:hover{color:white}
    return id&&db.colleges[id]?`<button class="secondary" onclick="modal.close();Colleges.visit('${id}')">View engineering campus</button>`:''
  }
  function visit(id){go(3);profile=id;campus()}
- return {open:directory,guideLink,visit,shortlist,size:()=>marks.size,clear(){marks.clear();picks.clear();comparing=false;filters=empty();profile=''}}
+ function resetMarks(){marks.clear();picks.clear();comparing=false}
+ function refreshMarks(){if(document.querySelector('.profiles'))campus();else directory()}
+ return {resetMarks,refreshMarks,ids:()=>[...marks],add(id){if(Object.hasOwn(db.programmes,id))marks.add(id)},hyderabad(){filters={...empty(),local:true};go(3)},open:directory,guideLink,visit,shortlist,size:()=>marks.size,clear(){resetMarks();filters=empty();profile=''}}
 })()
 </script></head><body><header><div class="wrap"><button class="brand" onclick="guide()"><svg width="42" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#fffdf6">
  <circle cx="24" cy="24" r="22.6" stroke="#20213b" stroke-width="2.4" fill="#495fe8"/>
@@ -7335,7 +7398,7 @@ header nav button.active:hover,.cc .primary:hover{color:white}
   <circle cx="24" cy="24" r="3.6"/>
  </g>
 </svg>
-Pathway</button><nav></nav><div class="line account-actions"><button type="button" class="theme-toggle" aria-label="Dark theme"></button><button id="signIn" class="primary" aria-haspopup="dialog" aria-controls="account" onclick="openAccount()">Sign in</button><button id="myAccount" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="account" onclick="openAccount()"><bdi></bdi></button><button id="help" onclick="about()">Help</button></div></div></header>
+Pathway</button><nav aria-label="Main"></nav><div class="line account-actions"><button type="button" class="theme-toggle" aria-label="Dark theme"></button><button id="signIn" class="primary" aria-haspopup="dialog" aria-controls="account" onclick="openAccount()">Sign in</button><button id="myAccount" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="account" onclick="openAccount()"><bdi></bdi></button><button id="help" onclick="about()">Help</button></div></div></header>
 <section class="wrap" hidden id="sync" aria-label="Cloud saving"><span role="status"></span><button hidden class="primary">Save guide</button><button hidden class="secondary">Restore guide</button><button hidden class="link">Retry</button><button class="secondary" hidden id="open-admin" data-action="overview">Admin dashboard</button></section><small id="catalogue-state"></small><main class="wrap"></main><dialog></dialog>
 <footer id="site-footer" class="wrap"><button data-action="privacy">Privacy</button><button data-action="terms">Terms</button><button data-action="feedback">Feedback</button><button data-action="manage" hidden id="manage-data">Manage data</button><a href="mailto:pathway0530@gmail.com">Contact support</a><small id="admin-error"></small>
 <section class="site-notice" aria-label="Using Pathway">
@@ -7500,7 +7563,10 @@ const icons={college:'M2 9L12 3 22 9H2M5 12V19M12 12V19M19 12V19M2 22H22',guide:
 function icon(key,fill=false){return `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="${fill?'currentColor':'none'}"><path d="${icons[key]}"/></svg>`}
 $('#help').innerHTML=icon('help')+' Help'
 let page=0,step=0,stage=-1,picks=new Set(),saved=new Set(),prefs={},filter=5,query='',mode='',compare=false
-function nav(){ $('nav').innerHTML=['My guide','Explore paths','Shortlist','Colleges'].map((s,i)=>`<button onclick="go(${i})" class="${page===i?'active':''}">${icon(['guide','explore','save','college'][i])}${s}${i===2?'<span class="count">'+(saved.size+Colleges.size())+'</span>':''}</button>`).join('') }
+function nav(){
+ const items=[[0,'Home','guide'],[1,'Courses','explore'],[3,'Colleges','college'],[2,'Shortlist','save']]
+ $('nav').innerHTML=items.map(([i,label,symbol])=>`<button onclick="go(${i},0)" ${page===i?'aria-current="page" class="active"':''}>${icon(symbol)}<span>${label}${i===2?' <span class="count">'+(saved.size+Colleges.size())+'</span>':''}</span></button>`).join('')
+}
 function guide(){go(0,0)}
 function go(p,n=step){page=p;step=n;nav();if(p===0){if(n===0)start();else workspace()}else if(p===3)Colleges.open();else results();window.scrollTo(0,0)}
 function chips(list,start){return '<div class="chips">'+list.map((s,i)=>`<button aria-pressed="${picks.has(i+start)}" class="chip ${picks.has(i+start)?'selected':''}" onclick="toggle(${i+start},this)">${s}</button>`).join('')+'</div>'}
@@ -7509,9 +7575,13 @@ function select(k,title,arr){return `<label class="field">${title}<select onchan
 const places=['Anywhere','Delhi','Goa','Bengaluru','Pune','Surathkal','Hyderabad','UK','Flexible learning only','Pilani']
 function start(){
 const subtitles=['School streams, diplomas & trades','Degrees & professional courses','Specialisations & career options','Research, teaching & industry','Further study & career changes','Discover all study options']
-main.innerHTML=`<section class="intro">${introArt}<h1>Where are you <em>now?</em></h1><p>Choose your education stage to see what you could study next.</p></section>
+main.innerHTML=`<section class="intro">${introArt}<h1>Where are you <em>now?</em></h1><p>Explore your next study options, compare courses and colleges, and build your shortlist for free.</p>
+<div class="assurance">No account needed to explore. <button class="link" onclick="howChecked()">How we check our information</button></div></section>
 <div class="choices">${stages.map(([title],i)=>`<button class="tile t${i}" onclick="choose(${i})"><strong>${title}</strong><span>${subtitles[i]}</span>${draw(i)}</button>`).join('')}</div>
-<div class="foot">${icon('lock')} Your answers stay in this tab unless you choose Save guide.</div>`}
+<div class="local-guide"><button class="secondary" onclick="Colleges.hyderabad()">${icon('college')} Explore Hyderabad colleges <span aria-hidden="true">→</span></button></div>`}
+function howChecked(){
+ show('How we check our information','<div class="stack"><p>Pathway compares course information with college publications, exam notices and government fee orders. Open Details &amp; sources on a course or follow the source links on a college profile to check the original documents.</p><p>Check the year and seat pool before comparing ranks. Missing figures are unknown. Confirm current fees and eligibility with the college before applying.</p><p>Spotted a mistake? Use Feedback at the bottom of the page and include the source link.</p></div>')
+}
 function choose(i){if(stage!==i){prefs.marks=0;prefs.exam=0}stage=i;go(0,1)}
 function clearFilters(){prefs={};picks.clear();workspace()}
 function workspace(){
@@ -7548,7 +7618,7 @@ if(p.id===10)notes.push(prefs.exam===2?'Check GATE paper and score validity for 
 return {notes,caution}}
 function refs(p){if(p.url)return '<a target="_blank" rel="noopener noreferrer" href="'+p.url+'">'+p.source+'</a>';return [...p.refs].map(r=>`<a href="https://${sources[r][1]}" rel="noreferrer" target="_blank">${sources[r][0]}</a>`).join('')}
 function bookmark(p){return `<button class="save" aria-label="${saved.has(p.id)?'Remove':'Save'} ${p.title}" aria-pressed="${saved.has(p.id)}" onclick="save(${p.id})">${icon('save',saved.has(p.id))}</button>`}
-function save(id){if(saved.has(id))saved.delete(id);else saved.add(id);if(saved.size<2)compare=false;nav();if(page===2)results();else listing();if(modal.open)detail(id)}
+function save(id){if(saved.has(id))saved.delete(id);else saved.add(id);if(saved.size<2)compare=false;Shortlist.persist(saved.has(id));nav();if(page===2)results();else listing();if(modal.open)detail(id)}
 function why(p){let a=match(p);return a.length?'Matches your choices in '+a.join(', ').toLowerCase()+'.':picks.size?'No direct match with your selections.':'Add your interests to see how this path fits.'}
 function deadlineText(p){
  if(!p.deadline||!/^\d{4}-\d{2}-\d{2}$/.test(p.deadline))return ''
@@ -7556,7 +7626,7 @@ function deadlineText(p){
  return '<small class="meta">'+(past?'Past deadline':'Listed deadline')+' · '+p.deadline+' · Confirm with provider</small>'
 }
 function card(p){let a=assess(p);return `<article><div class="row"><div><div class="meta">${p.place}</div><h3>${p.title}</h3></div>${bookmark(p)}</div><p>${p.where}</p>${deadlineText(p)}<div>${p.study}</div><small>${p.time} · ${p.cost}</small>${page===1?'':'<div class="note '+(a.caution?'warning':'')+'">'+(a.caution?'<b>Check first</b><br>':'')+why(p)+' '+a.notes.join(' ')+'</div>'}<button class="secondary bottom" onclick="detail(${p.id})">Details & sources</button></article>`}
-function results(){let savedView=page===2;main.innerHTML=`<div class="row"><h1>${['Your study paths','Explore paths','My shortlist'][page]}</h1>${savedView?'<button class="secondary my-applications" onclick="openAccount(&quot;applications&quot;)">My applications</button>':''}${savedView&&saved.size?'<div class="line">'+(saved.size>1?'<button class="secondary" onclick="compare=!compare;results()">'+(compare?'Show cards':'Compare')+'</button>':'')+'<button class="secondary" onclick="print()">Print / PDF</button></div>':''}</div><p>${['Based on your answers · '+stages[stage<0?5:stage][0],'Search by course, college or city. Your guide choices stay unchanged.','Unsaved bookmarks disappear when you reload or close this tab.'][page]}</p>${page===1?`<div class="tools"><input aria-label="Search" placeholder="Search subject, college or place" oninput="query=this.value;listing()"><select aria-label="Stage" onchange="filter=+this.value;listing()">${[5,0,1,2,3,4].map(i=>'<option value="'+i+'" '+(i===filter?'selected':'')+'>'+(i===5?'All stages':stages[i][0])+'</option>').join('')}</select><select aria-label="Type" onchange="mode=this.value;listing()">${['','Flexible','UK','Campus'].map(x=>'<option value="'+x+'" '+(mode===x?'selected':'')+'>'+(x==='UK'?'Study abroad':x||'All locations')+'</option>').join('')}</select></div>`:''}
+function results(){let savedView=page===2;main.innerHTML=`<div class="row"><h1>${['Your study paths','Explore paths','My shortlist'][page]}</h1>${savedView?'<button class="secondary my-applications" onclick="openAccount(&quot;applications&quot;)">My applications</button>':''}${savedView&&saved.size>1?'<button class="secondary" onclick="compare=!compare;results()">'+(compare?'Show cards':'Compare')+'</button>':''}</div><p>${['Based on your answers · '+stages[stage<0?5:stage][0],'Search by course, college or city. Your guide choices stay unchanged.',Shortlist.description()][page]}</p>${savedView?Shortlist.actions():""}${page===1?`<div class="tools"><input aria-label="Search" placeholder="Search subject, college or place" oninput="query=this.value;listing()"><select aria-label="Stage" onchange="filter=+this.value;listing()">${[5,0,1,2,3,4].map(i=>'<option value="'+i+'" '+(i===filter?'selected':'')+'>'+(i===5?'All stages':stages[i][0])+'</option>').join('')}</select><select aria-label="Type" onchange="mode=this.value;listing()">${['','Flexible','UK','Campus'].map(x=>'<option value="'+x+'" '+(mode===x?'selected':'')+'>'+(x==='UK'?'Study abroad':x||'All locations')+'</option>').join('')}</select></div>`:''}
 <div class="hint">India-focused sample with a UK example. Fees and requirements apply only to the cited cycles. Current openings, recognition and complete costs are not verified. Check Details & sources.</div><div id="list"></div>`
 if(page===1)main.querySelector('input').value=query;
 if(savedView)Colleges.shortlist();listing()}
@@ -7567,8 +7637,174 @@ if(page===1)main.querySelector('.hint').textContent=a.length+' matches · '+path
 $('#list').innerHTML=page===2&&!a.length&&Colleges.size()?'':!a.length?`<div class="empty">${draw(5)}<h2>${page===2?'Your shortlist is empty':'No matching examples'}</h2><p>${page===2?'Use the bookmark on any path to save it here.':'Try another subject or clear your filters.'}</p><button class="primary" onclick="query=mode='';filter=5;go(1)">${page===2?'Explore paths':'Clear filters'}</button></div>`:page===2&&compare?`<div class="wide"><table>${[['Path',p=>p.title+' '+bookmark(p)],['Where',p=>p.where+' · '+p.place],['Study or work',p=>p.study],['Entry',p=>p.entry],['Time',p=>p.time],['Cost',p=>p.cost],['Possible direction',p=>p.possible],['Fit',p=>why(p)+' '+assess(p).notes.join(' ')],['Sources',refs]].map(([name,fn])=>'<tr><th>'+name+'</th>'+a.map(p=>'<td>'+fn(p)+'</td>').join('')+'</tr>').join('')}</table></div>`:'<div class="grid">'+a.map(card).join('')+'</div>'}
 function show(title,html){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Close" class="close" onclick="modal.close()">×</button></div>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function detail(id){let p=paths[id];show(p.title,`<p>${p.where} · ${p.place}</p>${Colleges.guideLink(p.where)}${deadlineText(p)}<div class="stack"><button class="primary" onclick="save(${id})">${saved.has(id)?'Remove from shortlist':'Save to shortlist'}</button><div>${p.study}</div><div class="note"><b>Why explore this?</b>${why(p)} ${assess(p).notes.join(' ')}</div><div><b>Entry example</b>${p.entry}</div><div><b>Duration and cost</b>${p.time}<br>${p.cost}</div><div><b>Possible direction · our interpretation</b>${p.possible}. Outcomes depend on experience and available opportunities.</div><div><b>Before you decide</b>Check the current notice, subject requirements, local rules, any category concessions and all additional costs with the provider. Admission and availability are not verified.</div><div><b>Sources for the example</b>${refs(p)}<small>Updated ${p.revision?p.revision.slice(0,10):p.id<19?'2026-12-14':'2026-12-16'}. Dates indicate the intake or document version. Exact publication date not verified unless shown.</small></div></div>`)}
-function about(){show('Using Pathway','<div class="stack"><div><b>My guide</b>Choose a stage and share as much as you want. Your answers are self-reported. Change your stage or update your preferences at any time.</div><div><b>Explore paths</b>Search example programmes, including distance learning and study abroad. These examples do not cover every institution or course.</div><div><b>Colleges</b>Check each programme’s cycle and compare two options. College bookmarks stay in this tab only, even when signed in.</div><div><b>Shortlist</b>Bookmark two or more choices to compare them. Use Print / PDF to keep a copy. Use Sign in beside Help to access your account. Approved accounts can use Save guide to keep answers and bookmarks.</div><div><b>Privacy</b>Reloading clears guest choices. Sign out separately to end an account session. Opening sources takes you to external sites.</div><button class="secondary" onclick="resetGuide()">Clear choices in this tab</button></div>')}
-function resetGuide(){if(confirm('Clear all your answers and bookmarks?'))location.reload()}
+// Reuse the versioned guide IDs and directory source IDs. No profile fields.
+const Shortlist=(()=>{
+ const key='pathway:guest-public-ids:v1'
+ const ids=()=>[...[...saved].map(n=>'v1-'+n),...Colleges.ids()]
+ const course=id=>/^v1-(0|[1-9]\d{0,3})$/.test(id)?paths[Number(id.slice(3))]:null
+ const programme=id=>Object.hasOwn(pathwayData.programmes,id)?pathwayData.programmes[id]:null
+ const valid=id=>typeof id==='string' && !!(course(id)||programme(id))
+ let account=false, unavailable=false, notified=false, pending=[], timer
+ function note(message){
+   let el=document.getElementById('save-note')
+   if(!el){el=document.createElement('div');el.id='save-note';el.setAttribute('role','status')}
+   ;(modal.open?modal:document.body).append(el)
+   el.textContent=message
+   clearTimeout(timer);timer=setTimeout(()=>el.remove(),3200)
+ }
+ function add(list){
+   for(const id of list){
+     if(course(id))saved.add(course(id).id)
+     else if(programme(id))Colleges.add(id)
+   }
+ }
+ function restore(){
+   try{
+     const list=JSON.parse(localStorage.getItem(key)||'[]')
+     if(!Array.isArray(list))return
+     notified=notified||list.some(valid)
+     pending=list.filter(id=>typeof id==='string'&&/^v1-\d{1,4}$/.test(id)&&!course(id))
+     add(list.filter(valid))
+   }catch{unavailable=true}
+ }
+ function persist(added){
+   if(account)return
+   try{
+     const list=[...new Set([...ids(),...pending])]
+     if(list.length)localStorage.setItem(key,JSON.stringify(list))
+     else localStorage.removeItem(key)
+     unavailable=false
+     if(added&&!notified){notified=true;note('Saved on this device.')}
+   }catch{
+     unavailable=true
+     note('Device storage unavailable. Changes stay in this tab.')
+   }
+ }
+ function clear(){
+   if(!confirm('Clear course and college bookmarks in this tab and guest bookmarks on this device? Your cloud guide will stay unchanged.'))return
+   try{localStorage.removeItem(key);unavailable=false}catch{note('Could not clear device storage. Clear site data in browser settings.');return}
+   saved.clear();pending=[];Colleges.clear();compare=false;go(2)
+   note('Saved choices cleared.')
+ }
+ function description(){
+   if(account)return 'Save guide is for verified adults and includes courses only. College changes stay in this tab.'
+   return unavailable?'Device storage unavailable. Changes stay in this tab.':'Guest bookmarks stay in this browser. Clear saved choices on shared devices.'
+ }
+ function actions(){
+   const active=ids().length>0
+   return `<div class="save-tools">${active?'<button class="secondary" onclick="Shortlist.share()">Share shortlist</button><button class="secondary" onclick="Shortlist.pdf()">Download as PDF</button>':''}
+   <button class="link" onclick="Shortlist.clear()">Clear saved choices</button></div>`
+ }
+ function share(){
+   const url='https://pathwayguide.me/pathway/#list='+ids().filter(valid).map(encodeURIComponent).join(',')
+   show('Share shortlist','<p>Anyone with the link can see these courses and college programmes. Your answers and account details stay private.</p><div class="save-tools"><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(url)+'">WhatsApp</a><button class="primary" id="copy-list">Copy link</button></div><input aria-label="Shortlist link" readonly><p role="status"></p>')
+   const input=modal.querySelector('input')
+   input.value=url
+   modal.querySelector('#copy-list').onclick=async()=>{
+     const out=modal.querySelector('[role=status]')
+     try{await navigator.clipboard.writeText(url);out.textContent='Link copied.'}
+     catch{input.select();out.textContent='Select and copy the link above.'}
+   }
+ }
+ function details(id){
+   const c=course(id)
+   if(c){
+     const plain=value=>{const el=document.createElement('textarea');el.innerHTML=value;return el.value}
+     return [plain(c.title),plain(c.where)+' · '+plain(c.place)]
+   }
+   const p=programme(id),campus=pathwayData.colleges[p.college]
+   return [p.degree+' · '+p.branch,campus.name+' · '+campus.district]
+ }
+ function shared(){
+   if(!location.hash.startsWith('#list=')||location.search)return
+   let list=[]
+   try{list=[...new Set(location.hash.slice(6).split(',').map(decodeURIComponent))]}catch{}
+   const found=list.filter(valid)
+   show('Shared shortlist','<p>These links do not change your saved choices.</p><div class="shared-items"></div>')
+   const root=modal.querySelector('.shared-items')
+   if(!found.length||found.length!==list.length)root.textContent='Some choices are unavailable. Check the link or try again later.'
+   for(const id of found){
+     const button=document.createElement('button')
+     button.className='secondary'
+     button.textContent=details(id).join(' · ')
+     button.onclick=()=>{if(course(id))detail(course(id).id);else{modal.close();Colleges.visit(programme(id).college)}}
+     root.append(button)
+   }
+   modal.addEventListener('close',()=>{if(location.hash.startsWith('#list='))history.replaceState(null,'',location.pathname)},{once:true})
+ }
+ // Draw only public catalogue fields. A local PDF avoids a remote conversion service.
+ function pdf(){
+   const rows=ids().filter(valid).map(details)
+   const canvas=document.createElement('canvas')
+   canvas.width=1190;canvas.height=1684
+   const ctx=canvas.getContext('2d')
+   const parts=['%PDF-1.4\n'],offset=[0],pages=[]
+   let size=parts[0].length
+   function write(v){parts.push(v);size+=v.length}
+   function obj(n,data){offset[n]=size;write(n+' 0 obj\n'+data+'\nendobj\n')}
+   let y=0
+   function startPage(){
+     ctx.fillStyle='#fffdf6';ctx.fillRect(0,0,1190,1684)
+     ctx.fillStyle='#394edb';ctx.font='bold 32px sans-serif';ctx.fillText('Pathway    /    My shortlist',76,100)
+     ctx.font='24px sans-serif';ctx.fillText('pathwayguide.me     ·     Confirm current details with each institution.',76,1600)
+     ctx.fillText(String(pages.length+1),1060,1600);y=192
+   }
+   function finish(){
+     const image=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.92).split(',')[1]),s=>s.charCodeAt(0))
+     const n=3+pages.length*3
+     pages.push(n+' 0 R')
+     obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(n+2)+' 0 R >> >> /Contents '+(n+1)+' 0 R >>')
+     const stream='q 595 0 0 842 0 0 cm /Im Do Q\n'
+     obj(n+1,'<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream')
+     offset[n+2]=size
+     write((n+2)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width 1190 /Height 1684 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+image.length+' >>\nstream\n')
+     write(image);write('\nendstream\nendobj\n')
+   }
+   startPage()
+   rows.forEach(([name,where],i)=>{
+     if(y>1410){finish();startPage()}
+     ctx.fillStyle='#20213b';ctx.font='bold 31px sans-serif';ctx.fillText((i+1)+'. '+name,76,y,1030)
+     ctx.font='26px sans-serif';ctx.fillText(where,76,y+46,1030);y+=134
+   })
+   finish()
+   obj(1,'<< /Type /Catalog /Pages 2 0 R >>')
+   obj(2,'<< /Type /Pages /Kids ['+pages.join(' ')+'] /Count '+pages.length+' >>')
+   const pos=size
+   write('xref\n0 '+offset.length+'\n0000000000 65535 f \n')
+   for(const off of offset.slice(1))write(String(off).padStart(10,'0')+' 00000 n \n')
+   write('trailer\n<< /Root 1 0 R /Size '+offset.length+' >>\nstartxref\n'+pos+'\n%%EOF')
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob(parts,{type:'application/pdf'}))
+   a.download='Pathway-shortlist.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }
+ window.addEventListener('storage',e=>{
+   if(account||(e.key!==key&&e.key!==null))return
+   saved.clear();Colleges.resetMarks();compare=false;pending=[]
+   restore();nav()
+   if(page===2)results()
+   if(page===3)Colleges.refreshMarks()
+   if(modal.open&&modal.querySelector('#copy-list'))modal.close()
+ })
+ window.addEventListener('hashchange',shared)
+ return {restore,shared,persist,description,actions,clear,share,pdf,ids,merge(list){add(list.filter(valid));nav()},
+   session(active){account=active;if(active)pending=[]},
+   catalogueReady(){
+     if(!account&&pending.length){
+       add(pending.filter(valid));pending=pending.filter(id=>!valid(id));nav()
+       if(page===2)results()
+     }
+   }}
+})()
+
+function about(){show('Using Pathway',`<div class="stack">
+<div><b>Home</b>Choose your stage. Your answers are optional and stay in this tab unless you save your guide.</div>
+<div><b>Courses and colleges</b>Search by course or campus. Check sources and cycles in the details. Choose two college programmes to compare.</div>
+<div><b>Shortlist</b>Guest bookmarks stay in this browser until cleared. Anyone using it can see them. Use Clear saved choices on shared devices. Private browsing or clearing browser data can remove them.</div>
+<div><b>Sharing</b>Copy a link, share via WhatsApp or download a PDF. Only public courses and programmes are included. Anyone with the link can view your selections.</div>
+<div><b>Accounts</b>Verified adults can save guide answers and course bookmarks. College bookmarks do not sync. Sign out separately on shared devices.</div>
+<button class="secondary" onclick="resetGuide()">Clear answers in this tab</button></div>`)}
+function resetGuide(){if(confirm('Reset this tab? Guest bookmarks on this device will remain. Unsaved account changes will be lost.'))location.reload()}
+try{if(!sessionStorage.getItem('pathway-auth-v1'))Shortlist.restore()}catch{Shortlist.restore()}
 go(0)
 
 </script><script>
@@ -7899,7 +8135,7 @@ window.connectGuide = (() => {
        if(!current())return
        remote=data
        if(data.profile&&!hasDraft()&&!force&&page===0&&step===0)restore(data)
-       else show(data.profile?'Choose the saved guide or save this tab over it.':'Save your preferences, quiz answers and shortlist to your account.',true)
+       else show(data.profile?'Choose the saved guide or save this tab over it.':'Save your preferences, quiz answers and course bookmarks. College bookmarks are excluded.',true)
      }catch{if(current())show('Could not load your guide. Your tab is unchanged.',false,true)}
    }
    loadButton.onclick=()=>{
@@ -7913,7 +8149,7 @@ window.connectGuide = (() => {
        const data=await api.writeGuide(remote,snapshot())
        if(!current())return
        remote=data
-       show('Guide saved. Save again after making changes.',true)
+       show('Guide saved, excluding college bookmarks. Save again after changes.',true)
      }catch(e){
        if(!current())return
        if(e.message==='budget')show('Use a whole rupee amount up to 2,147,483,647.',true)
@@ -7966,6 +8202,8 @@ async function loadCatalogue(){
  }catch{el('catalogue-state').textContent='Showing built-in examples. Live updates could not load.'}
 }
 window.pathwayCatalogue=loadCatalogue()
+if(location.hash.startsWith('#list='))Shortlist.shared()
+window.pathwayCatalogue.then(()=>{Shortlist.catalogueReady();if(modal.open&&modal.querySelector('.shared-items'))Shortlist.shared()})
 window.pathwaySession=(user,client)=>{
  if(userId===user?.id)return
  userId=user?.id;service=client;admin=false;overview=null
@@ -7985,10 +8223,10 @@ window.pathwaySession=(user,client)=>{
  el('admin-error').textContent=''
 }
 function privacy(){
- pagePanel('Privacy notice',`<p>Updated 16 December 2026 · Pathway Study Guide</p>
- <h3>Browsing</h3><p>Guests can explore without an account. Answers and bookmarks stay in memory in this tab. Your theme is remembered in this browser. The hosting service and Supabase receive network requests when you open the site and load course updates.</p>
- <h3>Signing in</h3><p>Supabase handles sign-in and stores account details. Google shares your name, email and basic profile if you choose Google. Your session stays in this tab. The browser temporarily stores information needed to finish login, including a copy of guest choices during Google sign-in. Use Sign out on shared devices.</p>
- <h3>Saving and support</h3><p>When you request an adult review, the administrator sees your email, reference and review status. Do not email identity documents. Approved adults can save their stage, budget, location, marks band, exam status, choices and shortlist. Application tracking stores the institution, course, date and status you enter. Feedback goes to the administrator.</p>
+ pagePanel('Privacy notice',`<p>Updated 23 December 2026 · Pathway Study Guide</p>
+ <h3>Browsing</h3><p>Guests can explore without an account. Guest answers stay in this tab. Guest bookmarks are stored as public course and programme IDs in this browser. Other people using it can view them, even after sign-out. Use Shortlist → Clear saved choices to remove them. Shared links contain only public IDs. Anyone with a link can view that list. WhatsApp receives the link if you choose that option. Downloaded PDFs remain on your device until you delete them. Your theme is remembered in this browser. The hosting service and Supabase receive network requests when you open the site and load course updates.</p>
+ <h3>Signing in</h3><p>Supabase handles sign-in and stores account details. Google shares your name, email and basic profile if you choose Google. Your session stays in this tab. The browser temporarily stores information needed to finish login, including public bookmark IDs during Google sign-in. Use Sign out on shared devices.</p>
+ <h3>Saving and support</h3><p>When you request an adult review, the administrator sees your email, reference and review status. Do not email identity documents. Approved adults can save their stage, budget, location, marks band, exam status, choices and course bookmarks. College programmes do not sync. Application tracking stores the institution, course, date and status you enter. Feedback goes to the administrator.</p>
  <h3>Control your data</h3><p>Use Save guide to replace your choices. Remove applications in My applications. Use Manage data to delete your account and linked records from the active database. Provider logs and backups can have separate retention periods. Contact us for corrections, consent withdrawal, deletion requests or privacy concerns.</p>
  <h3>Under 18</h3><p>Use guest mode. Parent verification is unavailable, so please avoid creating an account or sending personal information.</p>
  <a href="mailto:${support}">${support}</a>`)
@@ -8106,6 +8344,7 @@ const openAccount = (() => {
   }
   const dashboard=createDashboard(box,client,showHolder)
   function session(active,user) {
+    Shortlist.session(active)
     if(!active||user)showHolder(user)
 
     window.pathwaySession?.(active&&!recovery?user:null,api)
@@ -8113,7 +8352,7 @@ const openAccount = (() => {
     signed=active
     menu.hidden=!active
     document.querySelector('#signIn').hidden=active
-    if(!active) {recovery=false;dashboard.clear()}
+    if(!active) {recovery=false;dashboard.clear();Shortlist.restore();nav()}
   }
   function client() {
     if (!api) {
@@ -8143,10 +8382,10 @@ const openAccount = (() => {
         btn('email','Continue with email')+link('join','Create an email account')+team]
       case 'googleInfo':
       case 'join':return [key==='join'?'Create an email account':'Sign in with Google',
-        key==='join'?'Accounts are for adults.':'Google may create a Pathway account and share your name, email and basic profile.',
+        key==='join'?'Accounts are for adults.':'Google may create an account and share your name, email and profile. Unsaved guide answers reset when you leave for Google.',
         btn(key==='join'?'register':'google','I’m 18 or older · Continue','primary')+
         '<small>If you’re under 18, continue as a guest. You can compare and shortlist colleges in this tab.</small>'+link('parent','Information for parents'),'methods']
-      case 'parent':return ['For parents and guardians','Parent verification is unavailable. Students under 18 can explore as guests.','<div class="summary">Please don’t send contact details or identity documents. Reload to clear guest choices.</div>','methods']
+      case 'parent':return ['For parents and guardians','Parent verification is unavailable. Students under 18 can explore as guests.','<div class="summary">Please don’t send contact details or identity documents. Use Clear saved choices in Shortlist on shared devices.</div>','methods']
       case 'email':return ['Welcome back','Sign in to your existing Pathway account.',submit('email','Sign in',email+pass(false))+link('reset','Forgot password?')+link('join','Create an email account'),'methods']
       case 'register':return ['Create an account','Enter your email and choose a password. You’ll need to confirm your email.',team+submit('register','Create account',email+pass(true)),'methods']
       case 'reset':return ['Reset password','Enter the email for your account to request a recovery link.',team+submit('reset','Send reset link',email),'email']
@@ -8239,7 +8478,7 @@ const openAccount = (() => {
           session(false)
           return next('updated')
         case 'google':
-          sessionStorage.setItem('pathway-return',JSON.stringify({stage,saved:[...saved],picks:[...picks],prefs,until:Date.now()+600000}))
+          sessionStorage.setItem('pathway-return',JSON.stringify(Shortlist.ids()))
           await service.google()
           return
         case 'logout':{
@@ -8289,15 +8528,7 @@ const openAccount = (() => {
   function restoreGuest() {
     const draft=JSON.parse(sessionStorage.getItem('pathway-return')||'null')
     sessionStorage.removeItem('pathway-return')
-    if(!draft||draft.until<Date.now())return
-    // Validate before returning anything to the existing HTML renderer.
-    if(!Number.isInteger(draft.stage)||draft.stage< -1||draft.stage>5)return
-    stage=draft.stage
-    saved=new Set(draft.saved.filter(id=>paths.some(p=>p&&p.id===id)))
-    picks=new Set(draft.picks.filter(id=>Number.isInteger(id)&&labels[id]))
-    for(const k of ['marks','exam','location'])if(Number.isInteger(draft.prefs[k]))prefs[k]=draft.prefs[k]
-    if(/^\d{1,10}$/.test(String(draft.prefs.budget)))prefs.budget=String(draft.prefs.budget)
-    stage<0?go(2):go(0,1)
+    if(Array.isArray(draft))Shortlist.merge(draft)
   }
   async function init(){
     const params=new URLSearchParams(location.search)
