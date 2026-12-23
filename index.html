@@ -50,7 +50,7 @@ summary{color:var(--ink)}.chips{gap:7px;margin:12px 0 0}.chip{font-size:14px;pad
 #account{width:min(465px,94vw);padding:clamp(18px,4vw,30px);background:var(--paper);border:2px solid var(--ink);box-shadow:5px 6px var(--ink);overscroll-behavior:contain}
 #account::backdrop{background:rgba(24,24,50,.55);backdrop-filter:blur(3px)}
 body:has(#account[open]){overflow:hidden}
-.account-top,#account footer,.age-options,.divider{display:flex;align-items:center;gap:10px}
+.account-top,#account footer,.divider{display:flex;align-items:center;gap:10px}
 .account-top strong{font-size:22px;letter-spacing:-1px}
 .account-top span{font-size:13px;font-weight:bold;background:#ffecab;border-radius:30px;padding:4px 11px}
 .account-top .close{margin-left:auto}
@@ -61,7 +61,6 @@ body:has(#account[open]){overflow:hidden}
 .summary b,.sample span{display:block;margin-bottom:3px}
 .sample{background:#f1f0ea;border:1px dashed #9594a5}
 .sample span,.divider{font-size:14px;color:#57586b}
-.age-options button{flex:1;padding:12px 4px}
 #account footer{justify-content:space-between;flex-wrap:wrap;border-top:1px solid #d5d5dc;padding:14px 0}
 #account footer button:last-child{margin-left:auto}
 .account-note{display:block;text-align:center;font-size:13px}
@@ -146,8 +145,7 @@ header:has(#myAccount:not([hidden])) .brand{font-size:21px;gap:4px}
 #signIn[hidden]{display:none}
 .account-top .theme-toggle{margin-left:auto}
 .account-top .theme-toggle+.close{margin-left:0}
-#account[data-view=start] footer button{margin:auto}
-#account .age-options button{justify-content:center;white-space:nowrap;font-size:15px}
+#account[data-view=methods] footer button{margin:auto}
 @media(max-width:1130px){
  header .wrap{flex-wrap:wrap;gap:10px;padding:12px 0}
  header nav{order:3;justify-content:center;width:100%;margin:0}
@@ -167,8 +165,6 @@ header:has(#myAccount:not([hidden])) .brand{font-size:21px;gap:4px}
  header .wrap{gap:5px}
  header nav button{font-size:12px;padding:8px 4px;gap:3px}
  header nav button svg{display:none}
- #account .age-options{flex-direction:column}
- #account .age-options button{width:100%}
 }
 :root[data-theme=dark]{
  color-scheme:dark;--ink:#f3f2ff;--paper:#121421;--blue:#aab8ff;
@@ -8097,7 +8093,7 @@ if(!location.search)route()
 })()
 
 </script><script>
-// Offer sign-in at launch. Data access is checked separately.
+// Offer sign-in on request. Data access is checked separately.
 const openAccount = (() => {
   const box=document.querySelector('#account'), menu=document.querySelector('#myAccount')
   const config=AUTH_CONFIG
@@ -8125,7 +8121,7 @@ const openAccount = (() => {
       api.watch((event,sessionData)=>{
         if(event==='SIGNED_OUT') {
           session(false)
-          if(!busy) render('start')
+          if(!busy && box.open) box.close()
         }
         if(event==='PASSWORD_RECOVERY') recovery=true
         if(sessionData && ['SIGNED_IN','PASSWORD_RECOVERY','TOKEN_REFRESHED','USER_UPDATED'].includes(event)) session(true,sessionData.user)
@@ -8142,14 +8138,16 @@ const openAccount = (() => {
   const team=config.teamEmailOnly?'<div class="summary">Only project team members can receive email confirmations and reset links during testing. Other adults can use Google.</div>':''
   function screen(key) {
     switch(key) {
-      case 'start':return ['Welcome to Pathway','Choose your age group to get started. Adults can sign in and request verification for cloud saving.',
-        '<strong>Which age group are you in?</strong><div class="age-options">'+btn('minor','Under 18')+btn('methods','18+ · Sign in','primary')+'</div><small>We don’t store your age group. Guest choices stay in this tab until you reload.</small>']
-      case 'minor':return ['Ask a parent first','You can still explore and compare paths in this tab.','<div class="summary"><b>Online saving is locked</b>Parent or guardian verification is not available yet. No account has been created.</div>'+btn('parent','Information for a parent'),'start']
-      case 'parent':return ['For parents and guardians','Pathway would save study preferences, answers and bookmarks so students can return later.','<div class="summary">This screen does not record permission. Please don’t send contact details or identity documents. Reload to clear guest choices.</div>','minor']
-      case 'methods':return ['Sign in or join','Sign in or create an account. Google shares your name, email and basic profile with Pathway.',
-        btn('google',config.google?'Continue with Google':'Google sign-in · setup pending','primary',!config.google)+
-        btn('email','Sign in with email','secondary')+link('register','Create an email account')+team,'start']
-      case 'email':return ['Welcome back','Sign in to your existing Pathway account.',submit('email','Sign in',email+pass(false))+link('reset','Forgot password?')+link('register','Create an email account'),'methods']
+      case 'methods':return ['Welcome to Pathway','Explore freely as a guest. Verified adults can save their guide across devices.',
+        btn('googleInfo',config.google?'Continue with Google':'Google sign-in · setup pending','primary',!config.google)+
+        btn('email','Continue with email')+link('join','Create an email account')+team]
+      case 'googleInfo':
+      case 'join':return [key==='join'?'Create an email account':'Sign in with Google',
+        key==='join'?'Accounts are for adults.':'Google may create a Pathway account and share your name, email and basic profile.',
+        btn(key==='join'?'register':'google','I’m 18 or older · Continue','primary')+
+        '<small>If you’re under 18, continue as a guest. You can compare and shortlist colleges in this tab.</small>'+link('parent','Information for parents'),'methods']
+      case 'parent':return ['For parents and guardians','Parent verification is unavailable. Students under 18 can explore as guests.','<div class="summary">Please don’t send contact details or identity documents. Reload to clear guest choices.</div>','methods']
+      case 'email':return ['Welcome back','Sign in to your existing Pathway account.',submit('email','Sign in',email+pass(false))+link('reset','Forgot password?')+link('join','Create an email account'),'methods']
       case 'register':return ['Create an account','Enter your email and choose a password. You’ll need to confirm your email.',team+submit('register','Create account',email+pass(true)),'methods']
       case 'reset':return ['Reset password','Enter the email for your account to request a recovery link.',team+submit('reset','Send reset link',email),'email']
       case 'confirm':return ['Check your inbox','If your address is eligible, open the confirmation link in the same browser on this device. Keep this tab open for your guest choices.',btn('email','Return to sign-in')]
@@ -8158,9 +8156,9 @@ const openAccount = (() => {
       case 'updated':return ['Password changed','Sign in with your new password.',btn('email','Sign in','primary')]
       case 'account':return ['', '',(holderName?'':submit('setName','Save name','<label>Your name<input name="holder" autocomplete="name" maxlength="80" required></label>'))+link('logout','Sign out')]
       case 'applications':return ['My applications','','<div id="dashboard">Checking your account…</div>']
-      case 'expired':return ['Sign-in ended','Your session or confirmation link is no longer available. Open the newest link in the same browser or start again.',btn('start','Start again')]
-      case 'unavailable':return ['Sign-in unavailable','Check your connection and browser storage settings. You can keep browsing without signing in.',btn('start','Try again')]
-      case 'failedLogout':return ['Session cleared here','Server sign-out could not be confirmed. Close all Pathway tabs on this device. No guest choices were retained.',btn('start','Sign in again')]
+      case 'expired':return ['Sign-in ended','Your session or confirmation link is no longer available. Open the newest link in the same browser or start again.',btn('methods','Start again')]
+      case 'unavailable':return ['Sign-in unavailable','Check your connection and browser storage settings. You can keep browsing without signing in.',btn('methods','Try again')]
+      case 'failedLogout':return ['Session cleared here','Server sign-out could not be confirmed. Close all Pathway tabs on this device. No guest choices were retained.',btn('methods','Sign in again')]
       default:throw Error('Unknown screen')
     }
   }
@@ -8174,7 +8172,7 @@ const openAccount = (() => {
       <h2 id="account-title" tabindex="-1">${title}</h2><p>${description}</p>
       <section class="account-body">${body}</section><div role="alert"></div>
       <footer>${back?link(back,'Back'):''}${link('close',signed?'Back to guide':'Continue as guest')}</footer>`
-    if(key==='start'||key==='methods'||key==='register'){
+    if(['methods','join','googleInfo'].includes(key)||key==='register'){
       const links=document.createElement('small')
       links.innerHTML='<a href="#privacy" target="_blank" rel="noopener">Privacy notice</a> · <a href="#terms" target="_blank" rel="noopener">Terms of use</a>'
       box.append(links)
@@ -8322,10 +8320,9 @@ const openAccount = (() => {
         session(!!user,user)
       }
     }catch{if(code)return render('expired');session(false)}
-    if(!signed&&!box.open&&!['#privacy','#terms'].includes(location.hash))render('start')
   }
   init()
-  return view=>render(signed?(recovery?'change':view==='applications'?'applications':'account'):'start')
+  return view=>render(signed?(recovery?'change':view==='applications'?'applications':'account'):'methods')
 })()
 
 </script></body></html>
