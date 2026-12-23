@@ -22,7 +22,7 @@ python catalogue.py --bundle
 
 The output is staging/index.html. The command leaves the homepage untouched and does not deploy anything. Use a fresh local feature branch for intentional updates. Never commit private exports, credentials, staging or unreviewed data. The packaged, multi-file development download already has its CSVs and uses directory-data.js directly, so omit --unpack and --bundle there.
 
-For a guest check select Colleges, search MGIT and shortlist CSE. Go back, find IIIT Hyderabad and shortlist ECE. In Shortlist, tick both programmes and compare them. College selections are tab-only. The normal app can contact live services. The automated browser test blocks external HTTPS requests.
+For a guest check select Colleges, search MGIT and shortlist CSE. Go back, find IIIT Hyderabad and shortlist ECE. In Shortlist, tick both programmes and compare them. Guest course and programme bookmarks stay in browser storage until cleared. Only verified adults can save their guide in the cloud. College programmes are excluded from cloud saving. The normal app can contact live services. The automated browser test blocks external HTTPS requests.
 
 ## Add one campus
 
@@ -91,4 +91,4 @@ python -m playwright install chromium
 python tests/flow.py
 ```
 
-Set CHROMIUM to the absolute path of an existing Chromium executable to use it instead. Set CAPTURES to a screenshot directory, and optionally ENTRY to the generated preview file. For the local candidate use ENTRY=staging/index.html on POSIX or set $env:ENTRY="staging/index.html" in PowerShell before running the test. The test covers guest mode, pagination, combined filters, alias and district matching, bookmarking, comparing, dark mode, the existing guide, clearing on reload, and layout at 390 and 1280 px. No real sign-in or email is used.
+Set CHROMIUM to the absolute path of an existing Chromium executable to use it instead. Set CAPTURES to a screenshot directory, and optionally ENTRY to the generated preview file. For the local candidate use ENTRY=staging/index.html on POSIX or set $env:ENTRY="staging/index.html" in PowerShell before running the test. The test covers guest mode, pagination, combined filters, alias and district matching, bookmarking, comparing, dark mode, the existing guide, guest persistence, shared link isolation, PDF downloads, clearing and layout at 360, 390, 768 and 1366 px. No real sign-in or email is used.
