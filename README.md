@@ -2,7 +2,7 @@
 
 Career and study guide for students and families. Phase 1 adds a local, static college directory to the existing app. Read [GAPS.md](GAPS.md) for coverage, fee discrepancies and source links. The app uses vanilla JavaScript, HTML and CSS. No build server, database migration or administrator key is required. The offline importer uses Python 3.10+ and its standard library.
 
-## GitHub checkout of the single-file release
+## GitHub checkout of the bundled directory
 
 Use a fresh checkout for each batch. From the repository root, run:
 
@@ -20,7 +20,7 @@ After promoting a batch locally, build a candidate and test it with the steps in
 python catalogue.py --bundle
 ```
 
-The output is staging/index.html. The command leaves the homepage untouched and does not deploy anything. Use a fresh local feature branch for intentional updates. Never commit private exports, credentials, staging or unreviewed data. The packaged, multi-file development download already has its CSVs and uses directory-data.js directly, so omit --unpack and --bundle there.
+The output is staging/index.html with staging/pathway-auth-sdk.js. Keep both files together. The browser checks the SDK integrity before using it for sign-in or session recovery. The SDK is unchanged from the earlier inline version. The command leaves the homepage untouched and does not deploy anything. Use a fresh local feature branch for intentional updates. Never commit private exports, credentials, staging or unreviewed data. The packaged, multi-file development download already has its CSVs and uses directory-data.js directly, so omit --unpack and --bundle there.
 
 For a guest check select Colleges, search MGIT and shortlist CSE. Go back, find IIIT Hyderabad and shortlist ECE. In Shortlist, tick both programmes and compare them. Guest course and programme bookmarks stay in browser storage until cleared. Only verified adults can save their guide in the cloud. College programmes are excluded from cloud saving. The normal app can contact live services. The automated browser test blocks external HTTPS requests.
 
@@ -91,4 +91,4 @@ python -m playwright install chromium
 python tests/flow.py
 ```
 
-Set CHROMIUM to the absolute path of an existing Chromium executable to use it instead. Set CAPTURES to a screenshot directory, and optionally ENTRY to the generated preview file. For the local candidate use ENTRY=staging/index.html on POSIX or set $env:ENTRY="staging/index.html" in PowerShell before running the test. The test covers guest mode, pagination, combined filters, alias and district matching, bookmarking, comparing, dark mode, the existing guide, guest persistence, shared link isolation, PDF downloads, clearing and layout at 360, 390, 768 and 1366 px. No real sign-in or email is used.
+Set CHROMIUM to the absolute path of an existing Chromium executable to use it instead. Set CAPTURES to a screenshot directory, and optionally ENTRY to the generated preview file. For the local candidate use ENTRY=staging/index.html on POSIX or set $env:ENTRY="staging/index.html" in PowerShell before running the test. The test covers guest mode, pagination, combined filters, alias and district matching, bookmarking, comparing, dark mode, the existing guide, guest persistence, shared link isolation, PDF downloads, clearing and layout at 360, 390, 768 and 1366 px. A local fixture checks Google redirection, email sessions and pending versus verified cloud access without contacting the providers. No real sign-in or email is used.
