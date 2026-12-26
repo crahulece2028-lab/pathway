@@ -202,6 +202,12 @@ def bundle(root):
     json.loads(raw)
     stage=root/'staging'
     stage.mkdir(exist_ok=True)
+    # An account action loads the pinned SDK relative to the candidate page.
+    if b'./pathway-auth-sdk.js' in html:
+        sdk=root/'pathway-auth-sdk.js'
+        if not sdk.is_file():
+            raise ValueError('missing pathway-auth-sdk.js beside index.html')
+        (stage/sdk.name).write_bytes(sdk.read_bytes())
     candidate=stage/'index.html'
     candidate.write_bytes(before+marker+raw.replace(b'<',b'\\u003c')+b'</script>'+after)
     print('Local candidate:',candidate)
