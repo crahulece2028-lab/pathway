@@ -132,7 +132,7 @@ def intercept(route):
     parts=urlsplit(route.request.url)
     if parts.hostname=='pathwayguide.me' and parts.path=='/pathway/':
         return route.fulfill(path=entry)
-    if parts.hostname=='pathwayguide.me' and parts.path.split('/')[-1] in ('colleges.js','colleges.css','directory-data.js'):
+    if parts.hostname=='pathwayguide.me' and parts.path.split('/')[-1] in ('colleges.js','colleges.css','directory-data.js','pathway-auth-sdk.js'):
         return route.fulfill(path=entry.parent/parts.path.split('/')[-1])
     route.abort()
 with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
@@ -152,9 +152,10 @@ with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
     assert p.locator('#list').is_visible()
     click('Home')
  click('How we check our information')
- p.keyboard.press('Escape')
- click('Explore Hyderabad colleges')
- assert p.get_by_role('button',name='Hyderabad area').get_attribute('aria-pressed')=='true'
+ assert p.get_by_role('heading',name='About Pathway').is_visible()
+ click('Home')
+ click('Explore colleges')
+ assert p.get_by_role('button',name='Hyderabad area').get_attribute('aria-pressed')=='false'
  p.get_by_label('Search campuses').fill('MGIT')
  click('View campus')
  click('Shortlist CSE')
@@ -194,3 +195,59 @@ with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
  assert p.get_by_role('button',name='Shortlist 0').is_visible()
  b.close()
  print('Restart, all stages, guest IDs, PDF, WhatsApp URL, copy, clear and link isolation passed')
+
+# Only local fixtures. Intercept every request, including Google navigation.
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+ for approval in ['pending','verified','google']:
+    calls=[]
+    def fixture(route):
+        req=route.request
+        part=urlsplit(req.url)
+        if part.hostname=='pathwayguide.me':
+            if part.path.endswith('/pathway-auth-sdk.js'):
+                calls.append('sdk')
+                return route.fulfill(path=entry.parent/'pathway-auth-sdk.js')
+            return intercept(route)
+        if req.method=='OPTIONS':
+            return route.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST, GET'})
+        op=part.path.split('/')[-1]
+        calls.append(op)
+        if op=='authorize':
+            assert 'provider=google' in part.query
+            return route.fulfill(body='Simulated Google redirect')
+        if op=='pathway_courses':return route.abort()
+        profile={'id':'fixture','email':'test@example.invalid','user_metadata':{'name':'Fixture'}}
+        responses={'token':{'access_token':'fixture-session','refresh_token':'fixture-refresh','expires_in':3600,'token_type':'bearer','user':profile},
+                   'pathway_adult_review':{'status':approval,'reference':'sample'},'pathway_guide':{'profile':None},'pathway_actions':False,'user':profile}
+        if op not in responses:return route.abort()
+        route.fulfill(json=responses[op],headers={'access-control-allow-origin':'*','access-control-expose-headers':'*'})
+    p=browser.new_page()
+    p.set_default_timeout(5500)
+    p.route('**/*',fixture)
+    p.goto(url)
+    assert 'sdk' not in calls
+    p.get_by_text('Retry course updates').wait_for()
+    click('Sign in')
+    if approval=='google':
+        click('Continue with Google')
+        assert 'authorize' not in calls
+        click('I’m 18 or older · Continue')
+        p.get_by_text('Simulated Google redirect').wait_for()
+        assert 'authorize' in calls
+    else:
+        click('Continue with email')
+        p.locator('#account input[name=email]').fill('test@example.invalid')
+        p.locator('#account input[name=password]').fill('local-fixture-only')
+        p.locator('#account button[type=submit]').click()
+        if approval=='pending':
+            p.get_by_text('Age review pending',exact=False).wait_for()
+            assert not p.get_by_role('button',name='Save guide').is_visible()
+            assert 'pathway_guide' not in calls
+        else:
+            p.get_by_role('button',name='Save guide').wait_for()
+            assert calls.index('pathway_adult_review')<calls.index('pathway_guide')
+    assert calls.count('sdk')==1 and 'pathway_store_guide' not in calls
+    print(approval,'local account fixture passed')
+    p.close()
+ browser.close()
