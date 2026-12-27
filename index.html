@@ -343,7 +343,7 @@ header nav button.active .count{background:var(--paper);color:var(--ink)}
  :root{--bar:calc(68px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--bar) + 14px)}
  body{padding-bottom:var(--bar)}
  header .wrap{min-height:64px;padding:7px 0;gap:4px}
- header nav{position:fixed;inset:auto 0 0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+ header nav{position:fixed;inset:auto 0 0;z-index:25;display:grid;grid-template-columns:repeat(5,1fr);gap:0;
   background:var(--paper);border-top:1px solid var(--edge,#cbc9c3);width:100%;margin:0;
   padding:5px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
  header nav button{display:flex;flex-direction:column;gap:2px;justify-content:center;min-width:48px;min-height:56px;
@@ -387,6 +387,58 @@ html :is(button,a,input,select,summary):focus-visible{outline:3px solid var(--bl
 @media(prefers-reduced-motion:reduce){
  *,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}
  .tile:hover,.tile:focus-visible,.tile:hover .object{transform:none}
+}
+/* Career explorer */
+.career-page,.career-controls,.career-suggest{overflow-wrap:anywhere}
+.career-page h1{margin:12px 0}
+.career-page h2,#list>h2{margin:26px 0 14px}
+.career-controls,.career-bottom,.career-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.career-controls{align-items:end;margin:18px 0}
+.career-controls label{display:grid;gap:5px;font-weight:600;flex:1 1 165px;min-width:0}
+.career-controls :is(select,input){width:100%;min-width:0;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:14px;padding:10px;min-height:48px}
+.career-page :is(button,a),[data-career],.career-controls button,.cpick{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;white-space:normal}
+.career-page a{text-decoration:underline}
+.career-grid,.career-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}
+.career-facts{margin:22px 0}
+.career-card,.career-suggest,.career-fact,.career-road{background:var(--surface,#fff);border:1px solid var(--edge,#ccc);border-radius:22px;padding:20px;min-width:0}
+.career-suggest{margin-bottom:20px}
+.career-card{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.career-top,.career-bottom{justify-content:space-between}
+.career-top span{font-size:13px;letter-spacing:.04em;font-weight:700}
+.career-card h3{font:600 25px/1.12 Georgia,serif;margin:0}
+.career-card p{margin:0}
+.career-card small{font-size:14px}
+.career-bottom{margin-top:auto}
+.career-fact strong{display:block;margin-bottom:6px}
+.career-card:nth-child(4n+1),.career-suggest{background:#e0edff}
+.career-card:nth-child(4n+2){background:#e3f1e5}
+.career-card:nth-child(4n+3){background:#fce8d4}
+.career-card:nth-child(4n){background:#eee6fb}
+[data-theme=dark] :is(.career-card,.career-fact,.career-road,.career-suggest){background:#24263b;border-color:#555974}
+[data-theme=dark] .career-card:nth-child(even){background:#1c3334}
+.career-page :focus-visible,.career-controls :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:767px){
+ header nav button>span{font-size:12px;gap:1px}
+ header nav button:last-child{position:relative}
+ header nav button .count{position:absolute;top:0;right:3px}
+ .career-controls label{flex-basis:100%}
+ .career-card{padding:16px}
+}
+.career-pair,.career-options{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:12px}
+.career-options{grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:4px;margin:20px 0}
+.career-options .cpick{justify-content:start}
+.cpick{cursor:pointer;font-weight:600;flex-wrap:wrap}
+.cpick input{width:19px;height:19px;accent-color:var(--blue)}
+.career-road li{margin:10px 0}
+.career-road ol{padding-left:20px}
+@media(max-width:767px){.career-pair{grid-template-columns:1fr}.career-controls button{flex:1 1 auto}}
+@media(max-width:767px){
+ .career-page h1{font-size:34px}
+ .career-page .career-controls{gap:8px;margin:10px 0}
+ .career-page .career-controls label{gap:2px;font-size:14px}
+ .career-page .career-controls select,.career-page .career-controls input{font-size:16px}
+ .career-page .career-controls button{padding:9px 12px}
+ .career-page .line{flex-wrap:wrap}
 }
 </style></head><body><a class="skip-link" href="#content">Skip to content</a><header><div class="wrap"><button class="brand" onclick="guide()"><svg width="42" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#fffdf6">
  <circle cx="24" cy="24" r="22.6" stroke="#20213b" stroke-width="2.4" fill="#495fe8"/>
@@ -472,13 +524,13 @@ const introArt=`<svg class="fly" aria-hidden="true" viewBox="0 0 220 145" fill="
 
 
 const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
-const icons={college:'M2 9L12 3 22 9H2M5 12V19M12 12V19M19 12V19M2 22H22',guide:'M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 0-4-2-9 0ZM12 5v15',explore:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2 6-6 2 2-6Z',save:'M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3'}
+const icons={career:'M3 7h18v13H3zM8 7V4h8v3M3 12h18M12 11v3',college:'M2 9L12 3 22 9H2M5 12V19M12 12V19M19 12V19M2 22H22',guide:'M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 0-4-2-9 0ZM12 5v15',explore:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2 6-6 2 2-6Z',save:'M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3'}
 function icon(key,fill=false){return `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="${fill?'currentColor':'none'}"><path d="${icons[key]}"/></svg>`}
 $('#help').innerHTML=icon('help')+' Help'
 let page=0,step=0,stage=-1,picks=new Set(),saved=new Set(),prefs={},filter=5,query='',mode='',compare=false
 function nav(){
- const items=[[0,'Home','guide'],[1,'Courses','explore'],[3,'Colleges','college'],[2,'Shortlist','save']]
- $('nav').innerHTML=items.map(([i,label,symbol])=>`<button onclick="go(${i},0)" ${page===i?'aria-current="page" class="active"':''}>${icon(symbol)}<span>${label}${i===2?' <span class="count">'+(saved.size+(directoryReady?Colleges.size():0))+'</span>':''}</span></button>`).join('')
+ const items=[[0,'Home','guide'],[1,'Courses','explore'],[3,'Colleges','college'],[5,'Careers','career'],[2,'Shortlist','save']]
+ $('nav').innerHTML=items.map(([i,label,symbol])=>`<button onclick="go(${i},0)" ${page===i?'aria-current="page" class="active"':''}>${icon(symbol)}<span>${label}${i===2?' <span class="count">'+(saved.size+(directoryReady?Colleges.size()+Careers.marks.size:0))+'</span>':''}</span></button>`).join('')
 }
 function start(){
 const subtitles=['School streams, diplomas & trades','Degrees & professional courses','Specialisations & career options','Research, teaching & industry','Further study & career changes','Discover all study options']
@@ -7924,7 +7976,7 @@ start()
    <p>${text(c.kind)} ${link(c.type_source)} · AISHE code: ${text(c.aishe)} ${link(c.aishe_source)} · ${link(c.website,'Official website')}</p>
    ${c.area==='Hyderabad'?'<p>Branch and route checks are cycle-specific. A newer fee order does not confirm current admissions.</p>':''}
    ${ps.length?caution:'<p>Programmes and admissions: Not verified yet</p>'}
-   <div class="cards profiles">${ps.map(p=>`<article><div class="row"><h2>${esc(p.branch)}</h2>${bookmarkButton(p)}</div>${Object.entries(facts(p)).map(([k,v])=>field(k,v)).join('')}</article>`).join('')}</div></section>`
+   <div class="cards profiles">${ps.map(p=>`<article><div class="row"><h2>${esc(p.branch)}</h2>${bookmarkButton(p)}</div>${Careers.programmeButton(p)}${Object.entries(facts(p)).map(([k,v])=>field(k,v)).join('')}</article>`).join('')}</div></section>`
  }
  function shortlist(){
    if(!marks.size)return
@@ -7979,6 +8031,276 @@ start()
  function resetMarks(){marks.clear();picks.clear();comparing=false}
  function refreshMarks(){if(document.querySelector('.profiles'))campus();else directory()}
  return {resetMarks,refreshMarks,ids:()=>[...marks],add(id){if(Object.hasOwn(db.programmes,id))marks.add(id)},all(){filters=empty();go(3)},open:directory,guideLink,visit,shortlist,size:()=>marks.size,clear(){resetMarks();filters=empty();profile=''}}
+})()
+</script><script>// The occupation codes describe work. Routes, projects and study plans are editorial suggestions.
+const careerSources=["15-1252.00","15-1253.00","15-2051.00","15-1212.00","17-2061.00","17-2072.00","15-1241.00","17-2072.01","17-3023.00","17-2141.00","17-2051.00","13-2011.00","27-3042.00","19-4021.00","49-2094.00","29-9021.00","25-1032.00","15-1221.00","17-2071.00","13-1161.00"]
+const indiaContext={"embedded":"https://nqr.gov.in/qualifications/2285","vlsi":"https://www.nqr.gov.in/qualifications/12342","pcb":"https://www.nqr.gov.in/sites/default/files/Q-FILE-PCB-design.pdf#page=13","iot":"https://nqr.gov.in/qualifications/12033","telecom":"https://www.nqr.gov.in/qualifications/14356","software":"https://www.nqr.gov.in/qualifications/11624"}
+const learning={
+ code:['Python tutorial','https://docs.python.org/3/tutorial/'],
+ web:['MDN · Learn web development','https://developer.mozilla.org/en-US/docs/Learn_web_development'],
+ board:['Arduino · Getting started','https://docs.arduino.cc/learn/starting-guide/getting-started-with-arduino-tools'],
+ pcb:['KiCad · PCB editor','https://docs.kicad.org/master/en/pcbnew/pcbnew.pdf#page=7'],
+ courses:['NPTEL · Course library','https://nptel.ac.in/courses']
+}
+const careers=[]
+function role(id,field,title,work,degree,skills,extra,tools,progress,industry,employer,setting,study,project,resource,occupation,related,weeks){
+ careers.push({id,field,title,work,degree,skills,extra,tools,progress,industry,employer,setting,study,project,resource,occupation,related:related.split(' '),weeks,checked:'2026-12-26'})
+}
+role('embedded','ECE','Embedded Systems Engineer','Write and debug the code inside devices, from sensors to appliances.','Electronics or computer engineering','C programming, digital logic, reading sensor data','Real-time operating systems','Arduino IDE, microcontroller, serial monitor','Firmware trainee → embedded engineer → systems lead','Automotive and consumer devices','Bosch','Lab and desk','M.Tech in Embedded Systems','Make a temperature alarm that logs readings and handles a disconnected sensor.','board',4,'iot test',8)
+role('vlsi','ECE','VLSI Engineer','Design or check tiny circuits inside chips. VLSI means very large scale integration.','Electronics or electrical engineering','Logic gates, timing, digital circuit design','Chip verification methods','Verilog, Icarus Verilog, GTKWave','Verification trainee → chip designer → design lead','Semiconductors','AMD','Design workstation','M.Tech in Microelectronics and VLSI','Simulate a traffic light controller and test every state, including reset.','courses',5,'test embedded',12)
+role('telecom','ECE','Telecom Engineer','Investigate signal quality and keep voice and data connections working.','Electronics, communication or network engineering','Signals, networking, fault isolation','Wireless planning','Wireshark, network simulator','Network support trainee → radio engineer → network planner','Mobile networks','Bharti Airtel','Operations centre and field sites','M.Tech in Communication Systems','Map Wi-Fi signal strength in a room and explain the weak spots.','courses',6,'iot test',8)
+role('test','ECE','Hardware Test Engineer','Measure circuit behaviour and reproduce faults before a device ships.','Electronics or instrumentation','Circuit basics, test plans, measurement','Python automation','Multimeter, oscilloscope, Python','Test trainee → validation engineer → lab lead','Electronics manufacturing','Texas Instruments','Electronics lab','M.Tech in Instrumentation','Simulate a voltage divider, vary the resistor values and record pass limits.','board',8,'pcb embedded',6)
+role('pcb','ECE','PCB Design Engineer','Turn a circuit sketch into the layout of a printed circuit board (PCB).','Electronics engineering or diploma','Schematics, component footprints, routing','Signal integrity','KiCad, design rule checker','Layout trainee → board designer → hardware lead','Electronics design','Bosch','Design desk and prototype lab','M.Tech in Electronics','Draw a low-voltage LED board and run layout checks before fabrication.','pcb',5,'test embedded',8)
+role('iot','ECE','IoT Engineer','Connect devices to software so readings can be monitored safely over a network. IoT means Internet of Things.','Electronics or computer engineering','Sensors, programming, network messaging','Cloud dashboards','ESP32, Arduino IDE, MQTT messaging','Device intern → IoT developer → systems architect','Industrial automation','Siemens','Lab and customer sites','M.Tech in Embedded Systems','Build a plant moisture monitor that queues readings when offline.','board',7,'embedded telecom',8)
+role('software','CSE','Software Developer','Build features, review code and fix bugs in applications.','Computer science, IT or computer applications','Programming, data structures, debugging','Cloud deployment','Python, Git, code editor','Developer intern → software engineer → technical lead','Software and digital services','TCS','Team-based desk work','M.Tech in Computer Science or MCA','Build a searchable course finder with filters and tests for empty results.','web',0,'qa data',8)
+role('qa','CSE','Software Test Engineer','Find defects, reproduce them and check that fixes work.','Computer science or IT','Test design, clear bug reports, programming','Performance testing','Playwright, browser developer tools','QA intern → automation engineer → quality lead','Software services','Infosys','Product team','M.Tech in Software Engineering','Write browser tests for a demo shopping cart and document two failure cases.','web',1,'software security',6)
+role('data','CSE','Data Analyst','Clean tables, spot patterns and explain what the data can and cannot show.','Statistics, computer science or economics','Spreadsheets, SQL queries, basic statistics','Predictive modelling','Python, SQLite, spreadsheets','Reporting intern → analyst → analytics lead','Retail and finance','Flipkart','Desk work with business teams','M.Sc. in Statistics or Data Science','Explore a public weather dataset and visualise missing readings.','code',2,'software qa',6)
+role('security','CSE','Information Security Analyst','Review alerts and help teams protect systems and user data.','Computer science, IT or networks','Networking, log analysis, access controls','Security governance','Linux, log viewer, Python','Security operations trainee → analyst → incident lead','Technology and banking','Wipro','Monitoring centre, sometimes shifts','M.Tech in Cybersecurity','Use synthetic login logs to make a dashboard of failed sign-ins.','code',3,'qa software',10)
+role('mechanical','Mechanical','Mechanical Design Engineer','Model moving parts and check whether prototypes meet design needs.','Mechanical or mechatronics engineering','Drawing, mechanics, tolerances','Simulation','FreeCAD, spreadsheet','Design trainee → design engineer → product lead','Manufacturing','Tata Motors','Design office and workshop','M.Tech in Mechanical Design','Model a phone stand and check whether it tips at different angles.','courses',9,'test electrical',8)
+role('civil','Civil','Civil Engineer','Plan structures and check materials, drawings and site progress.','Civil engineering','Surveying, structural mechanics, estimation','Building information modelling','CAD software, spreadsheet','Site trainee → project engineer → project manager','Construction','Larsen & Toubro','Sites and planning offices','M.Tech in Structural Engineering','Estimate paving quantities from a sample site plan. Explain your assumptions.','courses',10,'mechanical electrical',8)
+role('electrical','EEE','Electrical Engineer','Plan and test electrical equipment and power systems.','Electrical engineering','Circuit theory, machines, power systems','Control theory','Circuit simulator, spreadsheet','Graduate trainee → power engineer → technical lead','Power and automation','ABB','Office and supervised plant work','M.Tech in Power Systems','Simulate a low-voltage motor controller and compare different loads.','courses',18,'test repair',8)
+role('accounts','Business','Accounts Assistant','Record payments, reconcile statements and investigate differences.','Commerce or accounting','Bookkeeping, reconciliation, spreadsheets','Financial analysis','Spreadsheet, accounting software','Accounts assistant → accountant → finance lead','Business services','Infosys BPM','Finance office','M.Com in Accounting','Reconcile a fictional shop ledger and identify missing entries.','courses',11,'market data',5)
+role('market','Business','Market Research Analyst','Analyse customer preferences and explain patterns to product teams.','Business, economics or statistics','Survey design, statistics, presentation','Data visualisation','Spreadsheets, presentation software','Research intern → analyst → insights lead','Consumer goods','Hindustan Unilever','Research team and fieldwork','MBA in Marketing','Analyse a fictional survey and explain why it may be biased.','courses',19,'data writer',6)
+role('writer','Writing','Technical Writer','Turn complex information into clear guides for readers.','Languages, humanities or a technical field','Writing, interviewing, editing','Illustration','Markdown, Git','Documentation intern → writer → editor','Technology and publishing','Zoho','Editorial team','MA in Communication','Write a bilingual setup guide for a free tool and test the instructions.','web',12,'market teach',4)
+role('science','Science','Biology Lab Assistant','Organise samples and record experimental observations under supervision.','Biology or biochemistry','Lab safety, observation, accurate records','Data analysis','Lab notebook, spreadsheet','Lab trainee → technician → lab coordinator','Life sciences','Biocon','Supervised laboratory','M.Sc. in Biochemistry','Make a chart from a public plant growth dataset and flag missing readings.','courses',13,'health data',6)
+role('health','Healthcare','Health Information Technician','Organise medical records and check information quality for healthcare teams.','Health information management or health sciences','Medical terminology, confidentiality, record keeping','Data visualisation','Records system, spreadsheet','Records assistant → technician → records manager','Healthcare','Apollo Hospitals','Hospital records department','Health informatics','Design a sample appointment register with fictional data only.','courses',15,'science data',6)
+role('repair','Vocational','Electronics Service Technician','Find equipment faults and record repairs under appropriate supervision.','ITI trade training or electronics diploma','Reading diagrams, safety procedures, fault diagnosis','Customer support','Circuit simulator, multimeter','Apprentice → technician → service supervisor','Equipment servicing','Voltas','Workshop and service visits','Diploma in Electronics','Troubleshoot a simulated LED circuit. Avoid mains equipment.','board',14,'electrical test',5)
+role('teach','Education','Engineering Lecturer','Explain concepts, prepare exercises and give students feedback.','Postgraduate engineering study. Check the institution’s recruitment notice','Subject knowledge, lesson planning, communication','Curriculum design','Presentation software, learning platform','Teaching assistant → lecturer → senior faculty','Higher education','IIT Madras','Classroom and laboratory','PhD in your discipline','Record a five-minute explanation and create a worked example and quiz.','courses',16,'research writer',4)
+role('research','Research','Computing Researcher','Read papers, test ideas and communicate what the evidence supports.','Computer science or related postgraduate study','Research methods, programming, statistics','Scientific writing','Python, Git, LaTeX','Research assistant → researcher → research lead','University and industrial research','IISc','Research lab','PhD in Computer Science','Reproduce one chart from a public computing paper using its open data.','code',17,'data teach',10)
+</script><script>// Reviewed employer snapshots. A review window is not an application deadline.
+const openings=[
+ {id:'amazon-10572995',roles:['software'],title:'SDE I Intern · 2027',company:'Amazon',cities:['Bengaluru','Chennai','Hyderabad','Delhi','Mumbai','Pune'],type:'Internship',level:'Fresher',mode:'On-site',sector:'Technology',experience:'No prior work experience listed',entry:'Enrolled in a related bachelor’s or master’s degree, graduating in 2027. Programming and computer science fundamentals. Full-time availability for 24–26 weeks, starting January–June 2027. City allocation varies.',url:'https://www.amazon.jobs/en/jobs/10572995/sde-i-intern-amazon-university-talent-acquisition',checked:'2026-12-26',deadline:null},
+ {id:'bosch-744000167114330',roles:['embedded'],title:'Embedded C++ Linux Developer · EBH',company:'Bosch Global Software Technologies',cities:['Bengaluru'],type:'Full-time',level:'Experienced',mode:null,sector:'Technology',experience:'5–8 years',entry:'Bachelor’s or master’s degree in electronics engineering or a related field. Embedded Linux and C++ development.',url:'https://jobs.smartrecruiters.com/boschgroup/744000167114330',checked:'2026-12-26',deadline:null},
+ {id:'phonepe-1000000000007750',roles:['software'],title:'Software Engineer · iOS',company:'PhonePe',cities:['Bengaluru'],type:'Full-time',level:'Experienced',mode:null,sector:'Financial technology',experience:'1–5 years in iOS development',entry:'iOS development, unit and interface testing, Swift and modern iOS frameworks. Degree requirement not verified yet.',url:'https://jobs.smartrecruiters.com/PhonePeLimited/1000000000007750',checked:'2026-12-26',deadline:null},
+ {id:'synopsys-20207',roles:['vlsi'],title:'Layout Design, Staff Engineer',company:'Synopsys',cities:['Noida'],type:'Employee · hours unverified',level:'Experienced',mode:'On-site',sector:'Semiconductors',experience:'5–8 years in custom chip layout',entry:'Electronics or chip design bachelor’s or master’s degree, or equivalent practical experience. Analog or mixed-signal layout, verification tools and scripting.',url:'https://careers.synopsys.com/en/job/noida/layout-design-staff-engineer/44408/105003917776',checked:'2026-12-26',deadline:null},
+ {id:'arm-2026-21270',roles:['vlsi','test'],title:'Senior Engineer · CPU verification',company:'Arm',cities:['Bengaluru'],type:'Hours not verified yet',level:'Experienced',mode:null,sector:'Semiconductors',experience:'4+ years in chip development',entry:'Processor verification, test plans and assembly or C/C++. Degree requirement not verified yet.',url:'https://careers.arm.com/en/job/bengaluru/senior-engineer/33099/104026572912',checked:'2026-12-26',deadline:null}
+]
+function expiresAt(j){
+ const checked=Date.parse(j.checked+'T00:00:00+05:30')
+ const deadline=j.deadline===null?Infinity:Date.parse(j.deadline)
+ return Math.min(deadline,checked+7*86400000)
+}
+function available(j,now=Date.now()){
+ return !j.closed&&now>=Date.parse(j.checked+'T00:00:00+05:30')&&now<expiresAt(j)
+}
+</script><script>const Careers=(()=>{
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const byId=new Map(careers.map(r=>[r.id,r]))
+ const fields=[...new Set(careers.map(r=>r.field))]
+ const courseRoles=[
+ 'embedded software science','accounts market','writer market','test pcb embedded','repair electrical',
+ 'software qa security','accounts market','writer','science health','health',
+ 'embedded vlsi telecom','market accounts','software qa','test embedded','data software',
+ 'research teach','vlsi research','teach','vlsi test','software qa data security','embedded vlsi telecom test pcb iot',
+ 'mechanical embedded','civil','electrical test','software security','mechanical','mechanical test',
+ 'embedded iot','telecom vlsi','data software','electrical','data','mechanical embedded','civil','vlsi','telecom','electrical','embedded','software qa','software qa','software qa','data'
+ ]
+ const names={CSE:'Computer science / IT',ECE:'Electronics & communication',EEE:'Electrical engineering',Science:'Life sciences',Business:'Commerce & business'}
+ const tracks={CSE:[12,14,15,31,33,43],ECE:[10,13,29,30,36,37,39],EEE:[32,38,39],Mechanical:[34],Civil:[35],Commerce:[6],Humanities:[7],'Science with maths':[5,19,20,21,22,23,24,25,26,27,28,40,41,42,43],'Science with biology':[8,9],Business:[11],Science:[9],Writing:[12]}
+ const interestsByField={ECE:[0],CSE:[1],Science:[2],Business:[3],Writing:[4],Education:[5],Vocational:[6],Healthcare:[7],Mechanical:[6],Civil:[6],EEE:[0]}
+ const school=()=>stage===0||stage===1
+ let focus='',aim='Both',field='',term='',context=[],view='',origin=''
+ const chosen=new Set(),marks=new Set()
+ function reset(){jobFilters={};jobBrowse=false;focus=field=term=view=origin='';aim='Both';context=[];chosen.clear()}
+ function opt(list,value){return list.map(x=>'<option value="'+esc(x)+'" '+(x===value?'selected':'')+'>'+esc(names[x]?x+' · '+names[x]:x)+'</option>').join('')}
+ function select(key,label,list,value){return '<label>'+label+'<select data-csel="'+key+'">'+opt(list,value)+'</select></label>'}
+ function btn(action,label,id='',style='secondary'){return '<button type="button" class="'+style+'" data-career="'+action+'" data-role="'+esc(id)+'">'+label+'</button>'}
+ function courseButton(id){return btn('course','Career opportunities',id)}
+ function programmeButton(p){return btn('programme','Career opportunities',p.branch)}
+ function supports(p){return !p.url&&courseRoles[p.id]?courseRoles[p.id].split(' ').filter(x=>byId.has(x)):[]}
+ function related(p){return (tracks[focus]||[]).includes(p.id)}
+ function matches(r){
+   if(origin)return context.includes(r.id)
+   if(stage===5||stage<0)return false
+   if(stage===3&&!focus&&![...picks].some(t=>t<8))return ['research','teach','vlsi'].includes(r.id)
+   if(focus)return focus===r.field||({Commerce:'Business',Humanities:'Writing','Science with maths':'CSE ECE EEE Civil Mechanical','Science with biology':'Science Healthcare'}[focus]||'').split(' ').includes(r.field)
+   return interestsByField[r.field]?.some(t=>picks.has(t))
+ }
+ function controls(){
+  const choices=stage===1?['Science with maths','Science with biology','Commerce','Humanities']:[2,3].includes(stage)?['ECE','CSE','EEE','Mechanical','Civil']:stage===4?fields:[]
+  return '<section class="career-controls">'+(choices.length?select('focus',stage===1?'Your stream':[2,3].includes(stage)?'Engineering branch':'Field to explore',['',...choices],focus).replace('></option>','>Any field</option>'):'')+
+   ([2,3,4].includes(stage)?select('aim','Your next step',['Both','Jobs','Higher studies'],aim):'')+
+   btn('explore',school()?'Future careers':'Explore careers')+studyButton()+'</section><div id="career-picks"></div>'
+ }
+ function suggest(a){
+   const active=stage!==5&&(focus||picks.size||aim!=='Both')
+   const interested=[...picks].some(t=>t<8)
+   const strong=a.filter(p=>!assess(p).caution&&(focus?related(p)&&(!interested||subject(p)):[...picks].some(t=>t<8)?subject(p):match(p).length>0))
+   const container=$('#career-picks')
+   if(container){
+     const recommended=careers.filter(matches).slice(0,6)
+     container.innerHTML=aim==='Higher studies'?'':(recommended.length||stage===3||aim==='Jobs'?'<div class="career-suggest"><strong>'+(school()?'Future directions':'Career directions')+'</strong><div class="line">'+recommended.map(r=>btn('open',r.title,r.id,'link')).join('')+'</div>'+(aim==='Jobs'?jobButton():'')+(stage===3?'Explore industry, research, doctoral study or teaching. '+btn('explore','View all routes','','link'):'')+'</div>':'')
+   }
+   const studies=stage===3?a.filter(p=>![16,17,18].includes(p.id)):a
+   const preferred=strong.filter(p=>studies.includes(p))
+   const grid=list=>'<div class="grid">'+list.map(card).join('')+'</div>'
+   const other=studies.filter(p=>!preferred.includes(p))
+   const heading=aim==='Jobs'?'Further study options':'Other study options'
+   return (stage===3&&aim!=='Higher studies'?'<h2>Industry, research and teaching examples</h2><p>Past notices illustrate requirements. These are not live vacancies.</p>'+grid(a.filter(p=>[16,17,18].includes(p.id))):'')+
+    (active&&preferred.length&&aim!=='Jobs'?'<h2>Suggested study paths</h2><p>Based on '+(focus?esc(focus):'your selected interests and goals')+'. Confirm entry requirements.</p>'+grid(preferred)+
+    (other.length?'<h2>'+heading+'</h2>'+grid(other):''):(active?'<h2>'+heading+'</h2>'+(aim==='Jobs'?'':'<p>No close study match yet. Try another field or review these alternatives.</p>'):'')+grid(studies))
+ }
+ function link(url,label){return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'}
+ function source(r){return '<small>'+link('https://www.onetonline.org/link/summary/'+careerSources[r.occupation],'O*NET · US occupation reference')+(indiaContext[r.id]?' · '+link(indiaContext[r.id],'India · related training standard'):'')+' · Checked '+r.checked+'</small>'}
+ function cardRole(r){
+  return '<article class="career-card"><div class="career-top"><span>'+esc(r.field)+'</span>'+bookmark(r)+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.work)+'</p><small>'+esc(r.skills)+'</small><div class="career-bottom">'+btn('open','View career',r.id)+comparePick(r)+'</div></article>'
+ }
+ function block(k,v){return '<div class="career-fact"><strong>'+esc(k)+'</strong><div>'+v+'</div></div>'}
+ function profile(r){
+   return btn('back','← Careers','','link')+'<p class="meta">'+esc(r.field)+' · Career guide</p><h1>'+esc(r.title)+'</h1><p>'+esc(r.work)+'</p>'+source(r)+
+    '<div class="line">'+bookmark(r)+comparePick(r)+compareButton()+jobButton(r)+'</div>'+
+    '<div class="career-facts">'+block('Relevant study',esc(r.degree)+'. This is a suggested route. Each employer sets its own eligibility.')+block('Core skills',esc(r.skills))+block('Optional skills',esc(r.extra))+block('Tools to try',esc(r.tools))+block('Possible progression',esc(r.progress))+block('Work setting',esc(r.industry)+' · '+esc(r.setting))+block('Example employer',esc(r.employer)+' · illustration only, no opening implied')+block('Indian salary range','Not verified yet')+'</div>'+
+    roadmap(r)+block('Higher studies',esc(r.study)+' '+btn('courses','Find related courses',r.id,'link'))+block('Related careers',r.related.filter(k=>byId.has(k)).map(k=>btn('open',esc(byId.get(k).title),k,'link')).join(' ')) 
+ }
+ function directory(){
+   return '<h1>Careers</h1><p>'+(school()?'Explore future possibilities as you plan your studies.':'Explore the work, skills and study routes behind each role.')+'</p>'+
+    '<div class="career-controls"><label>Search careers<input id="role-query" type="search" placeholder="Try sensors or Python" value="'+esc(term)+'"></label>'+select('field','Field',['All fields',...fields],field||'All fields')+compareButton()+jobButton()+studyButton()+'</div>'+
+    '<div id="career-results"></div>'
+ }
+ function list(){
+   const a=careers.filter(r=>(!field||r.field===field)&&[r.title,r.field,r.skills,r.tools,r.work,r.degree,r.industry].join(' ').toLowerCase().includes(term.toLowerCase().trim()))
+   const best=a.filter(matches),more=a.filter(r=>!best.includes(r))
+   const group=(name,items)=>items.length?'<h2>'+name+'</h2><div class="career-grid">'+items.map(cardRole).join('')+'</div>':''
+   $('#career-results').innerHTML='<p role="status">'+a.length+' career profiles'+(origin?' · '+esc(origin):'')+'</p>'+group('Suggested for '+esc(origin||focus||(stage===3?'your M.Tech stage':'your interests')),best)+group(best.length?'Other careers':'Explore careers',more)+(a.length?'':'<p>No careers match. Try another skill or field.</p>')+((context.length||term||field)?btn('all','Clear filters'):'')
+ }
+ function render(next=''){
+  view=next
+  main.innerHTML='<section class="career-page">'+(byId.has(view)?profile(byId.get(view)):special(view)||directory())+'</section>'
+  if($('#career-results'))list()
+  if(view==='compare')compareBody()
+  if(view==='study')studyBody()
+  if(view==='jobs')jobResults()
+  pageInfo(byId.get(view)?.title||'Careers','Explore career paths, skills and projects with Pathway.')
+  window.scrollTo(0,0);main.focus({preventScroll:true})
+ }
+ function enter(ids=[],name=''){term=field='';context=ids;origin=name;if(modal.open)modal.close();go(5,0)}
+ document.addEventListener('input',e=>{if(e.target.id==='role-query'){term=e.target.value;list()}})
+ document.addEventListener('change',e=>{
+   const k=e.target.dataset.csel,v=e.target.value
+   if(k==='focus'||k==='aim'){if(k==='focus')focus=v;else aim=v;context=[];origin=field=term='';listing()}
+   if(k==='field'){field=v==='All fields'?'':v;list()}
+   if(k==='study'||k==='work')studyBody()
+   if(k==='compare')pick(v,e.target)
+   if(k?.startsWith('jobs-'))changeJob(k.slice(5),v)
+ })
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('[data-career]');if(!b)return
+   const {career:k,role:id}=b.dataset
+   if(k==='explore'||k==='all')enter()
+   if(k==='programme')enter(careers.filter(r=>r.field===id).map(r=>r.id),id)
+   if(k==='course'){const p=paths[+id];enter(supports(p),supports(p).length?p.title:'No direct match yet')}
+   if(k==='open'){if(page!==5)enter();render(id)}
+   if(k==='back')render()
+   if(k==='courses'){filter=5;mode=query='';go(1,0);const results=paths.filter(p=>p&&supports(p).includes(id));main.querySelector('.hint').textContent=results.length+' linked study examples. Use search to browse all paths.';$('#list').innerHTML=results.length?'<h2>Related to '+esc(byId.get(id).title)+'</h2><div class="grid">'+results.map(card).join('')+'</div>':'<p>No linked course yet. Search the full catalogue above.</p>'}
+   extraAction(k,id,b)
+ })
+ function roadmap(r){
+   const [label,url]=learning[r.resource]
+   return '<h2>Learning roadmap</h2><div class="career-road"><p>'+time(r)+'</p><ol>'+
+    '<li><b>Learn the basics.</b> Start with '+esc(r.skills.split(',')[0])+'. Try the first example in '+link(url,label)+'. '+link(learning.courses[1],'NPTEL course search')+' · Search for '+esc(r.skills.split(',')[0])+'.</li>'+
+    '<li><b>Practise.</b> Work through '+esc(r.skills)+'. Try '+esc(r.tools)+'. Keep a short log of mistakes and fixes.</li>'+
+    '<li><b>Make something.</b> '+esc(r.project)+' Document the steps, one failed test and how you fixed it.</li>'+
+    '<li><b>Show your work.</b> Record a short demo. Explain your choices to a friend and prepare a one-page project summary for a future interview.</li></ol>'+
+    '<p><b>Required</b> · Check each employer’s degree, experience and other conditions. There is no verified universal entry rule here.</p><p><b>Optional</b> · Explore '+esc(r.extra)+' or a related course certificate after the project. Check fees and recognition before paying. Completion does not guarantee work.</p></div>'
+ }
+ const time=r=>'Suggested project plan: '+r.weeks+' weeks at 4 hours a week. Allow longer if new to '+esc(r.skills.split(',')[0])+'. This is a practice target, not a hiring timeline.'
+ const publicId=id=>'career:'+id
+ const lookup=key=>typeof key==='string'&&key.startsWith('career:')?byId.get(key.slice(7)):undefined
+ function bookmark(r){return btn('save',(marks.has(r.id)?'Remove career':'Save career'),r.id,'link')}
+ function comparePick(r){return '<label class="cpick"><input type="checkbox" data-csel="compare" value="'+r.id+'" aria-label="Compare '+esc(r.title)+'" '+(chosen.has(r.id)?'checked':'')+'> Compare</label>'}
+ function compareButton(){return btn('compare','Compare careers ('+chosen.size+')','','primary')}
+ function studyButton(){return btn('study','Study vs work')}
+ function pick(v,input){
+   if(input.checked&&chosen.size===3){input.checked=false;input.closest('.cpick').querySelector('small')?.remove();input.parentElement.insertAdjacentHTML('beforeend','<small role="alert">Choose up to three.</small>');return}
+   if(input.checked)chosen.add(v);else chosen.delete(v)
+   document.querySelectorAll('[data-career="compare"]').forEach(b=>b.textContent='Compare careers ('+chosen.size+')')
+   document.querySelectorAll('.cpick small').forEach(el=>el.remove())
+   if(view==='compare'&&page===5)compareBody()
+ }
+ function compareBody(){
+   const a=[...chosen].map(k=>byId.get(k))
+   const fields=[['Relevant qualifications',r=>esc(r.degree)+'. Check each notice.'],['Core skills',r=>esc(r.skills)],['Day-to-day work',r=>esc(r.work)],['Learning challenge & time',r=>'Practise '+esc(r.skills.split(',').at(-1).trim())+'. '+time(r)],['Progression',r=>esc(r.progress)],['Industries & environment',r=>esc(r.industry)+' · '+esc(r.setting)],['Salary in India',()=> 'Not verified yet'],['First steps',r=>esc(r.progress.split(' → ')[0])+' '+jobButton(r)],['Role sources',source]]
+   $('#career-compare').innerHTML=a.length<2?'<p role="status">Choose two or three careers to compare.</p>':'<div class="line">'+btn('share','Share comparison')+btn('pdf','Download comparison PDF')+'</div>'+fields.map(([title,fn])=>'<h2>'+title+'</h2><div class="career-pair" style="--cols:'+a.length+'">'+a.map(r=>block(r.title,fn(r))).join('')+'</div>').join('')
+ }
+ function special(v){
+   if(v==='compare')return btn('back','← Careers','','link')+'<h1>Compare careers</h1><p>Choose two or three. Your starting skills will affect how difficult each project feels.</p><div class="career-options">'+careers.map(r=>comparePick(r).replace('> Compare</label>','> '+esc(r.title)+'</label>')).join('')+'</div><section id="career-compare"></section>'
+   if(v==='study')return studyComparison()
+   return jobView(v)
+ }
+ function studyComparison(){
+   const options=paths.filter(p=>p&&!p.url&&![16,17,18].includes(p.id)&&(stage<0||stage===5||p.stage.includes(stage))).sort((a,b)=>Number(related(b))-Number(related(a)))
+   return btn('back','← Careers','','link')+'<h1>Study vs work</h1><p>Compare a study example with a future work route. Costs vary by intake and personal circumstances.</p><div class="career-controls"><label>Study route<select data-csel="study">'+options.map(p=>'<option value="'+p.id+'">'+esc(p.title+' · '+p.where)+'</option>').join('')+'</select></label><label>Career<select data-csel="work">'+[...careers].sort((a,b)=>Number(matches(b))-Number(matches(a))).map(r=>'<option value="'+r.id+'">'+esc(r.title)+'</option>').join('')+'</select></label></div><div id="study-pair"></div>'
+ }
+ function studyBody(){
+   const p=paths[+main.querySelector('[data-csel=study]').value],r=byId.get(main.querySelector('[data-csel=work]').value)
+   $('#study-pair').innerHTML=[['Time',esc(p.time),time(r)+' Job search time varies.'],['Costs',feeInfo(p),'Plan for equipment, travel and possibly unpaid preparation. Total not verified yet.'],['Prerequisites',entryInfo(p),esc(r.degree)+' is one route. Check employer conditions. '+source(r)],['Trade-offs','Structured learning and a credential. Consider fees and time away from earning.','Practical experience and possible income. Entry can be competitive and some roles require further study.']].map(([k,x,y])=>'<h2>'+k+'</h2><div class="career-pair">'+block(p.title,x)+block(r.title,y)+'</div>').join('')
+ }
+ function shortlist(){
+   if(!marks.size)return ''
+   return '<section class="career-page"><div class="row"><h2>Saved careers</h2>'+compareButton()+'</div><div class="career-grid">'+[...marks].map(k=>cardRole(byId.get(k))).join('')+'</div></section>'
+ }
+ function extraAction(k,id,b){
+   if(k==='save'){
+     const adding=!marks.has(id)
+     if(adding)marks.add(id);else marks.delete(id)
+     Shortlist.persist(adding);nav()
+     if(page===2)results();else b.textContent=adding?'Remove career':'Save career'
+   }
+   if(k==='compare'||k==='study'){if(page!==5)enter();render(k)}
+   if(k==='share')Shortlist.share([...chosen].map(publicId))
+   if(k==='pdf')Shortlist.pdf([...chosen].map(publicId))
+   if(k==='jobs'){if(page!==5)enter();openJobs(id)}
+   if(k==='jobs-clear'){jobFilters={};render('jobs')}
+   if(k==='higher'&&!school()){jobBrowse=true;render('jobs')}
+   if(k==='stage')guide()
+ }
+ function exportRows(key){
+   const r=lookup(key)
+   return [[r.title,r.work],['Relevant study',r.degree+' · Check each employer’s rules.'],['Core skills',r.skills],['Tools',r.tools],['Progression',r.progress],['Work setting',r.industry+' · '+r.setting],['Practice plan · '+r.weeks+' weeks at 4 hours/week',r.project],['Salary · Not verified yet','Source · https://www.onetonline.org/link/summary/'+careerSources[r.occupation]+' · '+r.checked]]
+ }
+ function openShared(list){chosen.clear();list.forEach(k=>chosen.add(lookup(k).id));modal.close();go(5,0);render('compare')}
+ let jobFilters={},jobBrowse=false
+ function jobButton(r){
+   if(school())return ''
+   return btn('jobs',r?'Related openings':'Internships & jobs',r?.id||'','secondary')
+ }
+ function openJobs(id){
+   if(school())return
+   const relevant=careers.filter(matches)
+   jobFilters={role:byId.get(id)?.title||(relevant.length?'My matches':'All')}
+   render('jobs')
+ }
+ function jobView(v){
+   if(v!=='jobs')return ''
+   if(typeof openings==='undefined')return btn('back','← Careers','','link')+'<p role="alert">The listings could not load. Reload this page to try again.</p>'
+   const head=btn('back','← Careers','','link')+'<h1>Internships & jobs</h1>'
+   if((stage<0||stage===5)&&!jobBrowse)return head+'<p>Choose your stage to see relevant opportunities. School students can explore careers and learning projects.</p>'+btn('stage','Choose education stage')+btn('higher','I’m in higher education or a graduate')
+   if(school())return head+'<p>Explore future careers and practise with a project.</p>'
+   const choices={role:['Career',[...(careers.some(matches)?['My matches']:[]),...careers.map(r=>r.title)]],type:['Job type',['Internship','Full-time']],level:['Experience',['Fresher','Experienced']],city:['Location',[...new Set(openings.flatMap(j=>j.cities))].sort()],mode:['Work mode',['Remote','On-site','Hybrid']],sector:['Sector',[...new Set(openings.map(j=>j.sector))]]}
+   return head+'<p>Selected India listings. Check the employer’s page for changes before applying. We hide closed listings and remove unchecked listings after seven days.</p><div class="career-controls">'+Object.entries(choices).map(([k,[label,values]])=>select('jobs-'+k,label,['All',...values],jobFilters[k]||'All')).join('')+btn('jobs-clear','Clear filters')+'</div><section id="openings"></section>'
+ }
+ function changeJob(k,v){jobFilters[k]=v;jobResults()}
+ function jobResults(){
+   if(!$('#openings')||school())return
+   const a=openings.filter(j=>available(j)&&Object.entries(jobFilters).every(([k,v])=>{
+     if(v==='All')return true
+     if(k==='role')return j.roles.some(id=>v==='My matches'?matches(byId.get(id)):byId.get(id).title===v)
+     return k==='city'?j.cities.includes(v):j[k]===v
+   }))
+   watchExpiry()
+   $('#openings').innerHTML='<p role="status">'+(a.length?a.length+' listings matched. Your eligibility has not been assessed.':'No verified openings for these filters. Try another location or check back later.')+'</p><div class="career-grid">'+a.map(j=>'<article class="career-card"><b>'+esc(j.company)+'</b><h3>'+esc(j.title)+'</h3><p>'+esc(j.cities.join(' · '))+'</p><small>'+esc([j.type,j.mode||'Work mode not verified yet',j.sector].join(' · '))+'</small><strong>'+esc(j.experience)+'</strong><p>'+esc(j.entry)+'</p><small>Deadline · '+esc(j.deadline||'Not verified yet')+'<br>Checked '+j.checked+' · Employer listing</small>'+link(j.url,'Official source & application')+'</article>').join('')+'</div><p>More places to search · '+link('https://ncs.gov.in/','National Career Service')+'</p>'
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)jobResults()})
+ // Refresh only at the next review boundary, preserving focus while students read.
+ let expiryTimer
+ function watchExpiry(){
+   clearTimeout(expiryTimer)
+   if(!$('#openings'))return
+   const next=Math.min(...openings.filter(j=>available(j)).map(expiresAt))
+   if(Number.isFinite(next))expiryTimer=setTimeout(jobResults,Math.max(1,next-Date.now()+1))
+ }
+
+ return {refreshMarks(){main.querySelectorAll('[data-career=save]').forEach(b=>b.textContent=marks.has(b.dataset.role)?'Remove career':'Save career')},render,reset,controls,suggest,courseButton,programmeButton,marks,lookup,shortlist,openShared,exportRows,ids:()=>[...marks].map(publicId)}
 })()
 </script><script>
 const sources={
@@ -8093,7 +8415,7 @@ function pageInfo(title,description){
 function go(p,n=step){
  document.getElementById('save-note')?.remove()
  pageInfo(p===0&&n?stages[stage]?.[0]||'Your guide':['Study and career guide','Courses','My shortlist','Colleges','About Pathway'][p],descriptions[p])
- page=p;step=n;nav();if(p===0){if(n===0)start();else workspace()}else if(p===3)Colleges.open();else if(p===4)aboutPage();else results();window.scrollTo(0,0);main.focus({preventScroll:true})}
+ page=p;step=n;nav();if(p===0){if(n===0)start();else workspace()}else if(p===3)Colleges.open();else if(p===4)aboutPage();else if(p===5)Careers.render();else results();window.scrollTo(0,0);main.focus({preventScroll:true})}
 function chips(list,start){return '<div class="chips">'+list.map((s,i)=>`<button aria-pressed="${picks.has(i+start)}" class="chip ${picks.has(i+start)?'selected':''}" onclick="toggle(${i+start},this)">${s}</button>`).join('')+'</div>'}
 function toggle(i,b){if(picks.has(i))picks.delete(i);else picks.add(i);b.classList.toggle('selected');b.setAttribute('aria-pressed',picks.has(i));listing()}
 function select(k,title,arr){return `<label class="field">${title}<select onchange="prefs.${k}=this.selectedIndex;listing()">${arr.map((x,i)=>`<option ${prefs[k]===i?'selected':''}>${x}</option>`).join('')}</select></label>`}
@@ -8104,6 +8426,7 @@ function aboutPage(){
  <h1>About Pathway</h1>
  <p>Pathway is a free study guide for students and families in India. The Pathway team maintains the guide and reviews corrections. Colleges and counselling authorities make admission decisions.</p>
  <h2>How we check our information</h2>
+ <p>Career profiles use O*NET for occupational context and link Indian training standards where available. Examples of degrees, employers, projects and practice times are editorial guidance. They do not establish Indian hiring rules or guarantee a job. We show employer listings separately for up to seven days after review. Employers may close applications earlier.</p>
  <p>We match college and programme codes with published admission lists, fee orders and institutional notices. Source links show where to check a figure. We keep conflicting notices visible so you can confirm the amount with the college.</p>
  <p>A checked date records when a source was reviewed. A course update date only tells you when an entry changed. “Not verified yet” means we have no confirmed value or check date.</p>
  <h2>Comparing options</h2>
@@ -8150,11 +8473,11 @@ function feeInfo(p){
 function entryInfo(p){
  return (p.entry||'Not verified yet')+evidence(p,false)+'<small class="cost-note">Check the latest admission notice before applying.</small>'
 }
-function choose(i){if(stage!==i){prefs.marks=0;prefs.exam=0}stage=i;go(0,1)}
-function clearFilters(){prefs={};picks.clear();workspace()}
+function choose(i){Careers.reset();if(stage!==i){prefs.marks=0;prefs.exam=0}stage=i;go(0,1)}
+function clearFilters(){Careers.reset();prefs={};picks.clear();workspace()}
 function workspace(){
 main.innerHTML=`<div class="row"><h1>${stage===5?'All study paths':stages[stage][0]}</h1><div class="line"><button class="secondary" onclick="guide()">Change stage</button></div></div>
-<p>Choose what matters to you. Paths update as you go.</p>
+<p>Choose what matters to you. Paths update as you go.</p>${Careers.controls()}
 <div class="workspace"><aside><div class="row"><h2 class="course-title">Personalise</h2><button class="link" onclick="clearFilters()">Clear all</button></div>
 <details open><summary>Interests</summary>${chips(interests,0)}</details>
 <details><summary>Strengths</summary><small>What feels natural to you? This isn’t a test.</small>${chips(strengths,10)}</details>
@@ -8194,24 +8517,25 @@ function deadlineText(p){
  return '<small class="meta">'+(past?'Past deadline':'Listed deadline')+' · '+p.deadline+' · Confirm with provider</small>'
 }
 function card(p){let a=assess(p);return `<article><div class="row"><div><div class="meta">${p.place}</div><h2 class="course-title">${p.title}</h2></div>${bookmark(p)}</div><p>${p.where}</p>${deadlineText(p)}<div>${p.study}</div><div class="course-cost"><small>${p.time}</small>${feeInfo(p)}</div>${page===1?'':'<div class="note '+(a.caution?'warning':'')+'">'+(a.caution?'<b>Check first</b><br>':'')+why(p)+' '+a.notes.join(' ')+'</div>'}<button class="secondary bottom" onclick="detail(${p.id})">Details & sources</button></article>`}
-function results(){let savedView=page===2;main.innerHTML=`<div class="row"><h1>${['Your study paths','Explore paths','My shortlist'][page]}</h1>${savedView?'<button class="secondary my-applications" onclick="openAccount(&quot;applications&quot;)">My applications</button>':''}${savedView&&saved.size>1?'<button class="secondary" onclick="compare=!compare;results()">'+(compare?'Show cards':'Compare')+'</button>':''}</div><p>${['Based on your answers · '+stages[stage<0?5:stage][0],'Search by course, college or city. Your guide choices stay unchanged.',Shortlist.description()][page]}</p>${savedView?Shortlist.actions():""}${page===1?`<div class="tools"><input aria-label="Search" placeholder="Search subject, college or place" oninput="query=this.value;listing()"><select aria-label="Stage" onchange="filter=+this.value;listing()">${[5,0,1,2,3,4].map(i=>'<option value="'+i+'" '+(i===filter?'selected':'')+'>'+(i===5?'All stages':stages[i][0])+'</option>').join('')}</select><select aria-label="Type" onchange="mode=this.value;listing()">${['','Flexible','UK','Campus'].map(x=>'<option value="'+x+'" '+(mode===x?'selected':'')+'>'+(x==='UK'?'Study abroad':x||'All locations')+'</option>').join('')}</select></div>`:''}
+function results(){let savedView=page===2;main.innerHTML=`<div class="row"><h1>${['Your study paths','Explore paths','My shortlist'][page]}</h1>${savedView?'<button class="secondary my-applications" onclick="openAccount(&quot;applications&quot;)">My applications</button>':''}${savedView&&saved.size>1?'<button class="secondary" onclick="compare=!compare;results()">'+(compare?'Show cards':'Compare')+'</button>':''}</div><p>${['Based on your answers · '+stages[stage<0?5:stage][0],'Search by course, college or city. Your guide choices stay unchanged.',Shortlist.description()][page]}</p>${savedView?Shortlist.actions()+Careers.shortlist():""}${page===1?`<div class="tools"><input aria-label="Search" placeholder="Search subject, college or place" oninput="query=this.value;listing()"><select aria-label="Stage" onchange="filter=+this.value;listing()">${[5,0,1,2,3,4].map(i=>'<option value="'+i+'" '+(i===filter?'selected':'')+'>'+(i===5?'All stages':stages[i][0])+'</option>').join('')}</select><select aria-label="Type" onchange="mode=this.value;listing()">${['','Flexible','UK','Campus'].map(x=>'<option value="'+x+'" '+(mode===x?'selected':'')+'>'+(x==='UK'?'Study abroad':x||'All locations')+'</option>').join('')}</select></div>`:''}
 <div class="hint">India-focused sample with a UK example. Fees and requirements apply only to the cited cycles. Current openings, recognition and complete costs are not verified. Check Details & sources.</div><div id="list"></div>`
 if(page===1)main.querySelector('input').value=query;
 if(savedView)Colleges.shortlist();listing()}
 function subject(p){return Number(p.tags.some(t=>t<8&&picks.has(t)))}
 function listing(){let a=paths.filter(Boolean).filter(p=>page===2?saved.has(p.id):page===0?stage===5||p.stage.includes(stage):(filter===5||p.stage.includes(filter))&&(!mode||(mode==='Campus'?!['Flexible','UK'].includes(p.place):p.place===mode))&&[p.title,p.place,p.study,p.where].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
-if(page===0)a.sort((x,y)=>subject(y)-subject(x)||Number(assess(x).caution)-Number(assess(y).caution)||match(y).length-match(x).length)
+if(page===0&&stage!==5)a.sort((x,y)=>subject(y)-subject(x)||Number(assess(x).caution)-Number(assess(y).caution)||match(y).length-match(x).length)
 if(page===1)main.querySelector('.hint').textContent=a.length+' matches · '+paths.filter(Boolean).length+' study paths. Fees and entry rules are specific to each cited cycle.';if(page===0){let hits=a.filter(p=>match(p).length).length;$('#total').textContent=picks.size?hits+' of '+a.length+' share your choices':a.length+' paths to explore'}
-$('#list').innerHTML=page===2&&!a.length&&Colleges.size()?'':!a.length?`<div class="empty">${draw(5)}<h2>${page===2?'Your shortlist is empty':'No matching examples'}</h2><p>${page===2?'Use the bookmark on any path to save it here.':'Try another subject or clear your filters.'}</p><button class="primary" onclick="query=mode='';filter=5;go(1)">${page===2?'Explore paths':'Clear filters'}</button></div>`:page===2&&compare?`<div class="wide"><table>${[['Path',p=>p.title+' '+bookmark(p)],['Where',p=>p.where+' · '+p.place],['Study or work',p=>p.study],['Entry',entryInfo],['Time',p=>p.time],['Cost',feeInfo],['Possible direction',p=>p.possible],['Fit',p=>why(p)+' '+assess(p).notes.join(' ')],['Sources',refs]].map(([name,fn])=>'<tr><th>'+name+'</th>'+a.map(p=>'<td>'+fn(p)+'</td>').join('')+'</tr>').join('')}</table></div>`:'<div class="grid">'+a.map(card).join('')+'</div>'}
+if(page===0&&a.length){$('#list').innerHTML=Careers.suggest(a);return}
+$('#list').innerHTML=page===2&&!a.length&&(Colleges.size()||Careers.marks.size)?'':!a.length?`<div class="empty">${draw(5)}<h2>${page===2?'Your shortlist is empty':'No matching examples'}</h2><p>${page===2?'Use the bookmark on any path to save it here.':'Try another subject or clear your filters.'}</p><button class="primary" onclick="query=mode='';filter=5;go(1)">${page===2?'Explore paths':'Clear filters'}</button></div>`:page===2&&compare?`<div class="wide"><table>${[['Path',p=>p.title+' '+bookmark(p)],['Where',p=>p.where+' · '+p.place],['Study or work',p=>p.study],['Entry',entryInfo],['Time',p=>p.time],['Cost',feeInfo],['Possible direction',p=>p.possible],['Fit',p=>why(p)+' '+assess(p).notes.join(' ')],['Sources',refs]].map(([name,fn])=>'<tr><th>'+name+'</th>'+a.map(p=>'<td>'+fn(p)+'</td>').join('')+'</tr>').join('')}</table></div>`:'<div class="grid">'+a.map(card).join('')+'</div>'}
 function show(title,html){modal.innerHTML='<div class="row"><h2 id="details-title">'+title+'</h2><button aria-label="Close" class="close" onclick="modal.close()">×</button></div>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
-function detail(id){let p=paths[id];show(p.title,`<p>${p.where} · ${p.place}</p>${Colleges.guideLink(p.where)}${deadlineText(p)}<div class="stack"><button class="primary" onclick="save(${id})">${saved.has(id)?'Remove from shortlist':'Save to shortlist'}</button><div>${p.study}</div><div class="note"><b>Why explore this?</b>${why(p)} ${assess(p).notes.join(' ')}</div><div><b>Entry example</b>${entryInfo(p)}</div><div><b>Duration and cost</b>${p.time}<br>${feeInfo(p)}</div><div><b>Possible direction · our interpretation</b>${p.possible}. Outcomes depend on experience and available opportunities.</div><div><b>Before you decide</b>Check the current notice, subject requirements, local rules, any category concessions and all additional costs with the provider. Admission and availability are not verified.</div><div><b>Sources for the example</b>${refs(p)}<small>Updated ${p.revision?p.revision.slice(0,10):p.id<19?'2026-12-14':'2026-12-16'}. Dates indicate the intake or document version. Exact publication date not verified unless shown.</small></div></div>`)}
+function detail(id){let p=paths[id];show(p.title,`<p>${p.where} · ${p.place}</p>${Careers.courseButton(id)}${Colleges.guideLink(p.where)}${deadlineText(p)}<div class="stack"><button class="primary" onclick="save(${id})">${saved.has(id)?'Remove from shortlist':'Save to shortlist'}</button><div>${p.study}</div><div class="note"><b>Why explore this?</b>${why(p)} ${assess(p).notes.join(' ')}</div><div><b>Entry example</b>${entryInfo(p)}</div><div><b>Duration and cost</b>${p.time}<br>${feeInfo(p)}</div><div><b>Possible direction · our interpretation</b>${p.possible}. Outcomes depend on experience and available opportunities.</div><div><b>Before you decide</b>Check the current notice, subject requirements, local rules, any category concessions and all additional costs with the provider. Admission and availability are not verified.</div><div><b>Sources for the example</b>${refs(p)}<small>Updated ${p.revision?p.revision.slice(0,10):p.id<19?'2026-12-14':'2026-12-16'}. Dates indicate the intake or document version. Exact publication date not verified unless shown.</small></div></div>`)}
 // Reuse the versioned guide IDs and directory source IDs. No profile fields.
 const Shortlist=(()=>{
  const key='pathway:guest-public-ids:v1'
- const ids=()=>[...[...saved].map(n=>'v1-'+n),...Colleges.ids()]
+ const ids=()=>[...[...saved].map(n=>'v1-'+n),...Colleges.ids(),...Careers.ids()]
  const course=id=>/^v1-(0|[1-9]\d{0,3})$/.test(id)?paths[Number(id.slice(3))]:null
  const programme=id=>Object.hasOwn(pathwayData.programmes,id)?pathwayData.programmes[id]:null
- const valid=id=>typeof id==='string' && !!(course(id)||programme(id))
+ const valid=id=>typeof id==='string' && !!(course(id)||programme(id)||Careers.lookup(id))
  let account=false, unavailable=false, notified=false, pending=[], timer
  function note(message){
    let el=document.getElementById('save-note')
@@ -8224,6 +8548,7 @@ const Shortlist=(()=>{
    for(const id of list){
      if(course(id))saved.add(course(id).id)
      else if(programme(id))Colleges.add(id)
+     else if(Careers.lookup(id))Careers.marks.add(Careers.lookup(id).id)
    }
  }
  function restore(){
@@ -8249,13 +8574,13 @@ const Shortlist=(()=>{
    }
  }
  function clear(){
-   if(!confirm('Clear course and college bookmarks in this tab and guest bookmarks on this device? Your cloud guide will stay unchanged.'))return
+   if(!confirm('Clear course, college and career bookmarks in this tab and guest bookmarks on this device? Your cloud guide will stay unchanged.'))return
    try{localStorage.removeItem(key);unavailable=false}catch{note('Could not clear device storage. Clear site data in browser settings.');return}
-   saved.clear();pending=[];Colleges.clear();compare=false;go(2)
+   Careers.marks.clear();Careers.reset();saved.clear();pending=[];Colleges.clear();compare=false;go(2)
    note('Saved choices cleared.')
  }
  function description(){
-   if(account)return 'Verified adults can use Save guide to include courses and college programmes. Changes stay in this tab until saved.'
+   if(account)return 'Verified adults can use Save guide to include courses and college programmes. Career bookmarks stay in this tab while signed in and are excluded from cloud saves.'
    return unavailable?'Device storage unavailable. Changes stay in this tab.':'Guest bookmarks stay in this browser. Clear saved choices on shared devices.'
  }
  function actions(){
@@ -8263,9 +8588,9 @@ const Shortlist=(()=>{
    return `<div class="save-tools">${active?'<button class="secondary" onclick="Shortlist.share()">Share shortlist</button><button class="secondary" onclick="Shortlist.pdf()">Download as PDF</button>':''}
    <button class="link" onclick="Shortlist.clear()">Clear saved choices</button></div>`
  }
- function share(){
-   const url='https://pathwayguide.me/pathway/#list='+ids().filter(valid).map(encodeURIComponent).join(',')
-   show('Share shortlist','<p>Anyone with the link can see these courses and college programmes. Your answers and account details stay private.</p><div class="save-tools"><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(url)+'">WhatsApp</a><button class="primary" id="copy-list">Copy link</button></div><input aria-label="Shortlist link" readonly><p role="status"></p>')
+ function share(selection=ids()){
+   const url='https://pathwayguide.me/pathway/#list='+selection.filter(valid).map(encodeURIComponent).join(',')
+   show('Share shortlist','<p>Anyone with the link can see these courses, programmes and careers. Your answers and account details stay private.</p><div class="save-tools"><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(url)+'">WhatsApp</a><button class="primary" id="copy-list">Copy link</button></div><input aria-label="Shortlist link" readonly><p role="status"></p>')
    const input=modal.querySelector('input')
    input.value=url
    modal.querySelector('#copy-list').onclick=async()=>{
@@ -8275,6 +8600,7 @@ const Shortlist=(()=>{
    }
  }
  function details(id){
+   const role=Careers.lookup(id);if(role)return [role.title,role.field]
    const c=course(id)
    if(c){
      const plain=value=>{const el=document.createElement('textarea');el.innerHTML=value;return el.value}
@@ -8291,18 +8617,23 @@ const Shortlist=(()=>{
    show('Shared shortlist','<p>These links do not change your saved choices.</p><div class="shared-items"></div>')
    const root=modal.querySelector('.shared-items')
    if(!found.length||found.length!==list.length)root.textContent='Some choices are unavailable. Check the link or try again later.'
+   if(found.length>=2&&found.length<=3&&found.every(Careers.lookup)){
+     const compare=document.createElement('button')
+     compare.className='primary';compare.textContent='Compare these careers'
+     compare.onclick=()=>Careers.openShared(found);root.append(compare)
+   }
    for(const id of found){
      const button=document.createElement('button')
      button.className='secondary'
      button.textContent=details(id).join(' · ')
-     button.onclick=()=>{if(course(id))detail(course(id).id);else{modal.close();Colleges.visit(programme(id).college)}}
+     button.onclick=()=>{if(Careers.lookup(id)){modal.close();go(5,0);Careers.render(Careers.lookup(id).id)}else if(course(id))detail(course(id).id);else{modal.close();Colleges.visit(programme(id).college)}}
      root.append(button)
    }
    modal.addEventListener('close',()=>{if(location.hash.startsWith('#list='))history.replaceState(null,'',location.pathname)},{once:true})
  }
  // Draw only public catalogue fields. A local PDF avoids a remote conversion service.
- function pdf(){
-   const rows=ids().filter(valid).map(details)
+ function pdf(selection=ids()){
+   const rows=selection.filter(valid).flatMap(id=>Careers.lookup(id)?Careers.exportRows(id):[details(id)])
    const canvas=document.createElement('canvas')
    canvas.width=1190;canvas.height=1684
    const ctx=canvas.getContext('2d')
@@ -8347,9 +8678,10 @@ const Shortlist=(()=>{
  }
  window.addEventListener('storage',e=>{
    if(account||(e.key!==key&&e.key!==null))return
-   saved.clear();Colleges.resetMarks();compare=false;pending=[]
+   Careers.marks.clear();saved.clear();Colleges.resetMarks();compare=false;pending=[]
    restore();nav()
    if(page===2)results()
+   if(page===5)Careers.refreshMarks()
    if(page===3)Colleges.refreshMarks()
    if(modal.open&&modal.querySelector('#copy-list'))modal.close()
  })
@@ -8368,15 +8700,15 @@ function about(){show('Using Pathway',`<div class="stack">
 <div><b>Home</b>Choose your stage. Your answers are optional and stay in this tab unless you save your guide.</div>
 <div><b>Courses and colleges</b>Search by course or campus. Check sources and cycles in the details. Choose two college programmes to compare.</div>
 <div><b>Shortlist</b>Guest bookmarks stay in this browser until cleared. Anyone using it can see them. Use Clear saved choices on shared devices. Private browsing or clearing browser data can remove them.</div>
-<div><b>Sharing</b>Copy a link, share via WhatsApp or download a PDF. Only public courses and programmes are included. Anyone with the link can view your selections.</div>
-<div><b>Accounts</b>Verified adults can save guide answers and course and college programme bookmarks with Save guide. Save again after edits. Sign out separately on shared devices.</div>
+<div><b>Sharing</b>Copy a link, share via WhatsApp or download a PDF. Only public courses, programmes and careers are included. Anyone with the link can view your selections.</div>
+<div><b>Accounts</b>Verified adults can save guide answers and course and college programme bookmarks with Save guide. Career bookmarks stay in the browser for guests or the tab for signed-in users. Save again after edits. Sign out separately on shared devices.</div>
 <button class="secondary" onclick="resetGuide()">Clear answers in this tab</button></div>`)}
 function resetGuide(){if(confirm('Reset this tab? Guest bookmarks on this device will remain. Unsaved account changes will be lost.'))location.reload()}
-directoryReady=true
-try{if(!sessionStorage.getItem('pathway-auth-v1'))Shortlist.restore()}catch{Shortlist.restore()}
+directoryReady=typeof Colleges!=='undefined'&&typeof Careers!=='undefined'
+try{if(directoryReady&&!sessionStorage.getItem('pathway-auth-v1'))Shortlist.restore()}catch{Shortlist.restore()}
 function finishBoot(){
  const status=$('#boot-state')
- if(!directoryReady||!window.pathwayData||typeof Colleges==='undefined'){
+ if(!directoryReady||!window.pathwayData||typeof Colleges==='undefined'||typeof Careers==='undefined'){
    status.innerHTML='Guide unavailable. Check your connection. <button class="link" onclick="location.reload()">Retry</button>'
    document.removeEventListener('click',bootClick,true)
    return
@@ -8647,7 +8979,7 @@ window.connectGuide = (() => {
      show('This guide uses another catalogue version. Your saved copy is unchanged.')
      return
    }
-   stage=stagesDB.indexOf(p.stage)
+   Careers.reset();stage=stagesDB.indexOf(p.stage)
    prefs={location:Math.max(0,locations.indexOf(p.study_location)),exam:Math.max(0,exams.indexOf(p.exam_status)),marks:Math.max(0,marks.indexOf(p.marks_band)),budget:p.budget_inr==null?'':String(p.budget_inr)}
    Colleges.resetMarks();data.programmes.forEach(id=>Colleges.add(id))
    saved=new Set(ids);picks=new Set(data.choices);compare=false
@@ -8658,7 +8990,7 @@ window.connectGuide = (() => {
    if(!force&&owner===user?.id)return
    const token=++generation
    if(owner&&owner!==user?.id){
-     Colleges.clear();saved.clear();picks.clear();prefs={};stage=-1;query=mode='';compare=false;filter=5
+     Careers.reset();Careers.marks.clear();Colleges.clear();saved.clear();picks.clear();prefs={};stage=-1;query=mode='';compare=false;filter=5
      if(modal.open)modal.close()
      guide()
    }
@@ -8709,7 +9041,7 @@ window.connectGuide = (() => {
    }
    saveButton.onclick=async()=>{
      if(!hasDraft()&&!remote?.profile)return show('Choose a stage or bookmark a path first.',true)
-     if(!confirm('Save this tab’s study preferences, quiz answers and course and college programme bookmarks to your account? This replaces any previously saved guide.'))return
+     if(!confirm('Save this tab’s study preferences, quiz answers and course and college programme bookmarks to your account? Career bookmarks are excluded. This replaces any previously saved guide.'))return
      show('Saving…')
      try{
        const data=await api.writeGuide(remote,snapshot())
@@ -8803,9 +9135,9 @@ window.pathwaySession=(user,client)=>{
 }
 function privacy(){
  pagePanel('Privacy notice',`<p>Updated 23 December 2026 · Pathway Study Guide</p>
- <h3>Browsing</h3><p>Guests can explore without an account. Guest answers stay in this tab. Guest bookmarks are stored as public course and programme IDs in this browser. Other people using it can view them, even after sign-out. Use Shortlist → Clear saved choices to remove them. Shared links contain only public IDs. Anyone with a link can view that list. WhatsApp receives the link if you choose that option. Downloaded PDFs remain on your device until you delete them. Your theme is remembered in this browser. The hosting service and Supabase receive network requests when you open the site and load course updates.</p>
+ <h3>Browsing</h3><p>Guests can explore without an account. Guest answers stay in this tab. Guest bookmarks are stored as public course, programme and career IDs in this browser. Other people using it can view them, even after sign-out. Use Shortlist → Clear saved choices to remove them. Shared links contain only public IDs. Anyone with a link can view that list. WhatsApp receives the link if you choose that option. Downloaded PDFs remain on your device until you delete them. Your theme is remembered in this browser. The hosting service and Supabase receive network requests when you open the site and load course updates.</p>
  <h3>Signing in</h3><p>Supabase handles sign-in and stores account details. Google shares your name, email and basic profile if you choose Google. Your session stays in this tab. The browser temporarily stores information needed to finish login, including public bookmark IDs during Google sign-in. Use Sign out on shared devices.</p>
- <h3>Saving and support</h3><p>When you request an adult review, the administrator sees your email, reference and review status. Do not email identity documents. Approved adults can save their stage, budget, location, marks band, exam status, choices and course and college programme bookmarks when they choose Save guide. Application tracking stores the institution, course, date and status you enter. Feedback goes to the administrator.</p>
+ <h3>Saving and support</h3><p>When you request an adult review, the administrator sees your email, reference and review status. Do not email identity documents. Approved adults can save their stage, budget, location, marks band, exam status, choices and course and college programme bookmarks when they choose Save guide. Careers and branch preferences are excluded from cloud saves. Application tracking stores the institution, course, date and status you enter. Feedback goes to the administrator.</p>
  <h3>Control your data</h3><p>Use Save guide to replace your choices. Remove applications in My applications. Use Manage data to delete your account and linked records from the active database. Provider logs and backups can have separate retention periods. Contact us for corrections, consent withdrawal, deletion requests or privacy concerns.</p>
  <h3>Under 18</h3><p>Use guest mode. Parent verification is unavailable, so please avoid creating an account or sending personal information.</p>
  <a href="mailto:${support}">${support}</a>`)
@@ -9066,7 +9398,7 @@ const openAccount = (() => {
           try {await service.logout()}catch{failed=true}
           session(false)
           sessionStorage.removeItem('pathway-return')
-          Colleges.clear();saved.clear();picks.clear();stage=-1;prefs={};query=mode='';filter=5;compare=false
+          Careers.reset();Careers.marks.clear();Colleges.clear();saved.clear();picks.clear();stage=-1;prefs={};query=mode='';filter=5;compare=false
           location.replace(location.pathname+(failed?'?signedout=local':'?signedout=done'))
           return
         }
