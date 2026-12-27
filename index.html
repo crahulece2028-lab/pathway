@@ -8070,8 +8070,8 @@ role('research','Research','Computing Researcher','Read papers, test ideas and c
 </script><script>// Reviewed employer snapshots. A review window is not an application deadline.
 const openings=[
  {id:'amazon-10572995',roles:['software'],title:'SDE I Intern · 2027',company:'Amazon',cities:['Bengaluru','Chennai','Hyderabad','Delhi','Mumbai','Pune'],type:'Internship',level:'Fresher',mode:'On-site',sector:'Technology',experience:'No prior work experience listed',entry:'Enrolled in a related bachelor’s or master’s degree, graduating in 2027. Programming and computer science fundamentals. Full-time availability for 24–26 weeks, starting January–June 2027. City allocation varies.',url:'https://www.amazon.jobs/en/jobs/10572995/sde-i-intern-amazon-university-talent-acquisition',checked:'2026-12-26',deadline:null},
- {id:'bosch-744000167114330',roles:['embedded'],title:'Embedded C++ Linux Developer · EBH',company:'Bosch Global Software Technologies',cities:['Bengaluru'],type:'Full-time',level:'Experienced',mode:null,sector:'Technology',experience:'5–8 years',entry:'Bachelor’s or master’s degree in electronics engineering or a related field. Embedded Linux and C++ development.',url:'https://jobs.smartrecruiters.com/boschgroup/744000167114330',checked:'2026-12-26',deadline:null},
- {id:'phonepe-1000000000007750',roles:['software'],title:'Software Engineer · iOS',company:'PhonePe',cities:['Bengaluru'],type:'Full-time',level:'Experienced',mode:null,sector:'Financial technology',experience:'1–5 years in iOS development',entry:'iOS development, unit and interface testing, Swift and modern iOS frameworks. Degree requirement not verified yet.',url:'https://jobs.smartrecruiters.com/PhonePeLimited/1000000000007750',checked:'2026-12-26',deadline:null},
+ {id:'bosch-744000167114330',roles:['embedded'],title:'Embedded C++ Linux Developer · EBH',company:'Bosch Global Software Technologies',cities:['Bengaluru'],type:'Full-time',level:'Experienced',mode:null,sector:'Technology',experience:'5–8 years',entry:'Bachelor’s or master’s degree in electronics engineering or a related field. Embedded Linux and C++ development.',url:'https://jobs.smartrecruiters.com/boschgroup/744000167114330',checked:'2026-12-27',deadline:null},
+ {id:'phonepe-1000000000007750',roles:['software'],title:'Software Engineer · iOS',company:'PhonePe',cities:['Bengaluru'],type:'Full-time',level:'Experienced',mode:null,sector:'Financial technology',experience:'1–5 years in iOS development',entry:'iOS development, unit and interface testing, Swift and modern iOS frameworks. Degree requirement not verified yet.',url:'https://jobs.smartrecruiters.com/PhonePeLimited/1000000000007750',checked:'2026-12-27',deadline:null},
  {id:'synopsys-20207',roles:['vlsi'],title:'Layout Design, Staff Engineer',company:'Synopsys',cities:['Noida'],type:'Employee · hours unverified',level:'Experienced',mode:'On-site',sector:'Semiconductors',experience:'5–8 years in custom chip layout',entry:'Electronics or chip design bachelor’s or master’s degree, or equivalent practical experience. Analog or mixed-signal layout, verification tools and scripting.',url:'https://careers.synopsys.com/en/job/noida/layout-design-staff-engineer/44408/105003917776',checked:'2026-12-26',deadline:null},
  {id:'arm-2026-21270',roles:['vlsi','test'],title:'Senior Engineer · CPU verification',company:'Arm',cities:['Bengaluru'],type:'Hours not verified yet',level:'Experienced',mode:null,sector:'Semiconductors',experience:'4+ years in chip development',entry:'Processor verification, test plans and assembly or C/C++. Degree requirement not verified yet.',url:'https://careers.arm.com/en/job/bengaluru/senior-engineer/33099/104026572912',checked:'2026-12-26',deadline:null}
 ]
@@ -8081,7 +8081,27 @@ function expiresAt(j){
  return Math.min(deadline,checked+7*86400000)
 }
 function available(j,now=Date.now()){
- return !j.closed&&now>=Date.parse(j.checked+'T00:00:00+05:30')&&now<expiresAt(j)
+ return !j.closed&&!j.feedHidden&&now>=Date.parse(j.checked+'T00:00:00+05:30')&&now<expiresAt(j)
+}
+
+// The feed can change status only. No URLs, titles or executable content come from it.
+const monitored=new Set(['bosch-744000167114330','phonepe-1000000000007750'])
+const statusURL='https://raw.githubusercontent.com/crahulece2028-lab/pathway/pathway-opening-status/status.json'
+function updateStatus(payload,now=Date.now()){
+ const date=payload?.checked
+ if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Invalid date')
+ const at=Date.parse(date+'T00:00:00+05:30')
+ if(!Number.isFinite(at)||at>now||now-at>=2*86400000||new Date(at+19800000).toISOString().slice(0,10)!==date)throw Error('Stale feed')
+ const changes=openings.filter(j=>monitored.has(j.id)).map(j=>{
+   const state=payload.states?.[j.id]
+   if(!['confirmed','hidden','unknown'].includes(state)||date<j.checked)throw Error('Invalid state')
+   return [j,state]
+ })
+ for(const [j,state] of changes){
+   j.feedHidden=state!=='confirmed'
+   if(!j.feedHidden)j.checked=date
+ }
+ return changes.every(([,state])=>state!=='unknown')
 }
 </script><script>const Careers=(()=>{
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -8169,7 +8189,7 @@ function available(j,now=Date.now()){
   if($('#career-results'))list()
   if(view==='compare')compareBody()
   if(view==='study')studyBody()
-  if(view==='jobs')jobResults()
+  if(view==='jobs'){jobResults();refreshListings()}
   pageInfo(byId.get(view)?.title||'Careers','Explore career paths, skills and projects with Pathway.')
   window.scrollTo(0,0);main.focus({preventScroll:true})
  }
@@ -8277,7 +8297,29 @@ function available(j,now=Date.now()){
    if((stage<0||stage===5)&&!jobBrowse)return head+'<p>Choose your stage to see relevant opportunities. School students can explore careers and learning projects.</p>'+btn('stage','Choose education stage')+btn('higher','I’m in higher education or a graduate')
    if(school())return head+'<p>Explore future careers and practise with a project.</p>'
    const choices={role:['Career',[...(careers.some(matches)?['My matches']:[]),...careers.map(r=>r.title)]],type:['Job type',['Internship','Full-time']],level:['Experience',['Fresher','Experienced']],city:['Location',[...new Set(openings.flatMap(j=>j.cities))].sort()],mode:['Work mode',['Remote','On-site','Hybrid']],sector:['Sector',[...new Set(openings.map(j=>j.sector))]]}
-   return head+'<p>Selected India listings. Check the employer’s page for changes before applying. We hide closed listings and remove unchecked listings after seven days.</p><div class="career-controls">'+Object.entries(choices).map(([k,[label,values]])=>select('jobs-'+k,label,['All',...values],jobFilters[k]||'All')).join('')+btn('jobs-clear','Clear filters')+'</div><section id="openings"></section>'
+   return head+'<p>Selected India listings. Check the employer’s page for changes before applying. We hide closed listings and remove unchecked listings after seven days.</p><div class="career-controls">'+Object.entries(choices).map(([k,[label,values]])=>select('jobs-'+k,label,['All',...values],jobFilters[k]||'All')).join('')+btn('jobs-clear','Clear filters')+'</div><small id="feed-status" role="status"></small><section id="openings"></section>'
+ }
+ let lastCheck=0
+ async function refreshListings(){
+   const note=$('#feed-status')
+   if(!note||school())return
+   if(location.protocol!=='https:'||location.hostname!=='pathwayguide.me'){
+     note.textContent='Preview · showing dated employer records only.'
+     return
+   }
+   if(Date.now()-lastCheck<60000)return
+   note.textContent='Checking employer updates…'
+   try{
+     const result=await fetch(statusURL,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(6500)})
+     if(!result.ok)throw Error('Feed unavailable')
+     const data=await result.json()
+     const complete=updateStatus(data)
+     note.textContent=complete?'Bosch and PhonePe status checked '+data.checked+'. Other sources are reviewed manually.':'Some employers could not be checked. Affected listings are hidden.'
+     lastCheck=Date.now()
+   }catch{
+     note.textContent='Updates unavailable. Showing only recent dated records. Confirm availability with the employer.'
+   }
+   if(!school())jobResults()
  }
  function changeJob(k,v){jobFilters[k]=v;jobResults()}
  function jobResults(){
@@ -8290,7 +8332,7 @@ function available(j,now=Date.now()){
    watchExpiry()
    $('#openings').innerHTML='<p role="status">'+(a.length?a.length+' listings matched. Your eligibility has not been assessed.':'No verified openings for these filters. Try another location or check back later.')+'</p><div class="career-grid">'+a.map(j=>'<article class="career-card"><b>'+esc(j.company)+'</b><h3>'+esc(j.title)+'</h3><p>'+esc(j.cities.join(' · '))+'</p><small>'+esc([j.type,j.mode||'Work mode not verified yet',j.sector].join(' · '))+'</small><strong>'+esc(j.experience)+'</strong><p>'+esc(j.entry)+'</p><small>Deadline · '+esc(j.deadline||'Not verified yet')+'<br>Checked '+j.checked+' · Employer listing</small>'+link(j.url,'Official source & application')+'</article>').join('')+'</div><p>More places to search · '+link('https://ncs.gov.in/','National Career Service')+'</p>'
  }
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)jobResults()})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){jobResults();refreshListings()}})
  // Refresh only at the next review boundary, preserving focus while students read.
  let expiryTimer
  function watchExpiry(){
@@ -8580,7 +8622,7 @@ const Shortlist=(()=>{
    note('Saved choices cleared.')
  }
  function description(){
-   if(account)return 'Verified adults can use Save guide to include courses and college programmes. Career bookmarks stay in this tab while signed in and are excluded from cloud saves.'
+   if(account)return 'Verified adults can use Save guide to save courses, college programmes and careers. Changes stay in this tab until saved.'
    return unavailable?'Device storage unavailable. Changes stay in this tab.':'Guest bookmarks stay in this browser. Clear saved choices on shared devices.'
  }
  function actions(){
@@ -8701,7 +8743,7 @@ function about(){show('Using Pathway',`<div class="stack">
 <div><b>Courses and colleges</b>Search by course or campus. Check sources and cycles in the details. Choose two college programmes to compare.</div>
 <div><b>Shortlist</b>Guest bookmarks stay in this browser until cleared. Anyone using it can see them. Use Clear saved choices on shared devices. Private browsing or clearing browser data can remove them.</div>
 <div><b>Sharing</b>Copy a link, share via WhatsApp or download a PDF. Only public courses, programmes and careers are included. Anyone with the link can view your selections.</div>
-<div><b>Accounts</b>Verified adults can save guide answers and course and college programme bookmarks with Save guide. Career bookmarks stay in the browser for guests or the tab for signed-in users. Save again after edits. Sign out separately on shared devices.</div>
+<div><b>Accounts</b>Verified adults can save guide answers and bookmarks for courses, programmes and careers with Save guide. Guests save bookmarks on this device. Save again after edits. Sign out separately on shared devices.</div>
 <button class="secondary" onclick="resetGuide()">Clear answers in this tab</button></div>`)}
 function resetGuide(){if(confirm('Reset this tab? Guest bookmarks on this device will remain. Unsaved account changes will be lost.'))location.reload()}
 directoryReady=typeof Colleges!=='undefined'&&typeof Careers!=='undefined'
@@ -8783,8 +8825,8 @@ function createPathwayAuth(sdk, config, tab, shared) {
   const {auth}=db
   const unwrap=async req=>{const {data,error}=await req;if(error)throw error;return data}
   return {
-    readGuide:()=>unwrap(db.rpc('pathway_guide_v2')),
-    writeGuide:(previous,payload)=>unwrap(db.rpc('pathway_store_guide_v2',{previous,payload})),
+    readGuide:()=>unwrap(db.rpc('pathway_guide_v3')),
+    writeGuide:(previous,payload)=>unwrap(db.rpc('pathway_store_guide_v3',{previous,payload})),
     action:(op,p={})=>unwrap(db.rpc('pathway_actions',{op,p})),
     canSave:()=>unwrap(db.rpc('pathway_can_save')),
     adultReview:(open_request=false)=>unwrap(db.rpc('pathway_adult_review',{open_request})),
@@ -8961,7 +9003,7 @@ window.connectGuide = (() => {
    if(budget!==null&&(!Number.isInteger(budget)||budget<0||budget>2147483647))throw Error('budget')
    return {profile:{stage:stagesDB[stage]||'explore',budget_inr:budget,study_location:locations[prefs.location]||null,
      marks_band:marks[prefs.marks]||null,exam_status:exams[prefs.exam]||'pending'},
-     programmes:Colleges.ids(),choices:[...picks],paths:[...saved].map(i=>'v1-'+i)}
+     programmes:Colleges.ids(),careers:Careers.ids(),choices:[...picks],paths:[...saved].map(i=>'v1-'+i)}
  }
  function show(text,ready=false,again=false){
    request.hidden=true
@@ -8975,12 +9017,13 @@ window.connectGuide = (() => {
  function restore(data){
    const p=data.profile
    const ids=data.paths.map(key=>paths.find(path=>path&&'v1-'+path.id===key)?.id)
-   if(!window.pathwayData||!Array.isArray(data.programmes)||data.programmes.some(id=>!Object.hasOwn(pathwayData.programmes,id))||ids.includes(undefined)||!stagesDB.includes(p.stage)||data.choices.some(id=>!labels[id])){
+   if(!Array.isArray(data.careers)||!data.careers.every(Careers.lookup)||!window.pathwayData||!Array.isArray(data.programmes)||data.programmes.some(id=>!Object.hasOwn(pathwayData.programmes,id))||ids.includes(undefined)||!stagesDB.includes(p.stage)||data.choices.some(id=>!labels[id])){
      show('This guide uses another catalogue version. Your saved copy is unchanged.')
      return
    }
    Careers.reset();stage=stagesDB.indexOf(p.stage)
    prefs={location:Math.max(0,locations.indexOf(p.study_location)),exam:Math.max(0,exams.indexOf(p.exam_status)),marks:Math.max(0,marks.indexOf(p.marks_band)),budget:p.budget_inr==null?'':String(p.budget_inr)}
+   Careers.marks.clear();data.careers.forEach(key=>Careers.marks.add(Careers.lookup(key).id))
    Colleges.resetMarks();data.programmes.forEach(id=>Colleges.add(id))
    saved=new Set(ids);picks=new Set(data.choices);compare=false
    go(0,1)
@@ -9001,7 +9044,7 @@ window.connectGuide = (() => {
    if(!owner)return
    retry.onclick=()=>connect(user,api,true)
    const current=()=>token===generation
-   const hasDraft=()=>stage>=0||saved.size||Colleges.size()||picks.size||Object.keys(prefs).length
+   const hasDraft=()=>stage>=0||saved.size||Careers.marks.size||Colleges.size()||picks.size||Object.keys(prefs).length
    request.onclick=()=>{
      if(!current()||request.hidden)return
      if(!confirm('Request an adult age review for this account? Pathway will record your account ID, request time and review status. Your answers and bookmarks stay in this tab. Do not send ID documents.'))return
@@ -9033,7 +9076,7 @@ window.connectGuide = (() => {
        if(!current())return
        remote=data
        if(data.profile&&!hasDraft()&&!force&&page===0&&step===0)restore(data)
-       else show(data.profile?'Choose the saved guide or save this tab over it.':'Save your preferences, quiz answers and course and college programme bookmarks.',true)
+       else show(data.profile?'Choose the saved guide or save this tab over it.':'Save your preferences, quiz answers and bookmarks for courses, programmes and careers.',true)
      }catch{if(current())show('Could not load your guide. Your tab is unchanged.',false,true)}
    }
    loadButton.onclick=()=>{
@@ -9041,7 +9084,7 @@ window.connectGuide = (() => {
    }
    saveButton.onclick=async()=>{
      if(!hasDraft()&&!remote?.profile)return show('Choose a stage or bookmark a path first.',true)
-     if(!confirm('Save this tab’s study preferences, quiz answers and course and college programme bookmarks to your account? Career bookmarks are excluded. This replaces any previously saved guide.'))return
+     if(!confirm('Save this tab’s study preferences, quiz answers and bookmarks for courses, programmes and careers to your account? This replaces any previously saved guide.'))return
      show('Saving…')
      try{
        const data=await api.writeGuide(remote,snapshot())
@@ -9137,7 +9180,7 @@ function privacy(){
  pagePanel('Privacy notice',`<p>Updated 23 December 2026 · Pathway Study Guide</p>
  <h3>Browsing</h3><p>Guests can explore without an account. Guest answers stay in this tab. Guest bookmarks are stored as public course, programme and career IDs in this browser. Other people using it can view them, even after sign-out. Use Shortlist → Clear saved choices to remove them. Shared links contain only public IDs. Anyone with a link can view that list. WhatsApp receives the link if you choose that option. Downloaded PDFs remain on your device until you delete them. Your theme is remembered in this browser. The hosting service and Supabase receive network requests when you open the site and load course updates.</p>
  <h3>Signing in</h3><p>Supabase handles sign-in and stores account details. Google shares your name, email and basic profile if you choose Google. Your session stays in this tab. The browser temporarily stores information needed to finish login, including public bookmark IDs during Google sign-in. Use Sign out on shared devices.</p>
- <h3>Saving and support</h3><p>When you request an adult review, the administrator sees your email, reference and review status. Do not email identity documents. Approved adults can save their stage, budget, location, marks band, exam status, choices and course and college programme bookmarks when they choose Save guide. Careers and branch preferences are excluded from cloud saves. Application tracking stores the institution, course, date and status you enter. Feedback goes to the administrator.</p>
+ <h3>Saving and support</h3><p>When you request an adult review, the administrator sees your email, reference and review status. Do not email identity documents. Approved adults can save their stage, budget, location, marks band, exam status, choices and bookmarks for courses, programmes and careers when they choose Save guide. Branch preferences and job filters stay in this tab. Application tracking stores the institution, course, date and status you enter. Feedback goes to the administrator.</p>
  <h3>Control your data</h3><p>Use Save guide to replace your choices. Remove applications in My applications. Use Manage data to delete your account and linked records from the active database. Provider logs and backups can have separate retention periods. Contact us for corrections, consent withdrawal, deletion requests or privacy concerns.</p>
  <h3>Under 18</h3><p>Use guest mode. Parent verification is unavailable, so please avoid creating an account or sending personal information.</p>
  <a href="mailto:${support}">${support}</a>`)

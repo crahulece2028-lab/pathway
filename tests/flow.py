@@ -132,7 +132,7 @@ def intercept(route):
     parts=urlsplit(route.request.url)
     if parts.hostname=='pathwayguide.me' and parts.path=='/pathway/':
         return route.fulfill(path=entry)
-    if parts.hostname=='pathwayguide.me' and parts.path.split('/')[-1] in ('colleges.js','colleges.css','directory-data.js','pathway-auth-sdk.js'):
+    if parts.hostname=='pathwayguide.me' and parts.path.split('/')[-1] in ('colleges.js','careers.js','opportunities.js','career-data.js','colleges.css','directory-data.js','pathway-auth-sdk.js'):
         return route.fulfill(path=entry.parent/parts.path.split('/')[-1])
     route.abort()
 with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
@@ -199,7 +199,7 @@ with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
 # Only local fixtures. Intercept every request, including Google navigation.
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
- cloud={'profile':None,'choices':[],'paths':[],'programmes':[]}
+ cloud={'profile':None,'choices':[],'paths':[],'programmes':[],'careers':[]}
  for approval in ['pending','verified','restore','google']:
     calls=[]
     def fixture(route):
@@ -220,8 +220,8 @@ with sync_playwright() as pw:
         if op=='pathway_courses':return route.abort()
         profile={'id':'fixture','email':'test@example.invalid','user_metadata':{'name':'Fixture'}}
         responses={'token':{'access_token':'fixture-session','refresh_token':'fixture-refresh','expires_in':3600,'token_type':'bearer','user':profile},
-                   'pathway_adult_review':{'status':'verified' if approval=='restore' else approval,'reference':'sample'},'pathway_guide_v2':cloud,'pathway_actions':False,'user':profile}
-        if op=='pathway_store_guide_v2':
+                   'pathway_adult_review':{'status':'verified' if approval=='restore' else approval,'reference':'sample'},'pathway_guide_v3':cloud,'pathway_actions':False,'user':profile}
+        if op=='pathway_store_guide_v3':
             assert req.post_data_json['previous']==cloud
             cloud.update(req.post_data_json['payload'])
             responses[op]=cloud
@@ -248,22 +248,23 @@ with sync_playwright() as pw:
         if approval=='pending':
             p.get_by_text('Age review pending',exact=False).wait_for()
             assert not p.get_by_role('button',name='Save guide').is_visible()
-            assert 'pathway_guide_v2' not in calls
+            assert 'pathway_guide_v3' not in calls
         else:
             p.get_by_role('button',name='Save guide').wait_for()
-            assert calls.index('pathway_adult_review')<calls.index('pathway_guide_v2')
+            assert calls.index('pathway_adult_review')<calls.index('pathway_guide_v3')
             if approval=='verified':
                 p.keyboard.press('Escape')
-                p.evaluate("Shortlist.merge(['v1-1','nirf:IR-E-U-0237:CSE'])")
+                p.evaluate("Shortlist.merge(['v1-1','nirf:IR-E-U-0237:CSE','career:embedded'])")
                 p.on('dialog',lambda d:d.accept())
                 click('Save guide')
                 p.get_by_text('Guide saved.',exact=False).wait_for()
+                assert cloud['careers']==['career:embedded']
                 assert cloud['paths']==['v1-1'] and cloud['programmes']==['nirf:IR-E-U-0237:CSE']
             else:
                 p.get_by_text('Guide restored.',exact=False).wait_for()
-                assert p.evaluate('Shortlist.ids()')==['v1-1','nirf:IR-E-U-0237:CSE']
+                assert p.evaluate('Shortlist.ids()')==['v1-1','nirf:IR-E-U-0237:CSE','career:embedded']
             assert p.evaluate("localStorage.getItem('pathway:guest-public-ids:v1')") is None
-    assert calls.count('sdk')==1 and calls.count('pathway_store_guide_v2')==int(approval=='verified')
+    assert calls.count('sdk')==1 and calls.count('pathway_store_guide_v3')==int(approval=='verified')
     print(approval,'local account fixture passed')
     p.close()
  browser.close()

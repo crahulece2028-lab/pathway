@@ -1,0 +1,33 @@
+name: Check public employer listings
+on:
+  schedule:
+    - cron: '23 2,14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: pathway-job-check
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check approved public postings and list candidates for human review
+        run: python3 refresh_jobs.py
+      - name: Publish status only to the separate feed branch
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv status.json "$RUNNER_TEMP/status.json"
+          if git ls-remote --exit-code --heads origin refs/heads/pathway-opening-status; then
+            git fetch origin refs/heads/pathway-opening-status
+            git switch -c pathway-opening-status FETCH_HEAD
+          else
+            git switch --orphan pathway-opening-status
+          fi
+          cp "$RUNNER_TEMP/status.json" status.json
+          git add status.json
+          git diff --cached --quiet || git commit -m "Refresh reviewed employer status"
+          git push origin HEAD:refs/heads/pathway-opening-status

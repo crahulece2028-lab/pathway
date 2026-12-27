@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.route('https://**/*',lambda r:r.abort())
-        page.clock.set_fixed_time('2026-12-26T12:00:00Z')
+        page.clock.set_fixed_time('2026-12-27T12:00:00Z')
         page.goto(url)
         def action(k):return page.locator('[data-career="'+k+'"]')
         def select(k,v):page.locator('[data-csel="'+k+'"]').select_option(v)
@@ -95,6 +95,17 @@ with sync_playwright() as pw:
         click('Home')
         page.locator('.tile').nth(1).click()
         assert page.evaluate("()=>{prefs.marks=1;return assess(paths[5]).caution}")
+        assert page.evaluate("""()=>{
+          const job=openings.find(j=>j.id.startsWith('bosch-'))
+          const status={checked:'2026-12-27',states:Object.fromEntries([...monitored].map(k=>[k,'confirmed']))}
+          status.states[job.id]='hidden'
+          updateStatus(status)
+          if(available(job))return false
+          status.states[job.id]='confirmed'
+          updateStatus(status)
+          if(!available(job))return false
+          try{updateStatus({...status,checked:'2030-01-01'});return false}catch{return true}
+        }""")
         assert not errors,errors
         print(width,'career checks passed')
         page.close()
