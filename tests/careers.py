@@ -39,7 +39,11 @@ with sync_playwright() as pw:
         assert page.locator('.career-grid').first.locator('article').count()==6
         fit()
         action('jobs').click()
-        assert page.locator('#openings article').count()==3
+        assert page.locator('#openings article:visible').count()==1
+        assert 'IIT or NIT' in page.locator('#openings article').first.inner_text()
+        select('jobs-year','2027')
+        assert 'No verified openings' in page.locator('#openings').inner_text()
+        select('jobs-year','All')
         select('jobs-mode','Remote')
         assert 'No verified openings' in page.locator('#openings').inner_text()
         action('jobs-clear').click()
@@ -47,6 +51,7 @@ with sync_playwright() as pw:
         select('jobs-city','Hyderabad')
         select('jobs-level','Fresher')
         select('jobs-sector','Technology')
+        select('jobs-year','2027')
         assert page.locator('#openings article a').get_attribute('href').startswith('https://www.amazon.jobs/')
         fit()
         action('back').click()
@@ -61,9 +66,20 @@ with sync_playwright() as pw:
         assert page.locator('main a[href*="onetonline"]').count()
         action('save').click()
         action('compare').click()
-        for i in range(3):page.locator('.cpick input').nth(i).check()
-        page.locator('.cpick input').nth(3).click()
-        assert page.locator('.cpick input:checked').count()==3
+        def add_role(name):
+            page.locator('#compare-search').fill(name)
+            action('add-role').first.click()
+        add_role('Accounts Assistant')
+        add_role('Market Research Analyst')
+        assert page.locator('#compare-picked button').count()==2
+        assert not page.locator('.cpick').count()
+        assert page.locator('#career-compare').is_visible()
+        fit()
+        action('remove-role').first.click()
+        action('remove-role').first.click()
+        for role in ['Embedded Systems','VLSI','Telecom']:add_role(role)
+        assert page.locator('#compare-search').is_hidden()
+        assert page.locator('#compare-picked button').count()==3
         if width<768:
             x,y=page.locator('.career-pair').first.locator('> div').evaluate_all('els=>els.slice(0,2).map(e=>e.getBoundingClientRect().y)')
             assert y>x

@@ -440,6 +440,11 @@ html :is(button,a,input,select,summary):focus-visible{outline:3px solid var(--bl
  .career-page .career-controls button{padding:9px 12px}
  .career-page .line{flex-wrap:wrap}
 }
+.path-more{margin:20px 0;border-block:1px solid currentColor}
+.path-more summary{padding:14px 4px;min-height:48px;cursor:pointer;font-weight:600}
+.path-more summary:focus-visible{outline:3px solid currentColor}
+#compare-picked button,#compare-results button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#compare-add[hidden]{display:none}
 </style></head><body><a class="skip-link" href="#content">Skip to content</a><header><div class="wrap"><button class="brand" onclick="guide()"><svg width="42" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#fffdf6">
  <circle cx="24" cy="24" r="22.6" stroke="#20213b" stroke-width="2.4" fill="#495fe8"/>
  <circle cx="24" cy="24" r="18.5" stroke="#20213b" stroke-width="1.7"/>
@@ -534,7 +539,7 @@ function nav(){
 }
 function start(){
 const subtitles=['School streams, diplomas & trades','Degrees & professional courses','Specialisations & career options','Research, teaching & industry','Further study & career changes','Discover all study options']
-main.innerHTML=`<section class="intro">${introArt}<h1>Where are you <em>now?</em></h1><p>Explore your next study options, compare courses and colleges, and build your shortlist for free.</p>
+main.innerHTML=`<section class="intro">${introArt}<h1>Where are you <em>now?</em></h1><p>Find your next course, compare colleges, explore careers and discover job opportunities, all in one place.</p>
 <div class="assurance">No account needed to explore. <button class="link" onclick="howChecked()">How we check our information</button></div></section>
 <div class="choices">${stages.map(([title],i)=>`<button class="tile t${i}" onclick="choose(${i})"><strong>${title}</strong><span>${subtitles[i]}</span>${draw(i)}</button>`).join('')}</div>
 <div class="local-guide"><button class="secondary" onclick="Colleges.all()">${icon('college')} Explore colleges <span aria-hidden="true">→</span></button></div>`}
@@ -545,6 +550,40 @@ start()
 </script>
 <script>window.pathwayData={
  "admissions": {
+  "du:srcc:commerce:cuet:26": {
+   "branch_code": "",
+   "category": "",
+   "checked": "2026-12-27",
+   "closing_rank": "",
+   "eligibility": "Admission uses CUET (UG) 2026 scores. Check programme-specific subjects and the University of Delhi allocation rules.",
+   "eligibility_source": "https://srcc.edu/academics/admissions/admission-procedure/undergraduate",
+   "institute_code": "",
+   "pool": "",
+   "programme": "du:srcc:commerce",
+   "quota": "",
+   "round": "",
+   "route": "CUET (UG)",
+   "source": "https://srcc.edu/academics/admissions/admission-procedure/undergraduate",
+   "source_id": "du:srcc:commerce:cuet:26",
+   "year": "2026-27"
+  },
+  "du:srcc:economics:cuet:26": {
+   "branch_code": "",
+   "category": "",
+   "checked": "2026-12-27",
+   "closing_rank": "",
+   "eligibility": "Admission uses CUET (UG) 2026 scores. Check programme-specific subjects and the University of Delhi allocation rules.",
+   "eligibility_source": "https://srcc.edu/academics/admissions/admission-procedure/undergraduate",
+   "institute_code": "",
+   "pool": "",
+   "programme": "du:srcc:economics",
+   "quota": "",
+   "round": "",
+   "route": "CUET (UG)",
+   "source": "https://srcc.edu/academics/admissions/admission-procedure/undergraduate",
+   "source_id": "du:srcc:economics:cuet:26",
+   "year": "2026-27"
+  },
   "iiith:CSE:jee:26": {
    "branch_code": "CSE",
    "category": "",
@@ -3845,6 +3884,42 @@ start()
   }
  },
  "colleges": {
+  "du:hindu": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "Hindu College Delhi",
+   "area": "",
+   "campus": "",
+   "checked": "2026-12-27",
+   "city": "Delhi",
+   "district": "",
+   "kind": "",
+   "name": "Hindu College",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu",
+   "state": "Delhi",
+   "type_source": "",
+   "website": "https://www.hinducollege.ac.in/",
+   "year": "2025-26"
+  },
+  "du:srcc": {
+   "aishe": "",
+   "aishe_source": "",
+   "aliases": "SRCC",
+   "area": "",
+   "campus": "",
+   "checked": "2026-12-27",
+   "city": "Delhi",
+   "district": "",
+   "kind": "",
+   "name": "Shri Ram College of Commerce",
+   "source": "https://srcc.edu/academics/admissions/admission-procedure/undergraduate",
+   "source_id": "du:srcc",
+   "state": "Delhi",
+   "type_source": "",
+   "website": "https://srcc.edu/",
+   "year": "2026-27"
+  },
   "iiith": {
    "aishe": "",
    "aishe_source": "",
@@ -6291,6 +6366,186 @@ start()
   }
  },
  "programmes": {
+  "du:hindu:botany": {
+   "body": "University of Delhi",
+   "branch": "Botany",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.Sc. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:botany",
+   "year": "2025-26"
+  },
+  "du:hindu:chemistry": {
+   "body": "University of Delhi",
+   "branch": "Chemistry",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.Sc. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:chemistry",
+   "year": "2025-26"
+  },
+  "du:hindu:commerce": {
+   "body": "University of Delhi",
+   "branch": "Commerce",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.Com (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:commerce",
+   "year": "2025-26"
+  },
+  "du:hindu:economics": {
+   "body": "University of Delhi",
+   "branch": "Economics",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.A. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:economics",
+   "year": "2025-26"
+  },
+  "du:hindu:english": {
+   "body": "University of Delhi",
+   "branch": "English",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.A. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:english",
+   "year": "2025-26"
+  },
+  "du:hindu:history": {
+   "body": "University of Delhi",
+   "branch": "History",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.A. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:history",
+   "year": "2025-26"
+  },
+  "du:hindu:mathematics": {
+   "body": "University of Delhi",
+   "branch": "Mathematics",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.Sc. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:mathematics",
+   "year": "2025-26"
+  },
+  "du:hindu:physics": {
+   "body": "University of Delhi",
+   "branch": "Physics",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.Sc. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:physics",
+   "year": "2025-26"
+  },
+  "du:hindu:statistics": {
+   "body": "University of Delhi",
+   "branch": "Statistics",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.Sc. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:statistics",
+   "year": "2025-26"
+  },
+  "du:hindu:zoology": {
+   "body": "University of Delhi",
+   "branch": "Zoology",
+   "checked": "2026-12-27",
+   "college": "du:hindu",
+   "degree": "B.Sc. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+   "source_id": "du:hindu:zoology",
+   "year": "2025-26"
+  },
+  "du:srcc:commerce": {
+   "body": "University of Delhi",
+   "branch": "Commerce",
+   "checked": "2026-12-27",
+   "college": "du:srcc",
+   "degree": "B.Com (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://srcc.edu/academics/admissions/admission-procedure/undergraduate",
+   "source": "https://srcc.edu/academics/admissions/admission-procedure/undergraduate",
+   "source_id": "du:srcc:commerce",
+   "year": "2026-27"
+  },
+  "du:srcc:economics": {
+   "body": "University of Delhi",
+   "branch": "Economics",
+   "checked": "2026-12-27",
+   "college": "du:srcc",
+   "degree": "B.A. (Hons)",
+   "duration": "",
+   "intake": "",
+   "intake_scope": "",
+   "intake_source": "",
+   "programme_source": "https://srcc.edu/academics/admissions/admission-procedure/undergraduate",
+   "source": "https://srcc.edu/academics/admissions/admission-procedure/undergraduate",
+   "source_id": "du:srcc:economics",
+   "year": "2026-27"
+  },
   "iiith:CSE": {
    "body": "IIIT Hyderabad",
    "branch": "CSE",
@@ -7920,7 +8175,7 @@ start()
  function directory(){
    pageInfo('Colleges',descriptions[3])
    main.innerHTML=`<section class="cc"><div class="row"><h1>Colleges</h1><button class="secondary" data-do="saved">College shortlist (${marks.size})</button></div>
-   <p>Explore selected campuses across India. Coverage is partial. Branch and admission filters show only documented programmes. CSE covers computer science and engineering. ECE covers electronics and communication engineering.</p>
+   <p><strong>${campuses.length} campuses · ${unique(campuses.map(c=>c.state)).length} states and union territories · ${values(db.programmes).length} programmes</strong><br>Partial coverage, mainly engineering in Telangana. Delhi includes commerce, humanities and science examples. A missing result means we have no reviewed record here. Branch and admission filters show only documented programmes. CSE covers computer science and engineering. ECE covers electronics and communication engineering.</p>
    <div class="cfilters"><label>Search campuses<input type="search" value="${esc(filters.q)}" data-filter="q" placeholder="Name, alias, city or district"></label>
    ${chooser('State','state',unique(campuses.map(c=>c.state)))}
    ${chooser('District','district',unique(campuses.map(c=>c.district)))}
@@ -7954,7 +8209,7 @@ start()
    const money=item=>costs.filter(f=>f.item===item).map(f=>`<p><b>₹${Number(f.amount).toLocaleString('en-IN')} / ${esc(f.basis)}</b> · ${esc(status(f.year))}<br>${esc(f.scope)} · ${text(f.extras)}<br>${stamp(f,f.source)}<small>${item==='tuition'&&['year','semester'].includes(f.basis)?'Covers one '+esc(f.basis)+' only. ':''}Fees can change. Confirm the latest details with the college.</small></p>`).join('')||'Not verified yet'
    const distinct=fn=>unique(rows.map(fn)).join('<br>')||'Not verified yet'
    return {
-     'Programme':`${esc(p.degree)} · ${esc(p.branch)} · ${esc(branches[p.branch]||p.branch)}<br>${esc(c.name)} · ${text(c.district)}`,
+     'Programme':`${esc(p.degree)} · ${esc(p.branch)}${branches[p.branch]?' · '+esc(branches[p.branch]):''}<br>${esc(c.name)} · ${text(c.district)}`,
      'Programme evidence':`${p.year==='2026'?'Programme listed at review · academic year not verified yet':esc(status(p.year))} · ${link(p.source,'Listing')} · checked ${esc(p.checked)}`,
      'Duration & affiliation':`${p.duration?esc(p.duration)+' years':'Not verified yet'} ${link(p.programme_source,'Course source')}<br>${text(p.body)} ${link(p.source,'Cycle source')}`,
      'Admission route':distinct(a=>`${esc(a.route)} · ${esc(status(a.year))} · ${esc([a.institute_code,a.branch_code].filter(Boolean).join(' / '))} ${link(a.source)} · checked ${esc(a.checked)}`),
@@ -7975,7 +8230,7 @@ start()
    <h1>${esc(c.name)}</h1><p>${esc(c.aliases.split('|').join(' · '))} · ${text(c.campus||c.city)} · ${esc(c.state)} · District: ${text(c.district)}</p>
    <p>${text(c.kind)} ${link(c.type_source)} · AISHE code: ${text(c.aishe)} ${link(c.aishe_source)} · ${link(c.website,'Official website')}</p>
    ${c.area==='Hyderabad'?'<p>Branch and route checks are cycle-specific. A newer fee order does not confirm current admissions.</p>':''}
-   ${ps.length?caution:'<p>Programmes and admissions: Not verified yet</p>'}
+   ${ps.length?(ps.some(p=>admissions(p.source_id).some(a=>a.closing_rank))?caution:'<p>Confirm eligibility and fees for your admission year. Missing costs are unknown.</p>'):'<p>Programmes and admissions: Not verified yet</p>'}
    <div class="cards profiles">${ps.map(p=>`<article><div class="row"><h2>${esc(p.branch)}</h2>${bookmarkButton(p)}</div>${Careers.programmeButton(p)}${Object.entries(facts(p)).map(([k,v])=>field(k,v)).join('')}</article>`).join('')}</div></section>`
  }
  function shortlist(){
@@ -7984,7 +8239,7 @@ start()
    const chosen=selected.length===2&&comparing
    const pairs=chosen?selected.map(facts):[]
    $('#list').insertAdjacentHTML('beforebegin',`<section class="cc cmarks"><div class="row"><h2>College programmes</h2><button class="secondary" data-do="back">Browse colleges</button></div>
-   <p>Choose two programmes to compare. College bookmarks are not saved to your account.</p>
+   <p>Choose two programmes to compare. Guest choices stay on this device. Verified adults can use Save guide.</p>
    ${[...marks].map(id=>{
      const p=db.programmes[id]
      return `<div class="row cf"><label><input type="checkbox" data-do="pick" data-id="${id}" ${picks.has(id)?'checked':picks.size===2?'disabled':''}> ${esc(db.colleges[p.college].name)} · ${esc(p.branch)}</label>${bookmarkButton(p)}</div>`
@@ -8030,11 +8285,12 @@ start()
  function visit(id){go(3);profile=id;campus()}
  function resetMarks(){marks.clear();picks.clear();comparing=false}
  function refreshMarks(){if(document.querySelector('.profiles'))campus();else directory()}
- return {resetMarks,refreshMarks,ids:()=>[...marks],add(id){if(Object.hasOwn(db.programmes,id))marks.add(id)},all(){filters=empty();go(3)},open:directory,guideLink,visit,shortlist,size:()=>marks.size,clear(){resetMarks();filters=empty();profile=''}}
+ function browseBranch(branch){filters={...empty(),branch};go(3)}
+ return {browseBranch,resetMarks,refreshMarks,ids:()=>[...marks],add(id){if(Object.hasOwn(db.programmes,id))marks.add(id)},all(){filters=empty();go(3)},open:directory,guideLink,visit,shortlist,size:()=>marks.size,clear(){resetMarks();filters=empty();profile=''}}
 })()
 </script><script>// The occupation codes describe work. Routes, projects and study plans are editorial suggestions.
 const careerSources=["15-1252.00","15-1253.00","15-2051.00","15-1212.00","17-2061.00","17-2072.00","15-1241.00","17-2072.01","17-3023.00","17-2141.00","17-2051.00","13-2011.00","27-3042.00","19-4021.00","49-2094.00","29-9021.00","25-1032.00","15-1221.00","17-2071.00","13-1161.00"]
-const indiaContext={"embedded":"https://nqr.gov.in/qualifications/2285","vlsi":"https://www.nqr.gov.in/qualifications/12342","pcb":"https://www.nqr.gov.in/sites/default/files/Q-FILE-PCB-design.pdf#page=13","iot":"https://nqr.gov.in/qualifications/12033","telecom":"https://www.nqr.gov.in/qualifications/14356","software":"https://www.nqr.gov.in/qualifications/11624"}
+const indiaContext={"accounts":"https://nqr.gov.in/sites/default/files/Qf_GST_Assistant_BSC_Q8102_V1.0_21-Jul-2022.pdf#page=3","embedded":"https://nqr.gov.in/qualifications/2285","vlsi":"https://www.nqr.gov.in/qualifications/12342","pcb":"https://www.nqr.gov.in/sites/default/files/Q-FILE-PCB-design.pdf#page=13","iot":"https://nqr.gov.in/qualifications/12033","telecom":"https://www.nqr.gov.in/qualifications/14356","software":"https://www.nqr.gov.in/qualifications/11624"}
 const learning={
  code:['Python tutorial','https://docs.python.org/3/tutorial/'],
  web:['MDN · Learn web development','https://developer.mozilla.org/en-US/docs/Learn_web_development'],
@@ -8069,7 +8325,8 @@ role('teach','Education','Engineering Lecturer','Explain concepts, prepare exerc
 role('research','Research','Computing Researcher','Read papers, test ideas and communicate what the evidence supports.','Computer science or related postgraduate study','Research methods, programming, statistics','Scientific writing','Python, Git, LaTeX','Research assistant → researcher → research lead','University and industrial research','IISc','Research lab','PhD in Computer Science','Reproduce one chart from a public computing paper using its open data.','code',17,'data teach',10)
 </script><script>// Reviewed employer snapshots. A review window is not an application deadline.
 const openings=[
- {id:'amazon-10572995',roles:['software'],title:'SDE I Intern · 2027',company:'Amazon',cities:['Bengaluru','Chennai','Hyderabad','Delhi','Mumbai','Pune'],type:'Internship',level:'Fresher',mode:'On-site',sector:'Technology',experience:'No prior work experience listed',entry:'Enrolled in a related bachelor’s or master’s degree, graduating in 2027. Programming and computer science fundamentals. Full-time availability for 24–26 weeks, starting January–June 2027. City allocation varies.',url:'https://www.amazon.jobs/en/jobs/10572995/sde-i-intern-amazon-university-talent-acquisition',checked:'2026-12-26',deadline:null},
+ {id:'synopsys-19758',roles:['vlsi'],title:'Analog/Mixed-Signal Design Apprenticeship',company:'Synopsys',cities:['Hyderabad'],type:'Internship',level:'Fresher',mode:'On-site',sector:'Semiconductors',experience:'Student apprenticeship · no prior work experience specified',entry:'IIT or NIT students only. Must be pursuing a bachelor’s in VLSI or Microelectronics and understand analog circuits. Full-time for 12 months, starting December 2026 or January 2027.',url:'https://careers.synopsys.com/en/job/hyderabad/analog-mixed-signal-design-apprenticeship/44408/104921547024',checked:'2026-12-27',deadline:null},
+ {id:'amazon-10572995',years:['2027'],roles:['software'],title:'SDE I Intern · 2027',company:'Amazon',cities:['Bengaluru','Chennai','Hyderabad','Delhi','Mumbai','Pune'],type:'Internship',level:'Fresher',mode:'On-site',sector:'Technology',experience:'No prior work experience listed',entry:'Enrolled in a related bachelor’s or master’s degree, graduating in 2027. Programming and computer science fundamentals. Full-time availability for 24–26 weeks, starting January–June 2027. City allocation varies.',url:'https://www.amazon.jobs/en/jobs/10572995/sde-i-intern-amazon-university-talent-acquisition',checked:'2026-12-26',deadline:null},
  {id:'bosch-744000167114330',roles:['embedded'],title:'Embedded C++ Linux Developer · EBH',company:'Bosch Global Software Technologies',cities:['Bengaluru'],type:'Full-time',level:'Experienced',mode:null,sector:'Technology',experience:'5–8 years',entry:'Bachelor’s or master’s degree in electronics engineering or a related field. Embedded Linux and C++ development.',url:'https://jobs.smartrecruiters.com/boschgroup/744000167114330',checked:'2026-12-27',deadline:null},
  {id:'phonepe-1000000000007750',roles:['software'],title:'Software Engineer · iOS',company:'PhonePe',cities:['Bengaluru'],type:'Full-time',level:'Experienced',mode:null,sector:'Financial technology',experience:'1–5 years in iOS development',entry:'iOS development, unit and interface testing, Swift and modern iOS frameworks. Degree requirement not verified yet.',url:'https://jobs.smartrecruiters.com/PhonePeLimited/1000000000007750',checked:'2026-12-27',deadline:null},
  {id:'synopsys-20207',roles:['vlsi'],title:'Layout Design, Staff Engineer',company:'Synopsys',cities:['Noida'],type:'Employee · hours unverified',level:'Experienced',mode:'On-site',sector:'Semiconductors',experience:'5–8 years in custom chip layout',entry:'Electronics or chip design bachelor’s or master’s degree, or equivalent practical experience. Analog or mixed-signal layout, verification tools and scripting.',url:'https://careers.synopsys.com/en/job/noida/layout-design-staff-engineer/44408/105003917776',checked:'2026-12-26',deadline:null},
@@ -8116,7 +8373,7 @@ function updateStatus(payload,now=Date.now()){
  'embedded iot','telecom vlsi','data software','electrical','data','mechanical embedded','civil','vlsi','telecom','electrical','embedded','software qa','software qa','software qa','data'
  ]
  const names={CSE:'Computer science / IT',ECE:'Electronics & communication',EEE:'Electrical engineering',Science:'Life sciences',Business:'Commerce & business'}
- const tracks={CSE:[12,14,15,31,33,43],ECE:[10,13,29,30,36,37,39],EEE:[32,38,39],Mechanical:[34],Civil:[35],Commerce:[6],Humanities:[7],'Science with maths':[5,19,20,21,22,23,24,25,26,27,28,40,41,42,43],'Science with biology':[8,9],Business:[11],Science:[9],Writing:[12]}
+ const tracks={CSE:[12,14,15,31,33,43],ECE:[10,13,29,30,36,37,39],EEE:[32,38,39],Mechanical:[34],Civil:[35],Commerce:[6],Humanities:[7],'Science with maths':[5,19,20,21,22,23,24,25,26,27,28,40,41,42,43],'Science with biology':[8,9],Business:[11],Science:[9],Writing:[7],Healthcare:[8,9],Education:[17],Vocational:[3,4]}
  const interestsByField={ECE:[0],CSE:[1],Science:[2],Business:[3],Writing:[4],Education:[5],Vocational:[6],Healthcare:[7],Mechanical:[6],Civil:[6],EEE:[0]}
  const school=()=>stage===0||stage===1
  let focus='',aim='Both',field='',term='',context=[],view='',origin=''
@@ -8133,7 +8390,7 @@ function updateStatus(payload,now=Date.now()){
    if(origin)return context.includes(r.id)
    if(stage===5||stage<0)return false
    if(stage===3&&!focus&&![...picks].some(t=>t<8))return ['research','teach','vlsi'].includes(r.id)
-   if(focus)return focus===r.field||({Commerce:'Business',Humanities:'Writing','Science with maths':'CSE ECE EEE Civil Mechanical','Science with biology':'Science Healthcare'}[focus]||'').split(' ').includes(r.field)
+   if(focus)return (focus===r.field||({Commerce:'Business',Humanities:'Writing','Science with maths':'CSE ECE EEE Civil Mechanical','Science with biology':'Science Healthcare'}[focus]||'').split(' ').includes(r.field))&&(![...picks].some(t=>t<8)||interestsByField[r.field]?.some(t=>picks.has(t)))
    return interestsByField[r.field]?.some(t=>picks.has(t))
  }
  function controls(){
@@ -8142,26 +8399,38 @@ function updateStatus(payload,now=Date.now()){
    ([2,3,4].includes(stage)?select('aim','Your next step',['Both','Jobs','Higher studies'],aim):'')+
    btn('explore',school()?'Future careers':'Explore careers')+studyButton()+'</section><div id="career-picks"></div>'
  }
+ function alternatives(content,n){
+   return n?'<details class="path-more"><summary>Explore other paths ('+n+')</summary>'+content+'</details>':''
+ }
  function suggest(a){
-   const active=stage!==5&&(focus||picks.size||aim!=='Both')
+   const active=stage!==5&&(focus||picks.size||aim!=='Both'||a.some(p=>assess(p).caution))
    const interested=[...picks].some(t=>t<8)
-   const strong=a.filter(p=>!assess(p).caution&&(focus?related(p)&&(!interested||subject(p)):[...picks].some(t=>t<8)?subject(p):match(p).length>0))
+   const strong=a.filter(p=>!assess(p).caution&&(focus?related(p)&&(!interested||subject(p)):[...picks].some(t=>t<8)?subject(p):!picks.size||match(p).length>0))
    const container=$('#career-picks')
    if(container){
      const recommended=careers.filter(matches).slice(0,6)
      container.innerHTML=aim==='Higher studies'?'':(recommended.length||stage===3||aim==='Jobs'?'<div class="career-suggest"><strong>'+(school()?'Future directions':'Career directions')+'</strong><div class="line">'+recommended.map(r=>btn('open',r.title,r.id,'link')).join('')+'</div>'+(aim==='Jobs'?jobButton():'')+(stage===3?'Explore industry, research, doctoral study or teaching. '+btn('explore','View all routes','','link'):'')+'</div>':'')
    }
-   const studies=stage===3?a.filter(p=>![16,17,18].includes(p.id)):a
-   const preferred=strong.filter(p=>studies.includes(p))
+   const notice=p=>stage===3&&[16,17,18].includes(p.id)
+   const relevantNotice=p=>!focus||(focus==='CSE'?[17]:focus==='ECE'?[16,18]:[]).includes(p.id)
    const grid=list=>'<div class="grid">'+list.map(card).join('')+'</div>'
+   const examples=a.filter(notice)
+   const studies=a.filter(p=>!notice(p))
+   const preferred=studies.filter(p=>strong.includes(p)&&aim!=='Jobs')
    const other=studies.filter(p=>!preferred.includes(p))
-   const heading=aim==='Jobs'?'Further study options':'Other study options'
-   return (stage===3&&aim!=='Higher studies'?'<h2>Industry, research and teaching examples</h2><p>Past notices illustrate requirements. These are not live vacancies.</p>'+grid(a.filter(p=>[16,17,18].includes(p.id))):'')+
-    (active&&preferred.length&&aim!=='Jobs'?'<h2>Suggested study paths</h2><p>Based on '+(focus?esc(focus):'your selected interests and goals')+'. Confirm entry requirements.</p>'+grid(preferred)+
-    (other.length?'<h2>'+heading+'</h2>'+grid(other):''):(active?'<h2>'+heading+'</h2>'+(aim==='Jobs'?'':'<p>No close study match yet. Try another field or review these alternatives.</p>'):'')+grid(studies))
+   const history=list=>list.length?'<h2>Past career examples</h2><p>These notices illustrate requirements. They are not live vacancies.</p>'+grid(list):''
+   if(!active)return grid(studies)+history(examples)
+   const current=examples.filter(p=>aim!=='Higher studies'&&relevantNotice(p)&&(!interested||subject(p))&&!assess(p).caution)
+   const extra=examples.filter(p=>!current.includes(p))
+   const label=focus?esc(focus):'your choices'
+   const first=preferred.length?'<h2>Suggested study paths</h2><p>Based on '+label+'. Confirm entry requirements.</p>'+grid(preferred):
+     aim==='Jobs'?'<p>Looking for work? Use Internships &amp; jobs above to check current listings.</p>':'<p>No close study match yet. Try changing your choices.</p>'
+   const subjects={Commerce:['Commerce','Economics'],Humanities:['English','History'],'Science with maths':['Physics','Mathematics','Statistics'],'Science with biology':['Botany','Zoology','Chemistry']}[focus]
+   const routes=stage===1&&subjects?'<h2>Also in the college directory</h2><div class="line">'+subjects.map(x=>btn('browse-branch',x,x)).join('')+'</div>':''
+   return first+routes+history(current)+alternatives(grid(other)+history(extra),other.length+extra.length)
  }
  function link(url,label){return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'}
- function source(r){return '<small>'+link('https://www.onetonline.org/link/summary/'+careerSources[r.occupation],'O*NET · US occupation reference')+(indiaContext[r.id]?' · '+link(indiaContext[r.id],'India · related training standard'):'')+' · Checked '+r.checked+'</small>'}
+ function source(r){return '<small>'+link('https://www.onetonline.org/link/summary/'+careerSources[r.occupation],'O*NET · US occupation reference')+(indiaContext[r.id]?' · '+link(indiaContext[r.id],r.id==='accounts'?'India · GST Assistant standard (2022), checked 2026-12-27':'India · related training standard'):'')+' · Checked '+r.checked+'</small>'}
  function cardRole(r){
   return '<article class="career-card"><div class="career-top"><span>'+esc(r.field)+'</span>'+bookmark(r)+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.work)+'</p><small>'+esc(r.skills)+'</small><div class="career-bottom">'+btn('open','View career',r.id)+comparePick(r)+'</div></article>'
  }
@@ -8181,7 +8450,7 @@ function updateStatus(payload,now=Date.now()){
    const a=careers.filter(r=>(!field||r.field===field)&&[r.title,r.field,r.skills,r.tools,r.work,r.degree,r.industry].join(' ').toLowerCase().includes(term.toLowerCase().trim()))
    const best=a.filter(matches),more=a.filter(r=>!best.includes(r))
    const group=(name,items)=>items.length?'<h2>'+name+'</h2><div class="career-grid">'+items.map(cardRole).join('')+'</div>':''
-   $('#career-results').innerHTML='<p role="status">'+a.length+' career profiles'+(origin?' · '+esc(origin):'')+'</p>'+group('Suggested for '+esc(origin||focus||(stage===3?'your M.Tech stage':'your interests')),best)+group(best.length?'Other careers':'Explore careers',more)+(a.length?'':'<p>No careers match. Try another skill or field.</p>')+((context.length||term||field)?btn('all','Clear filters'):'')
+   $('#career-results').innerHTML='<p role="status">'+a.length+' career profiles'+(origin?' · '+esc(origin):'')+'</p>'+group('Suggested for '+esc(origin||focus||(stage===3?'your M.Tech stage':'your interests')),best)+(best.length&&!term&&!field?alternatives(group('Other careers',more),more.length):group(best.length?'Other careers':'Explore careers',more))+(a.length?'':'<p>No careers match. Try another skill or field.</p>')+((context.length||term||field)?btn('all','Clear filters'):'')
  }
  function render(next=''){
   view=next
@@ -8194,7 +8463,7 @@ function updateStatus(payload,now=Date.now()){
   window.scrollTo(0,0);main.focus({preventScroll:true})
  }
  function enter(ids=[],name=''){term=field='';context=ids;origin=name;if(modal.open)modal.close();go(5,0)}
- document.addEventListener('input',e=>{if(e.target.id==='role-query'){term=e.target.value;list()}})
+ document.addEventListener('input',e=>{if(e.target.id==='compare-search')searchRoles(e.target.value);if(e.target.id==='role-query'){term=e.target.value;list()}})
  document.addEventListener('change',e=>{
    const k=e.target.dataset.csel,v=e.target.value
    if(k==='focus'||k==='aim'){if(k==='focus')focus=v;else aim=v;context=[];origin=field=term='';listing()}
@@ -8207,7 +8476,11 @@ function updateStatus(payload,now=Date.now()){
    const b=e.target.closest('[data-career]');if(!b)return
    const {career:k,role:id}=b.dataset
    if(k==='explore'||k==='all')enter()
-   if(k==='programme')enter(careers.filter(r=>r.field===id).map(r=>r.id),id)
+   if(k==='browse-branch')Colleges.browseBranch(id)
+   if(k==='programme'){
+     const roles={Commerce:['accounts','market'],Economics:['market','data'],History:['writer'],English:['writer'],Physics:['test'],Botany:['science'],Zoology:['science'],Mathematics:['data'],Statistics:['data','market'],Chemistry:['test']}
+     enter(roles[id]||careers.filter(r=>r.field===id).map(r=>r.id),id)
+   }
    if(k==='course'){const p=paths[+id];enter(supports(p),supports(p).length?p.title:'No direct match yet')}
    if(k==='open'){if(page!==5)enter();render(id)}
    if(k==='back')render()
@@ -8237,13 +8510,25 @@ function updateStatus(payload,now=Date.now()){
    document.querySelectorAll('.cpick small').forEach(el=>el.remove())
    if(view==='compare'&&page===5)compareBody()
  }
+ function searchRoles(value){
+   const q=value.trim().toLowerCase()
+   const found=careers.filter(r=>!chosen.has(r.id)&&[r.title,r.field,r.skills].join(' ').toLowerCase().includes(q))
+   const items=q?found:found.filter(matches)
+   $('#compare-results').innerHTML=items.length?items.slice(0,5).map(r=>btn('add-role','+ '+esc(r.title),r.id,'link')).join(''):(q?'<p>No other career matches. Try a different word.</p>':'')
+ }
  function compareBody(){
    const a=[...chosen].map(k=>byId.get(k))
+   $('#compare-picked').innerHTML=a.map(r=>btn('remove-role',esc(r.title)+' ×',r.id)).join('')
+   $('#compare-picked').querySelectorAll('button').forEach(b=>b.setAttribute('aria-label','Remove '+byId.get(b.dataset.role).title))
+   $('#compare-add').hidden=a.length===3
+   $('#compare-search').value=''
+   $('#compare-results').innerHTML=''
+   if(!a.length)searchRoles('')
    const fields=[['Relevant qualifications',r=>esc(r.degree)+'. Check each notice.'],['Core skills',r=>esc(r.skills)],['Day-to-day work',r=>esc(r.work)],['Learning challenge & time',r=>'Practise '+esc(r.skills.split(',').at(-1).trim())+'. '+time(r)],['Progression',r=>esc(r.progress)],['Industries & environment',r=>esc(r.industry)+' · '+esc(r.setting)],['Salary in India',()=> 'Not verified yet'],['First steps',r=>esc(r.progress.split(' → ')[0])+' '+jobButton(r)],['Role sources',source]]
    $('#career-compare').innerHTML=a.length<2?'<p role="status">Choose two or three careers to compare.</p>':'<div class="line">'+btn('share','Share comparison')+btn('pdf','Download comparison PDF')+'</div>'+fields.map(([title,fn])=>'<h2>'+title+'</h2><div class="career-pair" style="--cols:'+a.length+'">'+a.map(r=>block(r.title,fn(r))).join('')+'</div>').join('')
  }
  function special(v){
-   if(v==='compare')return btn('back','← Careers','','link')+'<h1>Compare careers</h1><p>Choose two or three. Your starting skills will affect how difficult each project feels.</p><div class="career-options">'+careers.map(r=>comparePick(r).replace('> Compare</label>','> '+esc(r.title)+'</label>')).join('')+'</div><section id="career-compare"></section>'
+   if(v==='compare')return btn('back','← Careers','','link')+'<h1>Compare careers</h1><div class="line" id="compare-picked"></div><div id="compare-add"><div class="career-controls"><label>Search to add a career<input type="search" id="compare-search" placeholder="Try accounts, research or ECE"></label></div><div id="compare-results" class="line" aria-live="polite"></div></div><section id="career-compare"></section>'
    if(v==='study')return studyComparison()
    return jobView(v)
  }
@@ -8260,6 +8545,13 @@ function updateStatus(payload,now=Date.now()){
    return '<section class="career-page"><div class="row"><h2>Saved careers</h2>'+compareButton()+'</div><div class="career-grid">'+[...marks].map(k=>cardRole(byId.get(k))).join('')+'</div></section>'
  }
  function extraAction(k,id,b){
+   if(k==='add-role'||k==='remove-role'){
+     if(k==='remove-role')chosen.delete(id)
+     else if(chosen.size<3&&byId.has(id))chosen.add(id)
+     compareBody()
+     $(chosen.size===3?'#compare-picked button:last-child':'#compare-search').focus({preventScroll:true})
+     return
+   }
    if(k==='save'){
      const adding=!marks.has(id)
      if(adding)marks.add(id);else marks.delete(id)
@@ -8296,8 +8588,8 @@ function updateStatus(payload,now=Date.now()){
    const head=btn('back','← Careers','','link')+'<h1>Internships & jobs</h1>'
    if((stage<0||stage===5)&&!jobBrowse)return head+'<p>Choose your stage to see relevant opportunities. School students can explore careers and learning projects.</p>'+btn('stage','Choose education stage')+btn('higher','I’m in higher education or a graduate')
    if(school())return head+'<p>Explore future careers and practise with a project.</p>'
-   const choices={role:['Career',[...(careers.some(matches)?['My matches']:[]),...careers.map(r=>r.title)]],type:['Job type',['Internship','Full-time']],level:['Experience',['Fresher','Experienced']],city:['Location',[...new Set(openings.flatMap(j=>j.cities))].sort()],mode:['Work mode',['Remote','On-site','Hybrid']],sector:['Sector',[...new Set(openings.map(j=>j.sector))]]}
-   return head+'<p>Selected India listings. Check the employer’s page for changes before applying. We hide closed listings and remove unchecked listings after seven days.</p><div class="career-controls">'+Object.entries(choices).map(([k,[label,values]])=>select('jobs-'+k,label,['All',...values],jobFilters[k]||'All')).join('')+btn('jobs-clear','Clear filters')+'</div><small id="feed-status" role="status"></small><section id="openings"></section>'
+   const choices={role:['Career',[...(careers.some(matches)?['My matches']:[]),...careers.map(r=>r.title)]],year:['Verified graduation year',[...new Set(openings.filter(j=>available(j)).flatMap(j=>j.years||[]))].sort()],type:['Job type',['Internship','Full-time']],level:['Experience',['Fresher','Experienced']],city:['Location',[...new Set(openings.flatMap(j=>j.cities))].sort()],mode:['Work mode',['Remote','On-site','Hybrid']],sector:['Sector',[...new Set(openings.map(j=>j.sector))]]}
+   return head+'<p>Internships and fresher roles appear first. Selecting a graduation year hides openings without explicit batch eligibility. Check the employer’s page for changes before applying. We hide closed listings and remove unchecked listings after seven days.</p><div class="career-controls">'+Object.entries(choices).map(([k,[label,values]])=>select('jobs-'+k,label,['All',...values],jobFilters[k]||'All')).join('')+btn('jobs-clear','Clear filters')+'</div><small id="feed-status" role="status"></small><section id="openings"></section>'
  }
  let lastCheck=0
  async function refreshListings(){
@@ -8326,11 +8618,17 @@ function updateStatus(payload,now=Date.now()){
    if(!$('#openings')||school())return
    const a=openings.filter(j=>available(j)&&Object.entries(jobFilters).every(([k,v])=>{
      if(v==='All')return true
+     if(k==='year')return j.years?.includes(v)
      if(k==='role')return j.roles.some(id=>v==='My matches'?matches(byId.get(id)):byId.get(id).title===v)
      return k==='city'?j.cities.includes(v):j[k]===v
    }))
+   const starters=a.filter(j=>j.level==='Fresher'||j.type==='Internship')
+   const experienced=a.filter(j=>!starters.includes(j))
+   const cards=list=>'<div class="career-grid">'+list.map(j=>'<article class="career-card"><b>'+esc(j.company)+'</b><h3>'+esc(j.title)+'</h3><p>'+esc(j.cities.join(' · '))+'</p><small>'+esc([j.type,j.mode||'Work mode not verified yet',j.sector].join(' · '))+'</small><strong>'+esc(j.experience)+'</strong><p>'+esc(j.entry)+'</p><small>Graduation year · '+esc(j.years?.join(', ')||'Not verified yet')+'<br>Deadline · '+esc(j.deadline||'Not verified yet')+'<br>Checked '+j.checked+' · Employer listing</small>'+link(j.url,'Official source & application')+'</article>').join('')+'</div>'
    watchExpiry()
-   $('#openings').innerHTML='<p role="status">'+(a.length?a.length+' listings matched. Your eligibility has not been assessed.':'No verified openings for these filters. Try another location or check back later.')+'</p><div class="career-grid">'+a.map(j=>'<article class="career-card"><b>'+esc(j.company)+'</b><h3>'+esc(j.title)+'</h3><p>'+esc(j.cities.join(' · '))+'</p><small>'+esc([j.type,j.mode||'Work mode not verified yet',j.sector].join(' · '))+'</small><strong>'+esc(j.experience)+'</strong><p>'+esc(j.entry)+'</p><small>Deadline · '+esc(j.deadline||'Not verified yet')+'<br>Checked '+j.checked+' · Employer listing</small>'+link(j.url,'Official source & application')+'</article>').join('')+'</div><p>More places to search · '+link('https://ncs.gov.in/','National Career Service')+'</p>'
+   $('#openings').innerHTML='<p role="status">'+(a.length?a.length+' listings matched. Your eligibility has not been assessed.':'No verified openings for these filters. Try another location or check back later.')+'</p>'+
+    (starters.length?'<h2>Internships &amp; fresher roles</h2>'+cards(starters):a.length&&jobFilters.level!=='Experienced'?'<p>No verified entry-level openings for these choices.</p>':'')+
+    (experienced.length?(jobFilters.level==='Experienced'?cards(experienced):'<details class="path-more"><summary>Experienced roles ('+experienced.length+')</summary>'+cards(experienced)+'</details>'):'')+'<p>More places to search · '+link('https://ncs.gov.in/','National Career Service')+'</p>'
  }
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){jobResults();refreshListings()}})
  // Refresh only at the next review boundary, preserving focus while students read.
